@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>سلّم الإنجليزية</title>
-<meta name="claude:search" content="تطبيق لتعلّم اللغة الإنجليزية بالعربية عبر ستة مستويات من المبتدئ A1 إلى الإتقان C2. يتصفح المتعلم المفردات مع النطق الصوتي، ودروس القواعد، والمحادثات، ثم يختبر نفسه ويراجع كلماته يوميًا بالتكرار المتباعد ويحفظ تقدمه، وفيه حصص مرتبة لمستويي A1 و A2 بتمارين متنوعة، ومعه مكتبة روابط لمصادر مجانية للتأسيس والاحتراف والآيلتس وقائمة 100 رواية متدرجة وبودكاست استماع. واجهة عربية كلاسيكية بلونين فقط، فاتح وأسود، وخط نسخ، مع سلّم مستويات صاعد، تشبه دورة لغة أو تطبيق تعليم لغات.">
-<meta name="theme-color" content="#111111">
+<meta name="claude:search" content="تطبيق لتعلّم اللغة الإنجليزية بالعربية عبر ستة مستويات من المبتدئ A1 إلى الإتقان C2. يتصفح المتعلم المفردات مع النطق الصوتي، ودروس القواعد، والمحادثات، ثم يختبر نفسه ويراجع كلماته يوميًا بالتكرار المتباعد ويحفظ تقدمه، وفيه حصص مرتبة لمستويي A1 و A2 بتمارين متنوعة، ومعه مكتبة روابط لمصادر مجانية للتأسيس والاحتراف والآيلتس وقائمة 100 رواية متدرجة وبودكاست استماع. واجهة عربية كلاسيكية بالأزرق البترولي ولون الورق مع لمسات مرجانية، بخط نسخ، وخط نسخ، مع سلّم مستويات صاعد، تشبه دورة لغة أو تطبيق تعليم لغات.">
+<meta name="theme-color" content="#0e3b47">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--L:#f6f3ec;--K:#111111;--bg:light-dark(var(--L),var(--K));--ink:light-dark(var(--K),var(--L));--mut:var(--ink);--red:var(--ink);--card:var(--bg);--tone:var(--bg);--line:var(--ink);--line2:var(--ink);--ok:var(--ink);--bad:var(--ink);--hd:var(--K);--serif:"Noto Naskh Arabic","Lora",Georgia,serif;--en:"Lora",Georgia,"Times New Roman",serif}
+:root{color-scheme:light dark;--L:#f7f5ef;--K:#0e3b47;--A:#d9481f;--bg:light-dark(var(--L),#0a1c21);--ink:light-dark(#14282d,#eef0ea);--mut:light-dark(#52676b,#a3b6b8);--red:light-dark(var(--K),#8fd0dc);--card:light-dark(#edefe9,#10272d);--tone:light-dark(#e6ebe7,#0d2328);--line:light-dark(#c8d2d0,#2b444a);--line2:light-dark(#8fa3a5,#4f6a70);--ok:light-dark(#0e6b55,#6fd3b5);--bad:light-dark(#c03d17,#ff9270);--hd:var(--K);--serif:"Noto Naskh Arabic","Lora",Georgia,serif;--en:"Lora",Georgia,"Times New Roman",serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -205,23 +205,44 @@ dialog .q{border:0;padding:0}
 dialog{border:1px solid var(--ink);outline:1px solid var(--line2);outline-offset:-6px}
 header p{color:var(--L);opacity:1}
 @media(max-width:560px){.lvhead .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}.stats div{padding:6px 8px;font-size:12px}.stats strong{font-size:22px}}
-/* two colours only */
+/* palette: petrol, paper, coral */
 .opts button.right::after{content:"  ✓";font-weight:700}
-.opts button.wrong{border-style:dashed}.opts button.wrong::after{content:"  ✗"}
-.fb.bad{border-style:dashed}
-.ln.b .bub{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.ln.b .bub::before{border-color:var(--ink)}
-.ln.b .bub small{color:var(--bg);border-color:var(--bg)}
-.ex,.exar,.lt small,.lvhead p,.libp,.note,.ph,.kind,.chip,.stats div,.card .tag,.exar,.more-p{color:var(--ink)!important}
-.exar,.lt small,.card .tag,.kind{font-style:italic}
-.step{border-color:var(--L)}.step.on{border-color:var(--L)}
-.step i{background:repeating-linear-gradient(135deg,var(--L) 0 1.5px,transparent 1.5px 6px)}
-.step.on i{background:repeating-linear-gradient(135deg,var(--K) 0 1.5px,transparent 1.5px 6px)}
-.step .pc{background:var(--K);color:var(--L);padding:0 6px}.step.on .pc{background:var(--L);color:var(--K)}
-.goal .gi svg{opacity:1}
-.q .prog{border:1px solid var(--ink);height:8px;background:var(--bg)}
-.bx .bar{border:1px solid var(--ink);background:var(--bg)}
-.opts button.right,.opts button.wrong{color:var(--ink)}
+.opts button.wrong{text-decoration:none}.opts button.wrong::after{content:"  ✗"}
+.ln.b .bub{background:var(--card);border-color:var(--line2)}.ln.b .bub::before{border-color:var(--line2)}
+.ln .bub,.ln .bub::before{border-color:var(--red)}
+.ln .who{background:var(--red);border-color:var(--red);color:var(--bg)}.ln.b .who{background:var(--bg);color:var(--red)}
+.exar,.card .tag,.kind{font-style:italic}
+.place{background:var(--A);border-color:var(--A);color:#fff}
+.btn.yb{background:var(--A);border-color:var(--A);color:#fff}
+.btn.pri,.btn.okb{background:var(--red);border-color:var(--red);color:var(--bg)}
+.btn{border-color:var(--line2)}.btn:hover{border-color:var(--red)}
+.tabs button[aria-selected=true]{color:var(--red);border-color:var(--A)}
+.step{background:#0b313b;border-color:#2c6270;color:var(--L)}
+.step.on{background:var(--L);color:var(--K);border-color:var(--L)}
+.step i{background:repeating-linear-gradient(135deg,var(--A) 0 2px,transparent 2px 6px)}
+.step .pc{background:transparent;padding:0}
+header p{color:#c9dcdf}
+footer{color:#c9dcdf;border-top:0}
+.cont{border:0}
+.cont .lbl{color:#ffb59e;font-weight:700}
+.q .prog{border:0;height:6px;background:var(--line)}
+.q .prog i{background:var(--A)}
+.bx .bar i{background:var(--red)}
+.chip.nx{border-color:var(--A);color:var(--A)}
+.lcard.done,.card.done{border-color:var(--red)}.card.done{box-shadow:inset 0 0 0 1px var(--red)}
+.lcard.done .num,.chip.ok{background:var(--red);border-color:var(--red);color:var(--bg)}
+.lcard .num{color:var(--red);border-color:var(--red)}
+.goal .gi.ok{background:var(--red);border-color:var(--red);color:var(--bg)}.goal .gi svg{opacity:.35}.goal .gi.ok svg{opacity:1}
+.goal .gdone{color:var(--A);font-style:normal}
+.tipc{border-color:var(--A);background:var(--bg)}.tipc b{color:var(--A)}
+.lvhead{border-color:var(--red);outline-color:var(--line2)}
+.lvhead h2,.lib h2,.nov h2,.res .big{color:var(--red)}
+.lib h2,.nov h2{border-color:var(--A)}
+.rd{border-color:var(--red)!important}
+.cert{border-color:var(--red)}.cert .lvl{color:var(--A)}
+details summary{color:var(--red)}
+#toast.good{background:var(--ok);color:#fff}
+.btn.rec{background:var(--A);border-color:var(--A);color:#fff}
 </style>
 </head>
 <body>
