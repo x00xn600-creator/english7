@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // رمز الطالبة -> رمز المشرف (قراءة برمز معروف فقط، بدون استعراض القائمة)
+    match /codes/{code} {
+      allow get: if true;
+      allow create: if request.resource.data.keys().hasOnly(['sup']);
+      allow list, update, delete: if false;
+    }
+    // المشرفين: قراءة برمز معروف فقط
+    match /sups/{sup} {
+      allow get, create, update: if true;
+      allow list, delete: if false;
+      // الطالبات والأيام: لا يوصل لها إلا من يعرف رمز المشرف أو رمز الطالبة
+      match /students/{stu} {
+        allow read, write: if true;
+        match /days/{day} {
+          allow read, write: if true;
+        }
+      }
+    }
+  }
+}
