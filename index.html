@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>سلّم الإنجليزية</title>
-<meta name="claude:search" content="تطبيق لتعلّم اللغة الإنجليزية بالعربية عبر ستة مستويات من المبتدئ A1 إلى الإتقان C2. يتصفح المتعلم المفردات مع النطق الصوتي، ودروس القواعد، والمحادثات، ثم يختبر نفسه ويراجع كلماته يوميًا بالتكرار المتباعد ويحفظ تقدمه، وفيه حصص مرتبة لمستويي A1 و A2 بتمارين متنوعة، ومعه مكتبة روابط لمصادر مجانية للتأسيس والاحتراف والآيلتس وقائمة 100 رواية متدرجة وبودكاست استماع. واجهة عربية كلاسيكية بالأبيض والأسود وخط نسخ، مع سلّم مستويات صاعد، تشبه دورة لغة أو تطبيق تعليم لغات.">
-<meta name="theme-color" content="#0b0b0b">
+<meta name="claude:search" content="تطبيق لتعلّم اللغة الإنجليزية بالعربية عبر ستة مستويات من المبتدئ A1 إلى الإتقان C2. يتصفح المتعلم المفردات مع النطق الصوتي، ودروس القواعد، والمحادثات، ثم يختبر نفسه ويراجع كلماته يوميًا بالتكرار المتباعد ويحفظ تقدمه، وفيه حصص مرتبة لمستويي A1 و A2 بتمارين متنوعة، ومعه مكتبة روابط لمصادر مجانية للتأسيس والاحتراف والآيلتس وقائمة 100 رواية متدرجة وبودكاست استماع. واجهة عربية كلاسيكية بلونين فقط، فاتح وأسود، وخط نسخ، مع سلّم مستويات صاعد، تشبه دورة لغة أو تطبيق تعليم لغات.">
+<meta name="theme-color" content="#111111">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#111111,#f2f2f2);--mut:light-dark(#555555,#a8a8a8);--red:var(--ink);--card:light-dark(#f3f3f1,#1b1b1b);--tone:light-dark(#ececea,#171717);--line:light-dark(#cfcfcf,#3d3d3d);--line2:light-dark(#9a9a9a,#6a6a6a);--ok:light-dark(#1d5e3f,#7fcaa0);--bad:light-dark(#8f1d1d,#f09a9a);--hd:#0b0b0b;--serif:"Noto Naskh Arabic","Lora",Georgia,serif;--en:"Lora",Georgia,"Times New Roman",serif}
+:root{color-scheme:light dark;--L:#f6f3ec;--K:#111111;--bg:light-dark(var(--L),var(--K));--ink:light-dark(var(--K),var(--L));--mut:var(--ink);--red:var(--ink);--card:var(--bg);--tone:var(--bg);--line:var(--ink);--line2:var(--ink);--ok:var(--ink);--bad:var(--ink);--hd:var(--K);--serif:"Noto Naskh Arabic","Lora",Georgia,serif;--en:"Lora",Georgia,"Times New Roman",serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -24,18 +24,18 @@ body{background:var(--bg);color:var(--ink);font:17px/1.75 var(--serif);overflow-
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 [lang=en]{font-family:var(--en);direction:ltr;unicode-bidi:isolate}
-header{background:var(--hd);color:#fff;padding-bottom:0;border-bottom:1px solid #444}
+header{background:var(--hd);color:var(--L);padding-bottom:0;border-bottom:1px solid var(--L)}
 header h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 10px;font-weight:700}
-header p{margin:0;max-width:60ch;opacity:.8}
+header p{margin:0;max-width:60ch;opacity:1}
 .top{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}
-.place{background:#fff;color:#0b0b0b;border:1px solid #fff;border-radius:2px;padding:12px 18px;font-weight:700;min-height:44px}
+.place{background:var(--L);color:var(--K);border:1px solid var(--L);border-radius:2px;padding:12px 18px;font-weight:700;min-height:44px}
 .ladder{display:flex;align-items:end;gap:clamp(4px,1vw,10px);margin-top:28px;height:clamp(200px,30vw,290px)}
-.step{flex:1;border:1px solid #3a3a3a;border-bottom:0;background:#161616;color:#fff;border-radius:2px 2px 0 0;padding:12px 8px;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:2px;text-align:center;position:relative;overflow:hidden;transition:background .2s}
+.step{flex:1;border:1px solid var(--L);border-bottom:0;background:var(--K);color:var(--L);border-radius:2px 2px 0 0;padding:12px 8px;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:2px;text-align:center;position:relative;overflow:hidden;transition:background .2s}
 .step b{font-size:clamp(20px,3vw,30px);line-height:1}
-.step span{font-size:13px;opacity:.9}
-.step i{position:absolute;inset:auto 0 0 0;background:repeating-linear-gradient(135deg,#777 0 2px,transparent 2px 6px);font-style:normal}
-.step.on{background:#fff;color:#0b0b0b;border-color:#fff}
-.step.on i{background:repeating-linear-gradient(135deg,#999 0 2px,transparent 2px 6px)}
+.step span{font-size:13px;opacity:1}
+.step i{position:absolute;inset:auto 0 0 0;background:repeating-linear-gradient(135deg,var(--L) 0 2px,transparent 2px 6px);font-style:normal}
+.step.on{background:var(--L);color:var(--K);border-color:var(--L)}
+.step.on i{background:repeating-linear-gradient(135deg,var(--K) 0 2px,transparent 2px 6px)}
 .step .pc{font-size:13px;font-weight:700;margin-top:auto;position:relative;z-index:1}
 .lvhead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin:5px 5px 22px;border:1px solid var(--ink);outline:1px solid var(--line2);outline-offset:4px;padding:18px 20px}
 .lvhead h2{font-size:clamp(26px,3.4vw,38px);margin:0;line-height:1.1}
@@ -103,11 +103,11 @@ input[type=search]{font:inherit;font-size:16px;padding:8px 12px;border-radius:3p
 .nlist a:hover{border-color:var(--ink)}
 .nlist small{color:var(--mut);font-size:13px;flex:none}
 
-.cont{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--hd);color:#fff;border:1px solid #3a3a3a;border-radius:3px;padding:20px 22px;margin-bottom:18px}
+.cont{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--hd);color:var(--L);border:1px solid var(--L);border-radius:3px;padding:20px 22px;margin-bottom:18px}
 .cont h3{margin:2px 0 4px;font-size:clamp(20px,2.6vw,26px);line-height:1.25}
-.cont p{margin:0;opacity:.92}
-.cont .lbl{font-size:14px;opacity:.9}
-.btn.yb{background:#fff;border-color:#fff;color:#0b0b0b;font-weight:700;font-size:16px;padding:10px 18px}
+.cont p{margin:0;opacity:1}
+.cont .lbl{font-size:14px;opacity:1}
+.btn.yb{background:var(--L);border-color:var(--L);color:var(--K);font-weight:700;font-size:16px;padding:10px 18px}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
 .lcard{display:flex;gap:14px;align-items:flex-start;text-align:start;background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:14px 16px;min-height:44px}
 .lcard:hover{border-color:var(--ink)}
@@ -151,10 +151,10 @@ details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;alig
 .bx .bar{height:14px;background:var(--card);border-radius:3px;overflow:hidden}
 .bx .bar i{display:block;height:100%;background:var(--ink);border-radius:3px}
 .bx b{text-align:end}
-footer{background:var(--hd);color:#ccc;font-size:14px;border-top:1px solid #444}
+footer{background:var(--hd);color:var(--L);font-size:14px;border-top:1px solid var(--L)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 dialog{border:0;border-radius:3px;padding:0;max-width:min(680px,94vw);width:100%;background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog::backdrop{background:rgba(17,17,17,.6)}
 dialog .in{padding:22px}
 dialog h2{margin:0 0 6px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -165,11 +165,11 @@ dialog h2{margin:0 0 6px}
 .more-h{margin:26px 0 4px;font-size:18px}.more-p{margin:0 0 12px;color:var(--mut);font-size:14px}
 .card .tag{font-size:12px;color:var(--mut);display:inline-block;margin-bottom:2px}
 .btn.rec{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);max-width:min(92vw,520px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:3px;font-size:15px;z-index:50;box-shadow:0 6px 24px #0004;opacity:0;pointer-events:none;transition:opacity .2s}
-#toast.on{opacity:1}#toast.good{background:var(--ok);color:#fff}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);max-width:min(92vw,520px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:3px;font-size:15px;z-index:50;box-shadow:0 6px 24px transparent;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}#toast.good{background:var(--ok);color:var(--L)}
 .goal{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:10px 14px;margin:0 0 16px}
 .goal b{margin-inline-end:4px}.goal .gi{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:3px;padding:4px 12px;font-size:14px}
-.goal .gi svg{width:16px;height:16px;opacity:.25}.goal .gi.ok{border-color:var(--ink);background:var(--ink);color:var(--bg)}.goal .gi.ok svg{opacity:1}
+.goal .gi svg{width:16px;height:16px;opacity:1}.goal .gi.ok{border-color:var(--ink);background:var(--ink);color:var(--bg)}.goal .gi.ok svg{opacity:1}
 .goal .gdone{font-style:italic;font-weight:700;font-size:14px}
 .retry{background:var(--card);border-radius:3px;padding:6px 10px;font-size:14px;margin:0 0 8px}
 .cert{border:6px double var(--ink);font-family:var(--serif);border-radius:3px;padding:26px 20px;text-align:center;margin:18px auto 10px;max-width:620px;background:var(--bg)}
@@ -203,8 +203,25 @@ dialog .q{border:0;padding:0}
 .tipc b{display:block;border-bottom:1px solid var(--line);padding-bottom:6px}
 .goal{border-color:var(--line2)}
 dialog{border:1px solid var(--ink);outline:1px solid var(--line2);outline-offset:-6px}
-header p{color:#c4c4c4;opacity:1}
+header p{color:var(--L);opacity:1}
 @media(max-width:560px){.lvhead .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}.stats div{padding:6px 8px;font-size:12px}.stats strong{font-size:22px}}
+/* two colours only */
+.opts button.right::after{content:"  ✓";font-weight:700}
+.opts button.wrong{border-style:dashed}.opts button.wrong::after{content:"  ✗"}
+.fb.bad{border-style:dashed}
+.ln.b .bub{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ln.b .bub::before{border-color:var(--ink)}
+.ln.b .bub small{color:var(--bg);border-color:var(--bg)}
+.ex,.exar,.lt small,.lvhead p,.libp,.note,.ph,.kind,.chip,.stats div,.card .tag,.exar,.more-p{color:var(--ink)!important}
+.exar,.lt small,.card .tag,.kind{font-style:italic}
+.step{border-color:var(--L)}.step.on{border-color:var(--L)}
+.step i{background:repeating-linear-gradient(135deg,var(--L) 0 1.5px,transparent 1.5px 6px)}
+.step.on i{background:repeating-linear-gradient(135deg,var(--K) 0 1.5px,transparent 1.5px 6px)}
+.step .pc{background:var(--K);color:var(--L);padding:0 6px}.step.on .pc{background:var(--L);color:var(--K)}
+.goal .gi svg{opacity:1}
+.q .prog{border:1px solid var(--ink);height:8px;background:var(--bg)}
+.bx .bar{border:1px solid var(--ink);background:var(--bg)}
+.opts button.right,.opts button.wrong{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -215,7 +232,7 @@ header p{color:#c4c4c4;opacity:1}
     <h1>سلّم الإنجليزية</h1>
     <p>تعلّم الإنجليزية من الصفر إلى الإتقان: ست درجات، في كل درجة مفردات بنطقها، وقواعد مشروحة بالعربي، ومحادثات، واختبار.</p>
    </div>
-   <div class="row" style="padding:0;margin:0;gap:8px"><button class="place" id="instBtn" hidden style="background:transparent;color:#fff">ثبّت التطبيق</button><button class="place" id="placeBtn">اختبار تحديد المستوى</button></div>
+   <div class="row" style="padding:0;margin:0;gap:8px"><button class="place" id="instBtn" hidden style="background:transparent;color:var(--L)">ثبّت التطبيق</button><button class="place" id="placeBtn">اختبار تحديد المستوى</button></div>
   </div>
   <nav class="ladder" id="ladder" aria-label="المستويات"></nav>
  </div>
