@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#111111,#f2f2f2);--mut:light-dark(#555555,#a8a8a8);--red:var(--ink);--card:light-dark(#f5f5f5,#1a1a1a);--line:light-dark(#d4d4d4,#3a3a3a);--ok:light-dark(#1d5e3f,#7fcaa0);--bad:light-dark(#8f1d1d,#f09a9a);--hd:#0b0b0b;--serif:"Noto Naskh Arabic","Lora",Georgia,serif;--en:"Lora",Georgia,"Times New Roman",serif}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#111111,#f2f2f2);--mut:light-dark(#555555,#a8a8a8);--red:var(--ink);--card:light-dark(#f3f3f1,#1b1b1b);--tone:light-dark(#ececea,#171717);--line:light-dark(#cfcfcf,#3d3d3d);--line2:light-dark(#9a9a9a,#6a6a6a);--ok:light-dark(#1d5e3f,#7fcaa0);--bad:light-dark(#8f1d1d,#f09a9a);--hd:#0b0b0b;--serif:"Noto Naskh Arabic","Lora",Georgia,serif;--en:"Lora",Georgia,"Times New Roman",serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -37,7 +37,7 @@ header p{margin:0;max-width:60ch;opacity:.8}
 .step.on{background:#fff;color:#0b0b0b;border-color:#fff}
 .step.on i{background:repeating-linear-gradient(135deg,#999 0 2px,transparent 2px 6px)}
 .step .pc{font-size:13px;font-weight:700;margin-top:auto;position:relative;z-index:1}
-.lvhead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+.lvhead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin:5px 5px 22px;border:1px solid var(--ink);outline:1px solid var(--line2);outline-offset:4px;padding:18px 20px}
 .lvhead h2{font-size:clamp(26px,3.4vw,38px);margin:0;line-height:1.1}
 .lvhead p{margin:4px 0 0;color:var(--mut);max-width:65ch}
 .stats{display:flex;gap:20px;flex-wrap:wrap}
@@ -69,7 +69,10 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:3px;border:1px
 .ln{display:flex;gap:10px;align-items:flex-start}
 .ln .who{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--bg);background:var(--ink);border:1px solid var(--ink)}
 .ln.b .who{background:var(--bg);color:var(--ink)}
-.ln .bub{background:var(--card);border-radius:3px;padding:10px 14px;flex:1}
+.ln .bub{position:relative;background:var(--bg);border:1px solid var(--ink);border-radius:3px;padding:10px 14px;flex:1;margin-inline-start:6px}
+.ln .bub::before{content:"";position:absolute;top:12px;right:-7px;width:12px;height:12px;background:inherit;border:1px solid var(--ink);border-width:1px 1px 0 0;transform:rotate(45deg)}
+.ln.b .bub{background:var(--card);border-style:solid;border-color:var(--line2)}.ln.b .bub::before{border-color:var(--line2)}
+.ln .bub small{border-top:1px dashed var(--line);margin-top:6px;padding-top:4px}
 .ln .bub small{display:block;color:var(--mut);font-size:14px}
 .q{max-width:760px}
 .q .prog{height:4px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:18px}
@@ -82,7 +85,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:3px;border:1px
 .fb{min-height:28px;margin:12px 0;font-weight:500}
 .res{text-align:center;padding:24px 0}
 .res .big{font-size:clamp(56px,10vw,96px);font-weight:400;line-height:1;font-family:var(--en)}
-.note{font-size:13px;color:var(--mut);margin-top:24px}
+.note{font-size:13px;color:var(--mut);margin-top:24px;border:1px solid var(--line);padding:10px 14px;background:var(--card)}
 .lib{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .lib h2{font-size:clamp(26px,3.4vw,38px);margin:0 0 8px;line-height:1.1}
 .libp{margin:0 0 18px;color:var(--mut);max-width:70ch}
@@ -123,7 +126,7 @@ input[type=search]{font:inherit;font-size:16px;padding:8px 12px;border-radius:3p
 .lnav{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:20px}
 .tipc{background:var(--card);color:var(--ink);border:1px solid var(--ink);border-radius:3px;padding:16px 18px}
 .tipc p{margin:6px 0 0}
-.rd{max-width:760px}
+.rd{max-width:760px;border:3px double var(--ink)!important;padding:18px 20px!important}
 .rtxt{white-space:pre-line;font-size:18px;line-height:1.8;margin:6px 0;text-align:left}
 .rar{white-space:pre-line;margin:8px 0 0}
 details summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
@@ -182,6 +185,26 @@ h1,h2,h3{font-weight:700;letter-spacing:0}
 header h1{font-weight:700}
 .w{font-family:var(--en);font-weight:700}
 .tabs{border-bottom-width:1px}
+.stats div{border:1px solid var(--line);padding:6px 12px;background:var(--bg)}
+.lgoal{border:1px solid var(--line2);background:var(--card);padding:10px 14px}
+.gram .card>p{border:1px solid var(--line);background:var(--card);padding:10px 14px}
+.gram li{border:1px solid var(--line)}
+.card .ex{border:1px solid var(--line);padding:6px 10px;margin-top:2px;background:var(--card)}
+.card .ex:has(+.exar){border-bottom:0;padding-bottom:0}
+.card .ex+.exar{border:1px solid var(--line);border-top:0;margin-top:-6px;padding:2px 10px 6px;background:var(--card)}
+.q{border:1px solid var(--line);padding:clamp(14px,3vw,24px);background:var(--bg)}
+dialog .q{border:0;padding:0}
+.fb.good,.fb.bad{border:1px solid currentColor;background:var(--bg)}
+.lib,.nov{border-top:1px solid var(--line)}
+.lib{background:var(--tone)}
+.lib h2,.nov h2{border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:12px!important}
+.libp{border-inline-start:0}
+.lib .card{border-color:var(--line2)}
+.tipc b{display:block;border-bottom:1px solid var(--line);padding-bottom:6px}
+.goal{border-color:var(--line2)}
+dialog{border:1px solid var(--ink);outline:1px solid var(--line2);outline-offset:-6px}
+header p{color:#c4c4c4;opacity:1}
+@media(max-width:560px){.lvhead .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}.stats div{padding:6px 8px;font-size:12px}.stats strong{font-size:22px}}
 </style>
 </head>
 <body>
