@@ -105,6 +105,7 @@ textarea{min-height:70px}
 .note{color:var(--mute);font-size:14px}
 dialog{border:0;border-radius:20px;padding:0;width:min(440px,92vw);background:var(--card);color:var(--ink)}
 dialog::backdrop{background:#0009}
+dialog.fb{position:fixed;top:0;bottom:0;left:0;right:0;margin:auto;height:fit-content;max-height:90vh;overflow:auto;z-index:9;box-shadow:0 0 0 100vmax #0009}
 dialog form{display:grid;gap:14px;padding:22px}
 dialog h3{margin:0;font-size:20px}
 .grades{display:flex;gap:6px;flex-wrap:wrap}
@@ -246,8 +247,7 @@ dialog h3{margin:0;font-size:20px}
 </dialog>
 <div id="toast" role="status"><span id="toast-t"></span><a class="btn wa sm" id="toast-wa" href="#" hidden>أرسل للمشرف بالواتساب</a></div>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>window.onerror=function(m,u,l){var b=document.getElementById("v-boot");if(b&&!b.hidden)b.innerHTML='<div class="empty"><b>صار خطأ أثناء التشغيل</b><p>حدّثي الصفحة. إذا تكرر، أرسلي هذي الرسالة للمشرف:</p><p dir="ltr" style="font-size:13px">'+String(m).replace(/[<>&]/g,"")+' @'+l+'</p></div>'};</script>
 <script src="firebase-config.js"></script>
 <script>
 {
@@ -257,7 +257,7 @@ const TYPES=[["small","المراجعة الصغرى"],["big","المراجعة 
 const DEF={name:"",phone:"",dir:"back",base:604,sJuz:30,smallN:5,bigN:20,time:"21:00",since:""};
 const nf=new Intl.NumberFormat("ar-u-nu-arab",{maximumFractionDigits:1});
 const N=x=>nf.format(x);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,"0");
 const keyOf=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -470,7 +470,7 @@ function renderPlan(){
   $("f-add").onsubmit=addStudent;
  }else $("codes").innerHTML=demo?"":`<div><b>رمز دخولك</b><span class="code">${esc(stu)}</span><span class="note">تدخلين فيه من أي جهاز.</span></div>`;
  const f={"p-name":p.name,"p-phone":p.phone,"p-dir":p.dir,"p-base":p.base,"p-sjuz":p.sJuz,"p-small":p.smallN,"p-big":p.bigN,"p-time":p.time};
- for(const [id,v] of Object.entries(f)){const el=$(id);if(document.activeElement!==el)el.value=v??"";el.disabled=ro}
+ for(const [id,v] of Object.entries(f)){const el=$(id);if(document.activeElement!==el)el.value=v==null?"":v;el.disabled=ro}
  $("p-save").hidden=ro;
  sumPlan();
 }
@@ -490,11 +490,15 @@ async function save(k,t,val){
 let pend=null;
 document.addEventListener("click",e=>{
  const d=e.target.closest("[data-do]"),u=e.target.closest("[data-undo]");
- if(d){const t=d.dataset.do,r=rangeFor(today(),t);pend={t,r};$("dlg-title").textContent="تسجيل "+TYPES.find(x=>x[0]===t)[1];$("dlg-rng").textContent=rngTxt(r);$("d-err").value=0;$("d-note").value="";document.querySelector('input[name=g][value="ممتاز"]').checked=true;$("dlg").showModal()}
+ if(d){const t=d.dataset.do,r=rangeFor(today(),t);pend={t,r};$("dlg-title").textContent="تسجيل "+TYPES.find(x=>x[0]===t)[1];$("dlg-rng").textContent=rngTxt(r);$("d-err").value=0;$("d-note").value="";document.querySelector('input[name=g][value="ممتاز"]').checked=true;openDlg()}
  if(u){const t=u.dataset.undo;save(today(),t,null);toast("تم التراجع")}
 });
+let dlgBtn="";
+function openDlg(){const d=$("dlg");if(d.showModal)d.showModal();else{d.setAttribute("open","");d.classList.add("fb")}}
+function closeDlg(){const d=$("dlg");if(d.close&&d.open&&!d.classList.contains("fb"))d.close();else{d.removeAttribute("open");d.classList.remove("fb")}}
+$("d-ok").addEventListener("click",()=>{dlgBtn="ok"});$("d-cancel").addEventListener("click",()=>{dlgBtn="cancel"});
 $("dlg-form").addEventListener("submit",e=>{
- const btn=e.submitter&&e.submitter.value;if(btn!=="ok"||!pend)return;
+ e.preventDefault();const btn=(e.submitter&&e.submitter.value)||dlgBtn;dlgBtn="";closeDlg();if(btn!=="ok"||!pend)return;
  const {t,r}=pend,k=today(),err=Math.max(0,Number($("d-err").value)||0),grade=(document.querySelector("input[name=g]:checked")||{}).value||"",note=$("d-note").value.trim().slice(0,300);
  const pages=r[1]-r[0]+1;
  save(k,t,{done:true,a:r[0],b:r[1],pages,err,grade,note,at:Date.now()});
@@ -535,12 +539,16 @@ $("plan-form").addEventListener("submit",e=>{
 setInterval(()=>{if(view==="today")renderToday()},60000);
 
 render();
-(()=>{
- const cfg=window.FIREBASE_CONFIG;
- try{if(window.firebase&&cfg&&cfg.apiKey&&!/ضع|PASTE/.test(cfg.apiKey)){firebase.initializeApp(cfg);fs=firebase.firestore();fs.enablePersistence({synchronizeTabs:true}).catch(()=>{})}}catch(e){console.error(e);fs=null}
- booting=false;
- if(!fs){demo=true;$("demo").hidden=false}sess=loadSess();
- start();
+(function(){
+ var cfg=window.FIREBASE_CONFIG,real=!!(cfg&&cfg.apiKey&&!/ضع|PASTE/.test(cfg.apiKey));
+ function go(){if(!booting)return;booting=false;
+  try{if(real&&window.firebase&&firebase.firestore){firebase.initializeApp(cfg);fs=firebase.firestore();fs.enablePersistence({synchronizeTabs:true}).catch(function(){})}}catch(e){console.error(e);fs=null}
+  if(!fs){demo=true;$("demo").hidden=false}
+  sess=loadSess();start()}
+ if(!real){go();return}
+ function ld(src){return new Promise(function(ok,no){var x=document.createElement("script");x.src=src;x.onload=ok;x.onerror=no;document.head.appendChild(x)})}
+ var t=setTimeout(go,8000),B="https://www.gstatic.com/firebasejs/10.12.2/";
+ ld(B+"firebase-app-compat.js").then(function(){return ld(B+"firebase-firestore-compat.js")}).then(function(){clearTimeout(t);go()},function(){clearTimeout(t);go()});
 })();
 }
 </script>
