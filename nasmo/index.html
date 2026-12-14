@@ -116,7 +116,7 @@ dialog h3{margin:0;font-size:20px}
 </style>
 </head>
 <body>
-<div id="demo" class="demo" hidden>وضع تجريبي: قاعدة البيانات ما انربطت بعد، فالبيانات ما تنحفظ.</div>
+<div id="demo" class="demo" hidden>البيانات محفوظة على هذا الجوال، وكل تسميع يوصل المشرف بالواتساب.</div>
 <header class="band">
  <div class="wrap">
   <div class="hd">
@@ -136,6 +136,24 @@ dialog h3{margin:0;font-size:20px}
 
 <main class="band"><div class="wrap">
  <section id="v-boot"><div class="empty">جاري التحميل…</div></section>
+ <section id="v-local" hidden>
+  <div class="login">
+   <div class="lcard st">
+    <h2 style="margin:0">ابدئي الآن</h2>
+    <form id="f-local">
+     <label>اسمك<input id="lo-name" autocomplete="off"></label>
+     <label>رقم واتساب المشرف <small>يوصله كل تسميع، مثال 0551234567</small><input id="lo-phone" dir="ltr" inputmode="tel"></label>
+     <label>الجزء اللي تضبطينه الحين<select id="lo-juz"></select></label>
+     <button class="btn gold">ابدئي</button>
+    </form>
+   </div>
+   <div class="lcard">
+    <h2 style="margin:0">كيف يشتغل؟</h2>
+    <p style="margin:0">يطلع لك كل يوم ورد المراجعة الصغرى والكبرى. إذا سمّعتي اضغطي "سمّعت"، ويفتح لك واتساب برسالة جاهزة للمشرف.</p>
+    <p style="margin:0" class="note">ومن تبويب التقرير الأسبوعي ترسلين له ملخص الأسبوع.</p>
+   </div>
+  </div>
+ </section>
  <section id="v-login" hidden>
   <div class="login">
    <div class="lcard st">
@@ -252,14 +270,15 @@ let db=null,demo=false,booting=true,role=null,view="today",wkOff=0;
 let sess=null,sup=null,studs=[],stu=null,justAdded=null;
 let plan=null,planReady=false,days={},daysReady=false;
 let writing=Promise.resolve();
-const MEM={sups:{},students:{},codes:{},days:{}},subs=[],uS=[],uL=[];
+const LK="nasmo-local";let MEM={sups:{},students:{},codes:{},days:{}};try{const x=JSON.parse(localStorage.getItem(LK)||"null");if(x&&x.days)MEM=x}catch(e){}
+const subs=[],uS=[],uL=[];
 const SK="nasmo-session";
 let fs=null;
 function loadSess(){try{return JSON.parse(localStorage.getItem(SK)||"null")}catch(e){return null}}
 function keepSess(){try{sess?localStorage.setItem(SK,JSON.stringify(sess)):localStorage.removeItem(SK)}catch(e){}}
 const supRef=c=>fs.collection("sups").doc(c);
 const stuRef=(sp,t)=>supRef(sp).collection("students").doc(t);
-const fire=()=>{for(const f of subs.slice())f()};
+const fire=()=>{try{localStorage.setItem(LK,JSON.stringify(MEM))}catch(e){}for(const f of subs.slice())f()};
 // c: "sups" | "codes"
 async function getDoc(c,id){if(demo)return MEM[c][id]||null;const x=await fs.collection(c).doc(id).get();return x.exists?x.data():null}
 async function putSup(c,v){if(demo){MEM.sups[c]=v;fire();return}await supRef(c).set(v)}
@@ -323,7 +342,7 @@ function waLink(num,text){return"https://wa.me/"+(num||"")+"?text="+encodeURICom
 function render(){
  const p=P();
  const inn=!!role;
- $("v-boot").hidden=!booting;$("v-login").hidden=booting||inn;$("nav").hidden=!inn;$("who").hidden=!inn;
+ $("v-boot").hidden=!booting;$("v-login").hidden=booting||inn||demo;$("v-local").hidden=booting||inn||!demo;$("nav").hidden=!inn;$("who").hidden=!inn||demo;
  const who=!inn?"":role==="sup"?"المشرف"+(sup&&sup.name?": "+sup.name:"")+(plan&&plan.name?" · الطالبة: "+plan.name:""):(plan&&plan.name?"أهلًا "+plan.name:"");
  $("sub").textContent=(who?who+" · ":"")+dayLong(today())+" · "+hijri(new Date());
  const sel=$("stu-sel");sel.hidden=role!=="sup"||!studs.length;
@@ -409,7 +428,7 @@ function renderWeek(){
 function reportText(w){const p=P();return`تقرير المتابعة الأسبوعي${p.name?" – "+p.name:""}\nنسبة الإنجاز: ${w.exp?Math.round(w.dn/w.exp*100):0}%\nأوراد سُمّعت: ${w.dn} من ${w.exp}\nصفحات سُمّعت: ${w.pages}\nمجموع الأخطاء: ${w.err}\n`+(w.miss.length?"ما تم:\n- "+w.miss.join("\n- "):"ما فات شيء هذا الأسبوع ✓")}
 
 function renderPlan(){
- const p=P(),ro=role!=="sup";
+ const p=P(),ro=role!=="sup"&&!demo;
  $("plan-ro").hidden=!ro||!plan;$("plan-form").hidden=!plan;
  const cp=(id,t)=>`<button class="btn sm" type="button" data-copy="${esc(t)}">نسخ</button>`;
  if(role==="sup"){
@@ -419,7 +438,7 @@ function renderPlan(){
   `<div><b>إضافة طالبة</b><form id="f-add"><input id="a-name" placeholder="اسم الطالبة" autocomplete="off" aria-label="اسم الطالبة"><button class="btn gold">إضافة</button></form><span class="note">يطلع لها رمز خاص مربوط برمزك.</span></div>`;
   const ci=$("cp-inv");if(ci)ci.onclick=async()=>{try{await navigator.clipboard.writeText(inv);toast("نُسخت الرسالة")}catch(e){toast("ما قدرت أنسخ، استخدم زر الواتساب")}};
   $("f-add").onsubmit=addStudent;
- }else $("codes").innerHTML=`<div><b>رمز دخولك</b><span class="code">${esc(stu)}</span><span class="note">تدخلين فيه من أي جهاز.</span></div>`;
+ }else $("codes").innerHTML=demo?"":`<div><b>رمز دخولك</b><span class="code">${esc(stu)}</span><span class="note">تدخلين فيه من أي جهاز.</span></div>`;
  const f={"p-name":p.name,"p-phone":p.phone,"p-dir":p.dir,"p-base":p.base,"p-sjuz":p.sJuz,"p-small":p.smallN,"p-big":p.bigN,"p-time":p.time};
  for(const [id,v] of Object.entries(f)){const el=$(id);if(document.activeElement!==el)el.value=v??"";el.disabled=ro}
  $("p-save").hidden=ro;
@@ -458,6 +477,11 @@ $("dlg-form").addEventListener("submit",e=>{
 let tt;function toast(t,href){$("toast-t").textContent=t;const a=$("toast-wa");a.hidden=!href;if(href)a.href=href;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),href?15000:3000)}
 
 for(const b of document.querySelectorAll("nav button"))b.onclick=()=>{view=b.dataset.v;render()};
+$("lo-juz").innerHTML=Array.from({length:30},(_,i)=>`<option value="${i+1}"${i===29?" selected":""}>الجزء ${N(i+1)}</option>`).join("");
+$("f-local").onsubmit=async e=>{e.preventDefault();const name=$("lo-name").value.trim().slice(0,60);if(!name)return toast("اكتبي اسمك");const phone=$("lo-phone").value.trim().slice(0,20);
+ const sc=await newCode("sups"),c=await newCode("codes");await putSup(sc,{code:sc,name:"المشرف",phone,at:Date.now()});
+ await putStudent(sc,c,Object.assign({},DEF,{code:c,name,sup:sc,phone,sJuz:Number($("lo-juz").value)||30,since:today()}),true);
+ sess={role:"stu",stu:c,sup:sc};keepSess();view="today";start()};
 $("stu-sel").onchange=e=>openStudent(e.target.value);
 $("logout").onclick=()=>{sess=null;keepSess();start()};
 $("f-sup").onsubmit=async e=>{e.preventDefault();lerr("");const c=norm($("c-sup").value);if(c.length!==8)return lerr("رمز المشرف ٨ أرقام");try{if(!(await getDoc("sups",c)))return lerr("رمز المشرف غير صحيح");sess={role:"sup",sup:c};keepSess();view="today";start()}catch(x){lerr("تعذر الاتصال، حاول مرة ثانية")}};
@@ -469,7 +493,7 @@ $("wk-copy").onclick=async()=>{try{await navigator.clipboard.writeText(reportTex
 $("p-sjuz").innerHTML=Array.from({length:30},(_,i)=>`<option value="${i+1}">الجزء ${N(i+1)}</option>`).join("");
 for(const id of["p-base","p-sjuz","p-small","p-big"])$(id).addEventListener("input",sumPlan);
 $("plan-form").addEventListener("submit",e=>{
- e.preventDefault();if(role!=="sup"||!stu||!plan)return;
+ e.preventDefault();if((role!=="sup"&&!demo)||!stu||!plan)return;
  const old=P(),np={name:$("p-name").value.trim().slice(0,60),phone:$("p-phone").value.trim().slice(0,20),dir:$("p-dir").value,base:Math.min(604,Math.max(0,Number($("p-base").value)||0)),sJuz:Number($("p-sjuz").value)||30,smallN:Math.max(0,Number($("p-small").value)||0),bigN:Math.max(0,Number($("p-big").value)||0),time:$("p-time").value||"21:00"};
  const reset=!plan||np.base!==old.base||np.dir!==old.dir;
  np.since=reset?today():old.since||today();
@@ -484,7 +508,7 @@ render();
  const cfg=window.FIREBASE_CONFIG;
  try{if(window.firebase&&cfg&&cfg.apiKey&&!/ضع|PASTE/.test(cfg.apiKey)){firebase.initializeApp(cfg);fs=firebase.firestore();fs.enablePersistence({synchronizeTabs:true}).catch(()=>{})}}catch(e){console.error(e);fs=null}
  booting=false;
- if(!fs){demo=true;$("demo").hidden=false;sess=null}else sess=loadSess();
+ if(!fs){demo=true;$("demo").hidden=false}sess=loadSess();
  start();
 })();
 }
