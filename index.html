@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>سلّم الإنجليزية</title>
 <meta name="claude:search" content="تطبيق لتعلّم اللغة الإنجليزية بالعربية عبر ستة مستويات من المبتدئ A1 إلى الإتقان C2. يتصفح المتعلم المفردات مع النطق الصوتي، ودروس القواعد، والمحادثات، ثم يختبر نفسه ويراجع كلماته يوميًا بالتكرار المتباعد ويحفظ تقدمه، وفيه حصص مرتبة لمستويي A1 و A2 بتمارين متنوعة، ومعه مكتبة روابط لمصادر مجانية للتأسيس والاحتراف والآيلتس وقائمة 100 رواية متدرجة وبودكاست استماع. واجهة عربية بشريط أحمر وسلّم مستويات صاعد، تشبه دورة لغة أو تطبيق تعليم لغات.">
+<meta name="theme-color" content="#c8102e">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png" type="image/png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="سلّم الإنجليزية">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -154,7 +160,29 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 dialog .in{padding:22px}
 dialog h2{margin:0 0 6px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(max-width:560px){.step span.nm{display:none}.ladder{height:170px}}
+@media(max-width:560px){.step span.nm{display:none}.ladder{height:120px;margin-top:16px}header h1{font-size:30px;margin-bottom:6px}header p{font-size:14px;line-height:1.5}.step{padding:8px 4px}.step b{font-size:18px}.step .pc{font-size:11px}.place{padding:8px 14px;min-height:40px;font-size:14px}.top{gap:10px}}
+.exar{font-size:14px;color:var(--mut);margin-top:2px}
+.gram li .exar{flex-basis:100%;margin:0}
+.gram li{flex-wrap:wrap}
+.more-h{margin:26px 0 4px;font-size:18px}.more-p{margin:0 0 12px;color:var(--mut);font-size:14px}
+.card .tag{font-size:12px;color:var(--mut);display:inline-block;margin-bottom:2px}
+.btn.rec{background:var(--yel);color:#15171b;border-color:var(--yel)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);max-width:min(92vw,520px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;z-index:50;box-shadow:0 6px 24px #0004;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}#toast.good{background:var(--ok);color:#fff}
+.goal{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 16px}
+.goal b{margin-inline-end:4px}.goal .gi{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 12px;font-size:14px}
+.goal .gi svg{width:16px;height:16px;opacity:.25}.goal .gi.ok{border-color:var(--ok);color:var(--ok)}.goal .gi.ok svg{opacity:1}
+.goal .gdone{color:var(--ok);font-weight:700;font-size:14px}
+.retry{background:var(--card);border-radius:8px;padding:6px 10px;font-size:14px;margin:0 0 8px}
+.cert{border:6px double var(--red);border-radius:14px;padding:26px 20px;text-align:center;margin:18px auto 10px;max-width:620px;background:var(--bg)}
+.cert small{letter-spacing:.1em;color:var(--red);font-weight:700}.cert h3{font-size:28px;margin:6px 0}
+.cert input{font:inherit;font-size:24px;font-weight:700;text-align:center;border:0;border-bottom:2px dashed var(--line);background:transparent;color:var(--ink);width:min(100%,380px);padding:4px}
+.cert .lvl{font-size:20px;font-weight:700;color:var(--red)}
+textarea.code{width:100%;min-height:84px;font:13px/1.4 monospace;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--card);color:var(--ink);word-break:break-all}
+.dlg-h3{font-size:17px;margin:16px 0 6px}
+.gsteps{padding-inline-start:20px;margin:8px 0 14px}.gsteps li{margin:6px 0}
+#vq{flex:1;min-width:200px}
+@media print{body *{visibility:hidden}.cert,.cert *{visibility:visible}.cert{position:absolute;inset:20px;margin:0;max-width:none}.cert input{border:0}}
 </style>
 </head>
 <body>
@@ -165,7 +193,7 @@ dialog h2{margin:0 0 6px}
     <h1>سلّم الإنجليزية</h1>
     <p>تعلّم الإنجليزية من الصفر إلى الإتقان: ست درجات، في كل درجة مفردات بنطقها، وقواعد مشروحة بالعربي، ومحادثات، واختبار.</p>
    </div>
-   <button class="place" id="placeBtn">اختبار تحديد المستوى</button>
+   <div class="row" style="padding:0;margin:0;gap:8px"><button class="place" id="instBtn" hidden style="background:#fff;color:var(--red)">ثبّت التطبيق</button><button class="place" id="placeBtn">اختبار تحديد المستوى</button></div>
   </div>
   <nav class="ladder" id="ladder" aria-label="المستويات"></nav>
  </div>
@@ -177,6 +205,7 @@ dialog h2{margin:0 0 6px}
    <div><h2 id="lvTitle"></h2><p id="lvDesc"></p></div>
    <div class="stats" id="stats"></div>
   </div>
+  <div class="goal" id="goal" hidden></div>
   <div class="tabs" role="tablist" id="tabs">
    <button role="tab" data-t="lessons">الحصص</button>
    <button role="tab" data-t="review">المراجعة</button>
@@ -186,7 +215,8 @@ dialog h2{margin:0 0 6px}
    <button role="tab" data-t="quiz">الاختبار</button>
   </div>
   <section id="pane" aria-live="polite"></section>
-  <p class="note">النطق يستخدم الصوت المدمج في جهازك؛ إذا لم تسمع شيئًا فتأكد أن الصوت غير مكتوم. تقدّمك يُحفظ في هذا المتصفح فقط.</p>
+  <p class="note">النطق يستخدم الصوت المدمج في جهازك؛ إذا لم تسمع شيئًا فتأكد أن الصوت غير مكتوم. تقدّمك ينحفظ تلقائيًا في هذا المتصفح.</p>
+  <div class="row" style="margin-top:8px"><button class="btn" id="bkBtn">انقل تقدّمك أو خذ نسخة منه</button><button class="btn" id="helpBtn">طريقة الاستخدام</button></div>
  </div>
 </main>
 
@@ -216,9 +246,12 @@ dialog h2{margin:0 0 6px}
 </footer>
 
 <dialog id="dlg"><div class="in" id="dlgIn"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script src="a1.js"></script>
 <script src="a2.js"></script>
+<script src="tr.js"></script>
+<script src="more.js"></script>
 <script>
 {
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
@@ -286,11 +319,16 @@ try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 S.les=S.les||{};
 L[0].lessons=window.A1L||null;
 L[1].lessons=window.A2L||null;
-S.srs=S.srs||{};S.days=S.days||[];
+S.srs=S.srs||{};S.days=S.days||[];S.cert=S.cert||{};
+if(!S.v){if(Object.keys(S.les).length||Object.keys(S.srs).length)S.seen=1;const n={};Object.keys(S.les).forEach(k=>{const m=k.match(/^a1-(\d+)$/);n[m?'a1-'+(+m[1]+1):k]=S.les[k]});S.les=n;S.v=2}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+save();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
 window.claude?.hot?.snapshot?.(()=>S);
 
-let rate=0.9, Q=null;
+let Q=null;
+const curRate=()=>S.rate||{a1:0.75,a2:0.85}[S.lvl]||0.9;
+const RATES=[[0.6,'بطيئة جدًا'],[0.75,'بطيئة'],[0.85,'هادئة'],[0.9,'عادية'],[1.1,'سريعة']];
+const rateSel=()=>`<label>سرعة النطق <select id="rate">${RATES.map(r=>`<option value="${r[0]}"${r[0]===curRate()?' selected':''}>${r[1]}</option>`).join('')}</select></label>`;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lv=()=>L.find(x=>x.id===S.lvl)||L[0];
@@ -301,12 +339,36 @@ function say(t,r){
   const s=window.speechSynthesis; if(!s) return;
   s.cancel();
   const u=new SpeechSynthesisUtterance(t.replace(/___/g,'blank'));
-  u.lang='en-US'; u.rate=r||rate;
+  u.lang='en-US'; u.rate=r||curRate();
   const v=s.getVoices().find(v=>/^en(-|_)(US|GB)/i.test(v.lang));
   if(v) u.voice=v;
   s.speak(u);
  }catch(e){}
 }
+
+const tr=e=>{const T=window.TR||{};return T[e]||T[String(e).replace(/\s*\(.*?\)/g,'').trim()]||''};
+const trH=(e,ar)=>{const t=ar||tr(e);return t?`<div class="exar">${esc(t)}</div>`:''};
+const moreW=x=>(window.MORE||{})[x.t]||[];
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const micB=(t,lbl)=>SR?`<button class="btn" data-mic="${esc(t)}" aria-label="قلها بصوتك وشوف نطقك">${MIC} ${lbl||'قلها'}</button>`:'';
+let framed=false;try{framed=window.top!==window}catch(e){framed=true}
+let TT=null;
+function toast(h,cls){const t=$('toast');t.innerHTML=h;t.className='on '+(cls||'');clearTimeout(TT);TT=setTimeout(()=>t.className='',cls==='wait'?9000:5000)}
+let REC=null;
+function sim(a,b){const A=norm(a).split(' ').filter(Boolean),B=new Set(norm(b).split(' '));return A.length?A.filter(w=>B.has(w)).length/A.length:0}
+function listenMic(b){
+ if(REC){try{REC.abort()}catch(e){}REC=null;return}
+ try{speechSynthesis.cancel()}catch(e){}
+ const tgt=b.dataset.mic, r=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=5;
+ b.classList.add('rec');toast('تكلّم الحين، قل: '+rich(tgt),'wait');
+ r.onresult=ev=>{const alts=[...ev.results[0]].map(x=>x.transcript),sc=Math.max(...alts.map(a=>sim(tgt,a))),h=rich(alts[0]||'');
+  if(sc>=0.85){toast('ممتاز! نطقك واضح: '+h,'good');mark();save()}else toast((sc>=0.5?'قريب، حاول مرة ثانية. سمعت: ':'ما زبطت. اسمع النطق وحاول مرة ثانية. سمعت: ')+h)};
+ r.onerror=ev=>toast(ev.error==='not-allowed'||ev.error==='service-not-allowed'?(framed?'المايكروفون ما يشتغل داخل هذي المعاينة. افتح رابط الموقع نفسه وجرّب.':'المايكروفون غير مسموح. اسمح للموقع باستخدامه من إعدادات المتصفح.'):ev.error==='no-speech'?'ما سمعت شي. قرّب الجوال وتكلّم بوضوح.':'ما قدرت أسمعك، جرّب مرة ثانية.');
+ r.onend=()=>{b.classList.remove('rec');REC=null};
+ REC=r;try{r.start()}catch(e){b.classList.remove('rec');REC=null;toast('ما قدرت أشغّل المايكروفون.')}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mic]');if(b)listenMic(b)});
 
 const lkey=(l,k)=>l.id+'-'+(k+1);
 const passed=(l,k)=>(S.les[lkey(l,k)]||0)>=70;
@@ -334,18 +396,37 @@ function head(){
  if(S.tab==='lessons'&&!l.lessons)S.tab='vocab';
  document.querySelectorAll('#tabs button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.t===S.tab);b.hidden=b.dataset.t==='lessons'&&!l.lessons});
  const nd=dueList().length, rb=document.querySelector('#tabs [data-t=review]'); rb.textContent=nd?`المراجعة (${nd})`:'المراجعة';
+ document.querySelector('#tabs [data-t=quiz]').textContent=l.lessons?'اختبار المستوى':'الاختبار';
+ const g=dg(), lo=g.les>=1, ro=!nd, gl=$('goal'); gl.hidden=!l.lessons;
+ gl.innerHTML=`<b>هدف اليوم</b><button class="gi${lo?' ok':''}" data-t="lessons">${CHK} حصة وحدة</button><button class="gi${ro?' ok':''}" data-t="review">${CHK} ${nd?'راجع '+nd+' كلمة':'المراجعة'}</button>${lo&&ro?'<span class="gdone">خلصت هدف اليوم، كفو!</span>':''}`;
 }
 
+function dg(){if(!S.dg||S.dg.d!==today())S.dg={d:today(),les:0};return S.dg}
+let VQ='',VN=48;
+function allW(l){const m=new Map();
+ l.lessons.forEach((x,k)=>{x.words.forEach(w=>{if(!m.has(w[0]))m.set(w[0],[w[0],w[1],w[2],k,0,''])});moreW(x).forEach(w=>{if(!m.has(w[0]))m.set(w[0],[w[0],w[1],w[2],k,1,w[3]])})});
+ l.words.forEach(w=>{if(!m.has(w[0]))m.set(w[0],[w[0],w[1],w[2],-1,0,''])});
+ return [...m.values()]}
+function vgrid(){
+ const l=lv(),q=VQ.trim().toLowerCase(),all=allW(l),ws=all.filter(w=>!q||w[0].toLowerCase().includes(q)||w[1].includes(q)),sh=ws.slice(0,VN);
+ return `<p style="grid-column:1/-1;margin:0;color:var(--mut)">${q?`لقيت ${ws.length} كلمة`:`${all.length} كلمة في هذا المستوى، من الحصص ومعها كلمات زيادة`}. اللي تضغط عليها «احفظها» تنضاف لمراجعتك اليومية.</p>`+
+ sh.map(w=>{const k=l.id+':'+w[0],d=!!S.srs[w[0]];
+  return `<div class="card${d?' done':''}"><span class="tag">${w[3]<0?'كلمة عامة':'الحصة '+(w[3]+1)+(w[4]?' · زيادة':'')}</span><div class="w" lang="en">${esc(w[0])}</div><div class="ar">${esc(w[1])}</div><div class="ex" lang="en">${esc(w[2])}</div>${trH(w[2],w[5])}
+  <div class="row"><button class="btn" data-say="${esc(w[0])}">${SPK} الكلمة</button><button class="btn" data-say="${esc(w[2])}">${SPK} الجملة</button>${micB(w[0])}<button class="btn${d?' okb':''}" data-learn="${esc(k)}" ${d?'disabled':''}>${CHK} ${d?'في مراجعتك':'احفظها'}</button></div></div>`}).join('')+
+ (ws.length>VN?`<button class="btn" id="vMore" style="grid-column:1/-1;justify-self:center">اعرض ${ws.length-VN} كلمة زيادة</button>`:'')+(ws.length?'':'<p style="grid-column:1/-1">ما لقيت كلمة بهذا البحث.</p>');
+}
+document.addEventListener('input',e=>{if(e.target.id==='vq'){VQ=e.target.value;VN=48;$('vgrid').innerHTML=vgrid()}});
 function vocab(){
+ if(lv().lessons) return `<div class="tool">${rateSel()}<label for="vq" class="sr">ابحث</label><input id="vq" type="search" placeholder="ابحث عن كلمة بالإنجليزي أو بالعربي" autocomplete="off" value="${esc(VQ)}"></div><div class="grid" id="vgrid">${vgrid()}</div>`;
  const l=lv();
- return `<div class="tool"><label>سرعة النطق <select id="rate"><option value="0.6">بطيئة</option><option value="0.9">عادية</option><option value="1.1">سريعة</option></select></label><button class="btn" id="playAll">${SPK} استمع لكل الكلمات</button></div>
+ return `<div class="tool">${rateSel()}<button class="btn" id="playAll">${SPK} استمع لكل الكلمات</button></div>
  <div class="grid">${l.words.map(w=>{const k=l.id+':'+w[0],d=!!S.learned[k];
-  return `<div class="card${d?' done':''}"><div class="w" lang="en">${esc(w[0])}</div><div class="ar">${esc(w[1])}</div><div class="ex" lang="en">${esc(w[2])}</div>
-  <div class="row"><button class="btn" data-say="${esc(w[0])}" aria-label="انطق الكلمة">${SPK} الكلمة</button><button class="btn" data-say="${esc(w[2])}" aria-label="انطق الجملة">${SPK} الجملة</button><button class="btn${d?' okb':''}" data-learn="${esc(k)}">${CHK} ${d?'حفظتها':'احفظها'}</button></div></div>`}).join('')}</div>`;
+  return `<div class="card${d?' done':''}"><div class="w" lang="en">${esc(w[0])}</div><div class="ar">${esc(w[1])}</div><div class="ex" lang="en">${esc(w[2])}</div>${trH(w[2])}
+  <div class="row"><button class="btn" data-say="${esc(w[0])}" aria-label="انطق الكلمة">${SPK} الكلمة</button><button class="btn" data-say="${esc(w[2])}" aria-label="انطق الجملة">${SPK} الجملة</button>${micB(w[0])}<button class="btn${d?' okb':''}" data-learn="${esc(k)}">${CHK} ${d?'حفظتها':'احفظها'}</button></div></div>`}).join('')}</div>`;
 }
 
 function gram(){
- return `<div class="gram">${lv().gram.map(g=>`<div class="card"><h3>${esc(g.t)}</h3><p style="margin:0">${esc(g.d)}</p><ul>${g.ex.map(e=>`<li><span lang="en">${esc(e)}</span><button class="btn" data-say="${esc(e.replace(/\(.*?\)/g,''))}" aria-label="استمع">${SPK}</button></li>`).join('')}</ul></div>`).join('')}</div>`;
+ return `<div class="gram">${lv().gram.map(g=>`<div class="card"><h3>${esc(g.t)}</h3><p style="margin:0">${esc(g.d)}</p><ul>${g.ex.map(e=>`<li><span lang="en">${esc(e)}</span><button class="btn" data-say="${esc(e.replace(/\(.*?\)/g,''))}" aria-label="استمع">${SPK}</button>${trH(e)}</li>`).join('')}</ul></div>`).join('')}</div>`;
 }
 
 function talk(){
@@ -355,6 +436,15 @@ function talk(){
 }
 
 function buildQuiz(l){
+ if(l.lessons){
+  const pool=[];l.lessons.forEach(x=>x.ex.forEach(e=>{if(e[0]==='mc')pool.push(e)}));
+  const g=shuf(pool).slice(0,12).map(e=>{const c=e[2][e[3]],o=shuf(e[2]);return{q:e[1],o,a:o.indexOf(c)}});
+  const ws=allW(l).filter(w=>w[3]>=0),pk=shuf(ws).slice(0,8);
+  const v=pk.map((w,i)=>{const others=shuf(ws.filter(x=>x[1]!==w[1])).slice(0,3);
+   if(i%2){const o=shuf([w[0],...others.map(x=>x[0])]);return{q:`كيف تقول «${w[1]}» بالإنجليزي؟`,o,a:o.indexOf(w[0])}}
+   const o=shuf([w[1],...others.map(x=>x[1])]);return{q:`ما معنى كلمة «${w[0]}»؟`,o,a:o.indexOf(w[1]),say:w[0]}});
+  return {items:shuf([...g,...v]),i:0,right:0,picked:null,lvl:l.id,exam:1};
+ }
  const g=l.quiz.map(q=>({q:q[0],o:q[1],a:q[2],en:true}));
  const v=shuf(l.words).slice(0,5).map(w=>{
   const others=shuf(l.words.filter(x=>x!==w)).slice(0,3).map(x=>x[1]);
@@ -369,13 +459,16 @@ function quiz(){
  if(Q.i>=Q.items.length){
   const pc=Math.round(Q.right/Q.items.length*100);
   const pass=pc>=70;
-  return `<div class="q res"><div class="big">${pc}%</div><p>${Q.right} إجابة صحيحة من ${Q.items.length}. ${pass?'أحسنت! أنت جاهز للانتقال إلى الدرجة التالية.':'راجع المفردات والقواعد ثم حاول مرة أخرى — النجاح من 70%.'}</p><div class="row" style="justify-content:center"><button class="btn pri" id="again">اختبار جديد</button>${pass&&S.lvl!=='c2'?'<button class="btn okb" id="next">المستوى التالي</button>':''}</div></div>`;
+  const l=lv(),c=S.cert[l.id];
+  const cert=Q.exam&&pass&&c?`<div class="cert" id="cert"><small>شهادة إتمام مستوى</small><h3>سلّم الإنجليزية</h3><p style="margin:4px 0">نشهد أن</p><label for="certName" class="sr">اسمك</label><input id="certName" value="${esc(S.name||'')}" placeholder="اكتب اسمك هنا" autocomplete="name"><p>أنهى المستوى <span class="lvl"><bdi lang="en">${l.code}</bdi> — ${l.name}</span><br>ونجح في اختبار نهاية المستوى بنتيجة ${c.pc}%</p><p style="color:var(--mut);margin:0">بتاريخ ${esc(c.d)}</p></div><p class="note" style="text-align:center">الشهادة للتحفيز وليست شهادة رسمية. اكتب اسمك ثم اطبعها أو صوّرها.</p><div class="row" style="justify-content:center"><button class="btn" id="printCert">اطبع الشهادة</button></div>`:'';
+  return `<div class="q res"><div class="big">${pc}%</div><p>${Q.right} إجابة صحيحة من ${Q.items.length}. ${pass?(Q.exam?'مبروك! نجحت في اختبار نهاية المستوى.':'أحسنت! أنت جاهز للانتقال إلى الدرجة التالية.'):(Q.exam?'تحتاج 70% عشان تنجح. ارجع للحصص اللي حسيت إنها صعبة، وجرّب مرة ثانية.':'راجع المفردات والقواعد ثم حاول مرة أخرى — النجاح من 70%.')}</p>${cert}<div class="row" style="justify-content:center"><button class="btn pri" id="again">اختبار جديد</button>${pass&&S.lvl!=='c2'?'<button class="btn okb" id="next">المستوى التالي</button>':''}</div></div>`;
  }
+ if(Q.exam&&Q.i===0&&Q.picked==null&&!Q.go) return `<div class="cont"><div><span class="lbl">اختبار نهاية المستوى</span><h3>${Q.items.length} سؤال من كل حصص <bdi lang="en">${lv().code}</bdi></h3><p>تنجح من 70%، وإذا نجحت تطلع لك شهادة إتمام باسمك. ${lv().lessons.every((x,k)=>passed(lv(),k))?'خلصت كل الحصص، أنت جاهز.':'ننصحك تخلص الحصص أول، بس تقدر تجرب الحين.'}</p></div><button class="btn yb" id="examGo">ابدأ الاختبار</button></div>`;
  const it=Q.items[Q.i];
  return `<div class="q"><div class="prog"><i style="width:${Q.i/Q.items.length*100}%"></i></div><p style="color:var(--mut);margin:0 0 6px">سؤال ${Q.i+1} من ${Q.items.length}</p>
- <h3 ${it.en?'lang="en"':''}>${esc(it.q)}</h3>${it.say||it.en?`<div class="tool"><button class="btn" data-say="${esc(it.say||it.q)}">${SPK} استمع</button></div>`:''}
- <div class="opts">${it.o.map((o,i)=>{let c='';if(Q.picked!=null){if(i===it.a)c='right';else if(i===Q.picked)c='wrong'}return `<button data-opt="${i}" class="${c}" ${it.en?'lang="en"':''} ${Q.picked!=null?'disabled':''}>${esc(o)}</button>`}).join('')}</div>
- <div class="fb">${Q.picked==null?'':Q.picked===it.a?'<span style="color:var(--ok)">إجابة صحيحة</span>':'<span style="color:var(--bad)">الإجابة الصحيحة: <span lang="'+(it.en?'en':'ar')+'">'+esc(it.o[it.a])+'</span></span>'}</div>
+ <h3 ${isAr(it.q)?'':'lang="en"'}>${isAr(it.q)?rich(it.q):esc(it.q)}</h3>${it.say||!isAr(it.q)?`<div class="tool"><button class="btn" data-say="${esc(it.say||it.q)}">${SPK} استمع</button></div>`:''}
+ <div class="opts">${it.o.map((o,i)=>{let c='';if(Q.picked!=null){if(i===it.a)c='right';else if(i===Q.picked)c='wrong'}return `<button data-opt="${i}" class="${c}" ${isAr(o)?'':'lang="en"'} ${Q.picked!=null?'disabled':''}>${isAr(o)?rich(o):esc(o)}</button>`}).join('')}</div>
+ <div class="fb">${Q.picked==null?'':Q.picked===it.a?'<span style="color:var(--ok)">إجابة صحيحة</span>':'<span style="color:var(--bad)">الإجابة الصحيحة: '+(isAr(it.o[it.a])?rich(it.o[it.a]):'<span lang="en">'+esc(it.o[it.a])+'</span>')+'</span>'}</div>
  ${Q.picked!=null?'<button class="btn pri" id="nextQ">التالي</button>':''}</div>`;
 }
 
@@ -395,12 +488,13 @@ function buildEx(x){
  it.push({k:'listen',t:w[3][0],acc:[w[3][0]],hint:'اسمع واكتب الكلمة'});
  x.ex.forEach(e=>{
   if(e[0]==='mc')it.push(mcItem(e[1],e[2],e[3],e[4]));
+  else if(e[0]==='hear')it.push(mcItem('اسمع الكلمة واختر المكتوبة صح',e[2],e[3],e[4],{say:e[1],hear:1}));
   else if(e[0]==='type')it.push({k:'type',q:e[1],acc:e[2],why:e[3]});
   else if(e[0]==='listen')it.push({k:'listen',t:e[1],acc:e[2],hint:e[3]});
   else if(e[0]==='order'){const tk=toks(e[1]);let sh=shuf(tk.map((t,i)=>i));for(let n=0;n<6&&sh.every((v,i)=>v===i);n++)sh=shuf(sh);it.push({k:'order',t:e[1],ar:e[2],tk,sh,pick:[]})}
  });
  x.read.q.forEach(q=>it.push(mcItem(q[0],q[1],q[2],'ارجع لخطوة «اقرأ واسمع» لو احتجت.')));
- return {it,i:0,right:0,res:null,val:''};
+ return {it,i:0,right:0,res:null,val:'',n0:it.length,wrong:[],rr:0,fin:0};
 }
 const STEPS=['الكلمات','القاعدة','اقرأ واسمع','التمارين'];
 function lessons(){
@@ -410,14 +504,15 @@ function lessons(){
  <div class="lgrid">${l.lessons.map((x,k)=>{const sc=S.les[lkey(l,k)],ok=passed(l,k);
   const st=ok?`<span class="chip ok">تمت · ${sc}%</span>`:k===n?'<span class="chip nx">التالية</span>':sc!=null?`<span class="chip">${sc}% · أعدها</span>`:'';
   return `<button class="lcard${ok?' done':''}" data-a="open" data-i="${k}"><span class="num">${k+1}</span><span class="lt"><b>${rich(x.t)}</b><small>${rich(x.goal)}</small>${st}</span></button>`}).join('')}</div>
- <p class="note">كل حصة تقريبًا 15 دقيقة: كلمات، ثم قاعدة، ثم نص تقرأه وتسمعه، ثم تمارين. تنجح الحصة إذا جبت 70% أو أكثر في التمارين.</p>`;
+ <div class="tool" style="margin-top:14px">${rateSel()}</div><p class="note">كل حصة تقريبًا 15 دقيقة: كلمات، ثم قاعدة، ثم نص تقرأه وتسمعه، ثم تمارين. تنجح الحصة إذا جبت 70% أو أكثر في التمارين.</p>`;
 }
 function lessonView(l,x){
  const k=LS.i, st=LS.step;
  const nav=(lbl)=>`<div class="lnav">${st>0?`<button class="btn" data-a="step" data-s="${st-1}">السابق</button>`:''}<button class="btn pri" data-a="step" data-s="${st+1}">${lbl}</button></div>`;
  let body='';
- if(st===0) body=`<p class="lgoal">${rich(x.goal)}</p><div class="grid">${x.words.map(w=>`<div class="card"><div class="w" lang="en">${esc(w[0])}</div><div class="ar">${esc(w[1])}</div><div class="ex" lang="en">${esc(w[2])}</div><div class="row"><button class="btn" data-say="${esc(w[0])}">${SPK} الكلمة</button><button class="btn" data-say="${esc(w[2])}">${SPK} الجملة</button></div></div>`).join('')}</div>`+nav('التالي: القاعدة');
- else if(st===1) body=`<div class="gram"><div class="card"><h3>${esc(x.g.t)}</h3><p style="margin:0">${rich(x.g.d)}</p><ul>${x.g.ex.map(e=>`<li><span lang="en">${esc(e)}</span><button class="btn" data-say="${esc(e)}" aria-label="استمع">${SPK}</button></li>`).join('')}</ul></div><div class="tipc"><b>انتبه، خطأ شائع عند العرب</b><p>${rich(x.tip)}</p></div></div>`+nav('التالي: اقرأ واسمع');
+ if(st===0){const wc=w=>`<div class="card"><div class="w" lang="en">${esc(w[0])}</div><div class="ar">${esc(w[1])}</div><div class="ex" lang="en">${esc(w[2])}</div>${trH(w[2],w[3])}<div class="row"><button class="btn" data-say="${esc(w[0])}">${SPK} الكلمة</button><button class="btn" data-say="${esc(w[2])}">${SPK} الجملة</button>${micB(w[0])}</div></div>`,mw=moreW(x);
+  body=`<p class="lgoal">${rich(x.goal)}</p><div class="grid">${x.words.map(wc).join('')}</div>${mw.length?`<h3 class="more-h">كلمات زيادة لنفس الموضوع</h3><p class="more-p">ما تدخل في التمارين، بس تنضاف لمراجعتك لما تنجح الحصة.</p><div class="grid">${mw.map(wc).join('')}</div>`:''}`+nav('التالي: القاعدة')}
+ else if(st===1) body=`<div class="gram"><div class="card"><h3>${esc(x.g.t)}</h3><p style="margin:0">${rich(x.g.d)}</p><ul>${x.g.ex.map(e=>`<li><span lang="en">${esc(e)}</span><button class="btn" data-say="${esc(e)}" aria-label="استمع">${SPK}</button>${micB(e,'')}${trH(e)}</li>`).join('')}</ul></div><div class="tipc"><b>انتبه، خطأ شائع عند العرب</b><p>${rich(x.tip)}</p></div></div>`+nav('التالي: اقرأ واسمع');
  else if(st===2) body=`<div class="card rd"><div class="row" style="padding:0 0 6px;margin:0"><button class="btn pri" data-say="${esc(x.read.r.replace(/^[A-Za-z]+: /gm,''))}">${SPK} اسمع النص</button><button class="btn" data-a="slowr">${SPK} ببطء</button></div><p lang="en" class="rtxt">${esc(x.read.r)}</p><details><summary>اعرض الترجمة</summary><p class="rar">${esc(x.read.ar)}</p></details></div><p class="note" style="margin-top:12px">اقرأ النص بصوت عالٍ مع التسجيل مرتين، ثم انتقل للتمارين. أسئلة النص موجودة في التمارين.</p>`+nav('ابدأ التمارين');
  else body=exView(l,x);
  return `<div class="lhead"><button class="btn" data-a="back">كل الحصص</button><h3>الحصة ${k+1}: ${rich(x.t)}</h3></div>
@@ -427,12 +522,12 @@ function exView(l,x){
  if(!LS.X) LS.X=buildEx(x);
  const X=LS.X, n=X.it.length;
  if(X.i>=n){
-  const pc=Math.round(X.right/n*100), ok=pc>=70, last=LS.i===l.lessons.length-1;
-  return `<div class="q res"><div class="big">${pc}%</div><p>${X.right} صح من ${n}. ${ok?(last?'خلصت حصص المستوى كلها! جرّب «الاختبار» عشان تتأكد إنك جاهز للمستوى اللي بعده.':'ممتاز، الحصة تمت. كلماتها انضافت لـ«المراجعة» عشان ترجع لك في الوقت المناسب.'):'تحتاج 70% عشان تنجح الحصة. راجع القاعدة والكلمات وجرّب مرة ثانية.'}</p>
-  <div class="row" style="justify-content:center">${ok&&!last?`<button class="btn pri" data-a="open" data-i="${LS.i+1}">الحصة التالية</button>`:''}${ok&&last?'<button class="btn pri" data-t="quiz">اختبار المستوى</button>':''}<button class="btn" data-a="redo">أعد التمارين</button><button class="btn" data-a="back">كل الحصص</button></div></div>`;
+  const pc=Math.round(X.right/X.n0*100), ok=pc>=70, last=LS.i===l.lessons.length-1;
+  return `<div class="q res"><div class="big">${pc}%</div><p>${X.right} صح من ${X.n0}.${X.wrong.length?` وفي جولة تصحيح الأخطاء صححت ${X.rr} من ${X.wrong.length}.`:''} ${ok?(last?'خلصت حصص المستوى كلها! جرّب «الاختبار» عشان تتأكد إنك جاهز للمستوى اللي بعده.':'ممتاز، الحصة تمت. كلماتها انضافت لـ«المراجعة» عشان ترجع لك في الوقت المناسب.'):'تحتاج 70% عشان تنجح الحصة. راجع القاعدة والكلمات وجرّب مرة ثانية.'}</p>
+  <div class="row" style="justify-content:center">${ok&&!last?`<button class="btn pri" data-a="open" data-i="${LS.i+1}">الحصة التالية</button>`:''}${ok&&last?'<button class="btn pri" data-t="quiz">اختبار نهاية المستوى</button>':''}<button class="btn" data-a="redo">أعد التمارين</button><button class="btn" data-a="back">كل الحصص</button></div></div>`;
  }
  const it=X.it[X.i], done=X.res!=null;
- let h=`<div class="q"><div class="prog"><i style="width:${X.i/n*100}%"></i></div><p style="color:var(--mut);margin:0 0 6px">تمرين ${X.i+1} من ${n}</p>`;
+ let h=`<div class="q"><div class="prog"><i style="width:${X.i/n*100}%"></i></div>${X.i<X.n0?`<p style="color:var(--mut);margin:0 0 6px">تمرين ${X.i+1} من ${X.n0}</p>`:`<p class="retry">جولة تصحيح الأخطاء: ${X.i-X.n0+1} من ${n-X.n0} · هذي الأسئلة اللي غلطت فيها، وما تأثر على درجتك</p>`}`;
  const inp=`<input id="exIn" type="text" lang="en" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب هنا بالإنجليزي" value="${esc(X.val)}" ${done?'disabled':''}>`;
  const chk=done?'':'<button class="btn pri" data-a="check">تحقّق</button>';
  if(it.k==='mc'){
@@ -448,24 +543,26 @@ function exView(l,x){
  }
  if(done){
   const right=it.k==='mc'?it.o[it.a]:it.k==='order'?it.t:it.acc[0];
-  h+=`<div class="fb ${X.res?'good':'bad'}">${X.res?'صح!':'الإجابة الصحيحة: <span lang="en">'+esc(right)+'</span>'}${it.why?`<small>${rich(it.why)}</small>`:''}</div><button class="btn pri" data-a="next">${X.i+1<n?'التالي':'شوف النتيجة'}</button>`;
+  h+=`<div class="fb ${X.res?'good':'bad'}">${X.res?'صح!':'الإجابة الصحيحة: <span lang="en">'+esc(right)+'</span>'}${it.why?`<small>${rich(it.why)}</small>`:''}</div><button class="btn pri" data-a="next">${X.i+1<n?'التالي':!X.fin&&X.wrong.length?'جولة تصحيح الأخطاء':'شوف النتيجة'}</button>`;
  }
  return h+'</div>';
 }
+function autoHear(){const X=LS&&LS.step===3&&LS.X,it=X&&X.it[X.i];if(it&&it.hear&&X.res==null)setTimeout(()=>say(it.say),250)}
 function lessonAct(t){
  const a=t.dataset.a, l=lv();
  if(a==='open'){LS={i:+t.dataset.i,step:0,X:null};S.tab='lessons';setHash(l.id+'-'+(LS.i+1));render();$('tabs').scrollIntoView({block:'start'});return}
  if(a==='back'){LS=null;setHash(l.id);render();return}
  if(!LS) return;
  const x=l.lessons[LS.i];
- if(a==='step'){LS.step=Math.min(3,+t.dataset.s);render();$('tabs').scrollIntoView({block:'start'});return}
+ if(a==='step'){LS.step=Math.min(3,+t.dataset.s);render();$('tabs').scrollIntoView({block:'start'});autoHear();return}
  if(a==='slowr'){say(x.read.r.replace(/^[A-Za-z]+: /gm,''),0.65);return}
  const X=LS.X; if(!X) return; const it=X.it[X.i];
  if(a==='slow'){say(it.t,0.6);return}
- if(a==='redo'){LS.X=null;render();return}
+ if(a==='redo'){LS.X=null;render();autoHear();return}
  if(a==='next'){X.i++;X.res=null;X.val='';
-  if(X.i>=X.it.length){const pc=Math.round(X.right/X.it.length*100),key=lkey(l,LS.i);S.les[key]=Math.max(S.les[key]||0,pc);if(pc>=70)addCards(l.lessons[LS.i].words);mark();save()}
-  render();return}
+  if(X.i===X.n0&&!X.fin){X.fin=1;const pc=Math.round(X.right/X.n0*100),key=lkey(l,LS.i);S.les[key]=Math.max(S.les[key]||0,pc);if(pc>=70){addCards(x.words);addCards(moreW(x));dg().les++}mark();save();
+   X.wrong.forEach(j=>{const o=X.it[j];X.it.push(o.k==='order'?Object.assign({},o,{pick:[]}):Object.assign({},o))})}
+  render();autoHear();return}
  if(X.res!=null) return;
  if(a==='mc'){X.val=+t.dataset.o;X.res=X.val===it.a}
  else if(a==='tile'){it.pick.push(+t.dataset.j);render();return}
@@ -474,7 +571,7 @@ function lessonAct(t){
   if(it.k==='order'){if(!it.pick.length)return;X.res=norm(it.pick.map(i=>it.tk[i]).join(' '))===norm(it.t)}
   else{const v=($('exIn')||{}).value||'';if(!v.trim())return;X.val=v;X.res=it.acc.some(c=>norm(c)===norm(v))}
  } else return;
- if(X.res)X.right++;
+ if(X.res){if(X.i<X.n0)X.right++;else X.rr++}else if(X.i<X.n0)X.wrong.push(X.i);
  render();
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t)lessonAct(t)});
@@ -524,7 +621,6 @@ function render(){
  ladder();head();
  $('pane').innerHTML={lessons,review,vocab,gram,talk,quiz}[S.tab]();
  const xi=$('exIn'); if(xi&&!xi.disabled) xi.focus({preventScroll:true});
- const r=$('rate'); if(r) r.value=String(rate);
  lib();nov();
 }
 
@@ -535,19 +631,64 @@ document.addEventListener('click',e=>{
  if(t.dataset.l){go(t.dataset.l);document.querySelector('main').scrollIntoView({behavior:'smooth'});return}
  if(t.dataset.t){S.tab=t.dataset.t;if(S.tab!=='lessons')setHash(S.lvl);else if(LS)setHash(S.lvl+'-'+(LS.i+1));save();render();return}
  if(t.dataset.say!=null){say(t.dataset.say);return}
- if(t.dataset.learn){const k=t.dataset.learn;if(S.learned[k])delete S.learned[k];else{S.learned[k]=1;const w=lv().words.find(x=>lv().id+':'+x[0]===k);if(w)addCards([w]);mark()}save();render();return}
+ if(t.dataset.learn){const k=t.dataset.learn,l=lv();if(S.learned[k]&&!l.lessons)delete S.learned[k];else{S.learned[k]=1;const w=(l.lessons?allW(l):l.words).find(x=>l.id+':'+x[0]===k);if(w)addCards([w]);mark()}save();if(l.lessons){$('vgrid').innerHTML=vgrid();head()}else render();return}
+ if(t.id==='vMore'){VN+=96;$('vgrid').innerHTML=vgrid();return}
+ if(t.id==='examGo'){Q.go=1;render();return}
+ if(t.id==='printCert'){try{window.print()}catch(e){}return}
  if(t.dataset.opt!=null&&Q&&Q.picked==null){Q.picked=+t.dataset.opt;if(Q.picked===Q.items[Q.i].a)Q.right++;render();return}
- if(t.id==='nextQ'){Q.i++;Q.picked=null;if(Q.i>=Q.items.length){const pc=Math.round(Q.right/Q.items.length*100);S.scores[S.lvl]=Math.max(S.scores[S.lvl]||0,pc);mark();save()}render();return}
+ if(t.id==='nextQ'){Q.i++;Q.picked=null;if(Q.i>=Q.items.length){const pc=Math.round(Q.right/Q.items.length*100);S.scores[S.lvl]=Math.max(S.scores[S.lvl]||0,pc);if(Q.exam&&pc>=70&&(!S.cert[S.lvl]||S.cert[S.lvl].pc<pc))S.cert[S.lvl]={pc,d:new Date().toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{year:'numeric',month:'long',day:'numeric'})};mark();save()}render();return}
  if(t.id==='again'){Q=null;render();return}
- if(t.id==='next'){const i=L.findIndex(x=>x.id===S.lvl);S.tab='vocab';go(L[i+1].id);return}
- if(t.id==='playAll'){const s=window.speechSynthesis;if(!s)return;s.cancel();lv().words.forEach(w=>{const u=new SpeechSynthesisUtterance(w[0]);u.lang='en-US';u.rate=rate;s.speak(u)});return}
- if(t.id==='playDlg'){const s=window.speechSynthesis;if(!s)return;s.cancel();const vs=s.getVoices().filter(v=>/^en/i.test(v.lang));lv().talk.l.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x[0]);u.lang='en-US';u.rate=rate;if(vs.length>1)u.voice=vs[i%2?1:0];s.speak(u)});return}
- if(t.id==='placeBtn'){P={lv:0,i:0,ok:0,best:-1,n:0,end:false};place();$('dlg').showModal();return}
+ if(t.id==='next'){const i=L.findIndex(x=>x.id===S.lvl);S.tab=L[i+1].lessons?'lessons':'vocab';go(L[i+1].id);return}
+ if(t.id==='playAll'){const s=window.speechSynthesis;if(!s)return;s.cancel();lv().words.forEach(w=>{const u=new SpeechSynthesisUtterance(w[0]);u.lang='en-US';u.rate=curRate();s.speak(u)});return}
+ if(t.id==='playDlg'){const s=window.speechSynthesis;if(!s)return;s.cancel();const vs=s.getVoices().filter(v=>/^en/i.test(v.lang));lv().talk.l.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x[0]);u.lang='en-US';u.rate=curRate();if(vs.length>1)u.voice=vs[i%2?1:0];s.speak(u)});return}
+ if(t.id==='placeBtn'||t.id==='gPlace'){P={lv:0,i:0,ok:0,best:-1,n:0,end:false};place();if(!$('dlg').open)$('dlg').showModal();return}
+ if(t.id==='gStart'){$('dlg').close();S.lvl='a1';S.tab='lessons';Q=null;LS={i:0,step:0,X:null};setHash('a1-1');save();render();$('tabs').scrollIntoView({block:'start'});return}
+ if(t.id==='bkBtn'){backup();$('dlg').showModal();return}
+ if(t.id==='helpBtn'){guide();$('dlg').showModal();return}
  if(t.dataset.p!=null){const it=PB[P.lv][P.i];if(+t.dataset.p===it[2])P.ok++;P.i++;P.n++;if(P.i>=PB[P.lv].length){if(P.ok>=3){P.best=P.lv;if(P.lv<PB.length-1){P.lv++;P.i=0;P.ok=0}else P.end=true}else P.end=true}place();return}
  if(t.id==='pClose'){$('dlg').close();return}
  if(t.id==='pGo'){$('dlg').close();S.tab=L[P.res].lessons?'lessons':'vocab';go(L[P.res].id);document.querySelector('main').scrollIntoView({behavior:'smooth'});return}
 });
-document.addEventListener('change',e=>{if(e.target.id==='rate')rate=+e.target.value});
+document.addEventListener('change',e=>{if(e.target.id==='rate'){S.rate=+e.target.value;save();say('Hello, how are you?')}});
+document.addEventListener('input',e=>{if(e.target.id==='certName'){S.name=e.target.value.slice(0,60);save()}});
+
+// ---------- progress backup ----------
+const enc=o=>'SL1-'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+function dec(t){t=String(t).trim();if(t.startsWith('{'))return JSON.parse(t);t=t.replace(/^SL1-/,'').replace(/\s+/g,'');return JSON.parse(decodeURIComponent(escape(atob(t))))}
+function backup(){
+ const n=Object.keys(S.les).filter(k=>S.les[k]>=70).length, w=Object.keys(S.srs).length;
+ $('dlgIn').innerHTML=`<h2>تقدّمك محفوظ</h2><p>كل حصة ومراجعة تسويها تنحفظ تلقائيًا في هذا المتصفح على جهازك (عندك الحين ${n} حصة ناجحة و${w} كلمة في المراجعة). لو بتغيّر جوالك، أو بتمسح بيانات المتصفح، أو تبي تكمل من جهاز ثاني، خذ نسخة من تقدّمك.</p>
+ <h3 class="dlg-h3">1. انسخ كود تقدّمك واحفظه عندك</h3><p style="margin:0 0 6px;color:var(--mut);font-size:14px">احفظه في الملاحظات أو أرسله لنفسك.</p><label for="bkCode" class="sr">كود التقدّم</label><textarea class="code" id="bkCode" readonly dir="ltr">${enc(S)}</textarea>
+ <div class="row"><button class="btn pri" id="bkCopy">انسخ الكود</button>${framed?'':'<button class="btn" id="bkDl">نزّل ملف نسخة</button>'}</div>
+ <h3 class="dlg-h3">2. رجّع تقدّمك في أي جهاز</h3><label for="bkIn" class="sr">الصق الكود</label><textarea class="code" id="bkIn" dir="ltr" placeholder="الصق الكود هنا"></textarea>
+ <div class="row"><button class="btn" id="bkGo">استرجع التقدّم</button>${framed?'':'<label class="btn" style="cursor:pointer">افتح ملف نسخة<input type="file" id="bkFile" accept=".json,.txt,application/json,text/plain" hidden></label>'}</div>
+ <p id="bkMsg" role="status" style="font-weight:700"></p><div class="row"><button class="btn" id="pClose">إغلاق</button></div>`;
+}
+function restore(t){const m=$('bkMsg');try{const o=dec(t);if(!o||typeof o!=='object'||!(o.les||o.srs||o.learned))throw 0;
+ Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,{lvl:'a1',tab:'lessons',learned:{},scores:{},les:{},srs:{},days:[],cert:{}},o,{seen:1});if(!S.v)S.v=1;
+ if(S.v<2){const n={};Object.keys(S.les).forEach(k=>{const mm=k.match(/^a1-(\d+)$/);n[mm?'a1-'+(+mm[1]+1):k]=S.les[k]});S.les=n;S.v=2}
+ Q=null;LS=null;R=null;save();render();m.style.color='var(--ok)';m.textContent='رجع تقدّمك بنجاح.'}catch(e){m.style.color='var(--bad)';m.textContent='الكود غير صحيح. تأكد إنك نسخته كامل.'}}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='bkCopy'){const a=$('bkCode');a.select();const ok=()=>{$('bkMsg').style.color='var(--ok)';$('bkMsg').textContent='انتسخ الكود. احفظه في مكان آمن.'};
+  try{navigator.clipboard.writeText(a.value).then(ok,()=>{try{document.execCommand('copy');ok()}catch(x){}})}catch(x){try{document.execCommand('copy');ok()}catch(y){}}}
+ if(t.id==='bkGo')restore($('bkIn').value);
+ if(t.id==='bkDl'){const b=new Blob([JSON.stringify(S)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='english-ladder-progress-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+});
+document.addEventListener('change',e=>{if(e.target.id==='bkFile'&&e.target.files[0]){e.target.files[0].text().then(restore)}});
+
+// ---------- first-run guide ----------
+function guide(){
+ $('dlgIn').innerHTML=`<h2>أهلًا فيك في سلّم الإنجليزية</h2><p>تطبيق مجاني تتعلم فيه الإنجليزي خطوة خطوة، وكل الشرح بالعربي.</p>
+ <ol class="gsteps"><li><b>حدد من وين تبدأ:</b> سوِّ اختبار تحديد المستوى، أو ابدأ من الصفر بحصة الأصوات.</li><li><b>كل يوم:</b> حصة وحدة (تقريبًا 15 دقيقة) ومراجعة الكلمات اللي يطلبها منك التطبيق. هذا «هدف اليوم».</li><li><b>اسمع وقلها:</b> اضغط زر السماعة عشان تسمع النطق، وزر «قلها» عشان تتدرب على نطقك بالمايكروفون.</li><li><b>تقدّمك محفوظ تلقائيًا</b> في جهازك، وتقدر تنقله لجهاز ثاني بكود من زر «انقل تقدّمك».</li></ol>
+ <p style="font-size:14px;color:var(--mut)">تبيه مثل التطبيق في جوالك؟ في الآيفون افتح الموقع في Safari واضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية». وفي الأندرويد من قائمة Chrome اختر «تثبيت التطبيق». بعدها يشتغل حتى بدون إنترنت.</p>
+ <div class="row"><button class="btn pri" id="gPlace">اختبر مستواي</button><button class="btn yb" id="gStart">ابدأ من الصفر</button><button class="btn" id="pClose">بعدين</button></div>`;
+}
+
+// ---------- install / offline ----------
+let IP=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();IP=e;$('instBtn').hidden=false});
+document.addEventListener('click',e=>{if(e.target.id==='instBtn'&&IP){IP.prompt();IP.userChoice.finally(()=>{IP=null;$('instBtn').hidden=true})}});
+if(!framed&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 
 let P=null;
 const PB=[
@@ -621,10 +762,11 @@ function fromHash(){
  if(m){const l=L.find(x=>x.id===m[1]);const n=+m[2]-1;if(l&&l.lessons&&l.lessons[n]){if(S.lvl!==l.id){S.lvl=l.id;Q=null}S.tab='lessons';if(!LS||LS.i!==n)LS={i:n,step:0,X:null};save()}}
  else if(L.some(l=>l.id===h)&&h!==S.lvl){S.lvl=h;Q=null;LS=null;save()}
  render()}
-L.forEach(l=>{if(l.lessons)l.lessons.forEach((x,k)=>{if(passed(l,k))addCards(x.words)});l.words.forEach(w=>{if(S.learned[l.id+':'+w[0]])addCards([w])})});
+L.forEach(l=>{if(l.lessons)l.lessons.forEach((x,k)=>{if(passed(l,k)){addCards(x.words);addCards(moreW(x))}});l.words.forEach(w=>{if(S.learned[l.id+':'+w[0]])addCards([w])})});save();
 window.addEventListener('hashchange',fromHash);
 try{speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 fromHash();
+if(!S.seen){S.seen=1;save();guide();try{$('dlg').showModal()}catch(e){}}
 }
 </script>
 </body>

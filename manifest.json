@@ -1,0 +1,17 @@
+{
+  "name": "سلّم الإنجليزية",
+  "short_name": "سلّم الإنجليزية",
+  "description": "تعلّم الإنجليزية من الصفر بالعربي: حصص وتمارين ومراجعة يومية.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#c8102e",
+  "theme_color": "#c8102e",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
