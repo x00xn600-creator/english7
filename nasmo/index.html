@@ -26,6 +26,10 @@ header .hd{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;al
 h1{font:700 clamp(30px,5vw,46px)/1.1 Amiri,serif;margin:0}
 h2{font:700 22px/1.3 "IBM Plex Sans Arabic",sans-serif;margin:0 0 14px}
 #sub{margin:6px 0 0;opacity:.85}
+.ayah{margin:18px 0 0;padding:14px 18px;background:var(--card);border-radius:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid light-dark(#ddd0fb,#3d2f63)}
+.ayah blockquote{margin:0;font:700 clamp(19px,2.6vw,24px)/1.7 Amiri,serif;color:light-dark(#3b2484,#e8e0ff)}
+.ayah figcaption{font-size:14px;color:var(--mute);margin-top:2px}
+.ayah button{flex:none;min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;cursor:pointer;padding:0 12px}
 .who{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.who select{width:auto;min-width:150px;background:var(--card);color:var(--ink);border-color:var(--line)}.who .btn{background:var(--card);color:var(--ink);border-color:var(--line)}
 .login{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}@media(max-width:680px){.login{grid-template-columns:minmax(0,1fr)}}
 .lcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:14px;align-content:start}
@@ -126,6 +130,7 @@ dialog h3{margin:0;font-size:20px}
     <button class="btn sm" id="logout">خروج</button>
    </div>
   </div>
+  <figure class="ayah" id="ayah"><div><blockquote id="ay-t"></blockquote><figcaption id="ay-s"></figcaption></div><button id="ay-n" type="button" aria-label="العبارة التالية">التالية</button></figure>
   <nav role="tablist" id="nav" hidden>
    <button id="t-today" role="tab" aria-selected="true" data-v="today">ورد اليوم</button>
    <button id="t-week" role="tab" aria-selected="false" data-v="week">التقرير الأسبوعي</button>
@@ -266,6 +271,20 @@ const juzOf=p=>Math.min(30,Math.floor(Math.max(0,p-2)/20)+1);
 const juzRange=j=>[j===1?1:20*j-18,j===30?604:20*j+1];
 const rngTxt=r=>{if(!r)return"";const a=surahAt(r[0]),b=surahAt(r[1]);return(r[0]===r[1]?"صفحة "+N(r[0]):"الصفحات "+N(r[0])+"–"+N(r[1]))+" · "+(a===b?"سورة "+a:a+" إلى "+b)};
 
+const AY=[
+ ["q","إِنَّ هَذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ","سورة الإسراء: ٩"],
+ ["h","تعاهدوا هذا القرآن، فوالذي نفس محمد بيده لهو أشد تفلتًا من الإبل في عقلها","متفق عليه"],
+ ["q","وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِنْ مُدَّكِرٍ","سورة القمر: ١٧"],
+ ["h","خيركم من تعلم القرآن وعلمه","رواه البخاري"],
+ ["q","بَلْ هُوَ آيَاتٌ بَيِّنَاتٌ فِي صُدُورِ الَّذِينَ أُوتُوا الْعِلْمَ","سورة العنكبوت: ٤٩"],
+ ["h","الماهر بالقرآن مع السفرة الكرام البررة","رواه مسلم"],
+ ["q","كِتَابٌ أَنْزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِيَدَّبَّرُوا آيَاتِهِ وَلِيَتَذَكَّرَ أُولُو الْأَلْبَابِ","سورة ص: ٢٩"],
+ ["h","اقرءوا القرآن فإنه يأتي يوم القيامة شفيعًا لأصحابه","رواه مسلم"],
+ ["q","وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا","سورة المزمل: ٤"],
+ ["h","يقال لصاحب القرآن: اقرأ وارتق، ورتل كما كنت ترتل في الدنيا، فإن منزلك عند آخر آية تقرؤها","رواه أبو داود والترمذي والنسائي"]
+];
+let ayI=Math.floor(new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())/864e5)%AY.length;
+function showAy(){const [k,t,src]=AY[ayI];$("ay-t").textContent=k==="q"?"﴿"+t+"﴾":"قال ﷺ: «"+t+"»";$("ay-s").textContent=src}
 let db=null,demo=false,booting=true,role=null,view="today",wkOff=0;
 let sess=null,sup=null,studs=[],stu=null,justAdded=null;
 let plan=null,planReady=false,days={},daysReady=false;
@@ -476,6 +495,7 @@ $("dlg-form").addEventListener("submit",e=>{
 });
 let tt;function toast(t,href){$("toast-t").textContent=t;const a=$("toast-wa");a.hidden=!href;if(href)a.href=href;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),href?15000:3000)}
 
+showAy();$("ay-n").onclick=()=>{ayI=(ayI+1)%AY.length;showAy()};
 for(const b of document.querySelectorAll("nav button"))b.onclick=()=>{view=b.dataset.v;render()};
 $("lo-juz").innerHTML=Array.from({length:30},(_,i)=>`<option value="${i+1}"${i===29?" selected":""}>الجزء ${N(i+1)}</option>`).join("");
 $("f-local").onsubmit=async e=>{e.preventDefault();const name=$("lo-name").value.trim().slice(0,60);if(!name)return toast("اكتبي اسمك");const phone=$("lo-phone").value.trim().slice(0,20);
