@@ -1,5 +1,5 @@
 // Offline support: try the network first, fall back to the saved copy.
-const C='ladder-v2';
+const C='ladder-v3';
 const F=['./','index.html','a1.js','a2.js','tr.js','more.js','manifest.json','icon-192.png','icon-512.png','icon-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
