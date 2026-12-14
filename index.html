@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>سلّم الإنجليزية</title>
-<meta name="claude:search" content="تطبيق مجاني لتعلّم اللغة الإنجليزية بالعربي من المبتدئ A1 إلى الإتقان C2، فيه حصص مرتبة بكلمات ونطق وقواعد وقراءة وتمارين، ومراجعة يومية بالتكرار المتباعد، وتدريب على النطق بالمايكروفون، واختبار نهاية المستوى بشهادة، ومؤقت مذاكرة، وتاريخ أم القرى. تصميم أحادي اللون بالأبيض والأسود مع شريط علوي عائم وأزرار دائرية الأطراف وعناوين بخط نسخ كبير، يشبه موقعًا شخصيًا عصريًا أو تطبيق تعليم لغات.">
+<meta name="claude:search" content="تطبيق مجاني لتعلّم اللغة الإنجليزية بالعربي يبدأ باختيار المستوى من A1 إلى C2، ثم يعرض حصص المستوى وملفاته. فيه حصص بكلمات ونطق وقواعد وقراءة وتمارين، وتدريبات للمبتدئ على الأصوات الصعبة على العرب مثل p و b، واستماع بدون نص، وعبارات جاهزة، ودفتر أخطاء، ومراجعة يومية، ومؤقت مذاكرة، وتاريخ أم القرى. تصميم أحادي اللون بالأبيض والأسود مع شريط علوي عائم وأزرار دائرية، يشبه تطبيق تعليم لغات.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json">
@@ -45,7 +45,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pill.on{background:var(--inv-bg);color:var(--inv-fg)}
 .place{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:1.5px solid var(--fg);background:var(--inv-bg);color:var(--inv-fg);font-weight:700;font-size:14px;padding:8px 16px;min-height:40px;white-space:nowrap}
 @media(max-width:900px){.nav ul,.nav .hdate{display:none}}
-@media(max-width:480px){#placeBtn2{display:none}.brand{font-size:17px}}
+@media(max-width:480px){#placeBtn2{display:none}.brand{font-size:17px}.nav .bar{gap:8px}}
+@media(max-width:400px){.brand span{display:none}}
 [hidden]{display:none!important}
 
 /* hero */
@@ -262,13 +263,35 @@ dialog h2{margin:0 0 8px;font-size:30px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.hcard{transform:none}}
 @media print{body *{visibility:hidden}.cert,.cert *{visibility:visible}.cert{position:absolute;inset:20px;margin:0;max-width:none;box-shadow:none}}
 @media(max-width:560px){.timer{padding:14px}.ring{width:120px;height:120px;margin:6px auto}.ring .t b{font-size:30px}.timer h3{font-size:19px}}
+.pairs{display:grid;gap:6px;margin-top:6px}
+.pr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pr>span{color:var(--ter);font-size:13px}
+.pr .btn span{font-family:var(--en)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.duo button{font:700 clamp(26px,5vw,34px)/1.2 var(--en);min-height:96px;border-radius:22px}
+.duo small{display:block;font:400 14px var(--sans);color:inherit;opacity:.75;margin-top:4px}
+.big-say{font-size:17px!important;padding:12px 26px!important;min-height:56px!important}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;margin:14px 0}
+.pick button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;border:0;background:var(--surface);border-radius:22px;padding:16px 18px;min-height:112px}
+.pick button:hover{background:var(--surface2)}
+.pick button.on{background:var(--inv-bg);color:var(--inv-fg)}
+.pick b{font:700 30px/1 var(--en)}.pick span{font-weight:700}.pick small{font-size:13px;opacity:.7}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.chips button{border:0;background:var(--surface);border-radius:999px;padding:6px 14px;font-size:14px;min-height:38px}
+.chips button[aria-pressed=true]{background:var(--inv-bg);color:var(--inv-fg)}
+.phl{display:grid;gap:8px}
+.ph-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--surface);border-radius:18px;padding:10px 12px 10px 16px}
+.ph-r .tx{flex:1 1 220px}.ph-r .tx b{display:block;font:400 18px var(--en)}.ph-r .tx small{color:var(--sec);font-size:14px}
+.ph-r .btn{min-height:38px;padding:4px 12px}
+.lq{margin:18px 0}.lq h3{font-size:20px!important;margin-bottom:10px!important}
+.nbl{display:grid;gap:8px}
+.lv-pill{font-family:var(--sans)}
 </style>
 </head>
 <body>
 <nav class="nav" aria-label="القائمة"><div class="bar">
  <button class="brand" data-jump="top"><img src="icon-192.png" alt="" width="34" height="34"><span>سلّم الإنجليزية</span></button>
- <ul><li><button data-t="lessons" data-jump="main">الحصص</button></li><li><button data-t="review" data-jump="main">المراجعة</button></li><li><button data-jump="lib">المكتبة</button></li><li><button data-jump="novels">الروايات</button></li></ul>
- <div class="end"><span class="pill hdate" id="navDate"></span><button class="pill" id="tmBtn" aria-expanded="false" aria-controls="timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span id="tmNav">المؤقت</span></button><button class="place" id="placeBtn2">اختبر مستواك</button></div>
+ <ul><li><button data-t="lessons" data-jump="main">الحصص</button></li><li><button data-t="prac" data-jump="main">تدريبات</button></li><li><button data-t="review" data-jump="main">المراجعة</button></li><li><button data-jump="lib">المكتبة</button></li><li><button data-jump="novels">الروايات</button></li></ul>
+ <div class="end"><span class="pill hdate" id="navDate"></span><button class="pill lv-pill" id="lvBtn" aria-label="غيّر مستواك">مستواك: <b id="lvNow" lang="en">A1</b></button><button class="pill" id="tmBtn" aria-expanded="false" aria-controls="timer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span id="tmNav">المؤقت</span></button><button class="place" id="placeBtn2">اختبر مستواك</button></div>
 </div></nav>
 
 <header class="band" id="top">
@@ -294,6 +317,7 @@ dialog h2{margin:0 0 8px;font-size:30px}
   <div class="goal" id="goal" hidden></div>
   <div class="tabs" role="tablist" id="tabs">
    <button role="tab" data-t="lessons">الحصص</button>
+   <button role="tab" data-t="prac">تدريبات</button>
    <button role="tab" data-t="review">المراجعة</button>
    <button role="tab" data-t="vocab">المفردات</button>
    <button role="tab" data-t="gram">القواعد</button>
@@ -309,7 +333,7 @@ dialog h2{margin:0 0 8px;font-size:30px}
 <section class="band lib" id="lib">
  <div class="wrap">
   <span class="sec-k">مصادر خارجية</span>
-  <h2>المكتبة المجانية</h2>
+  <h2 id="libH">المكتبة المجانية</h2>
   <p class="libp">مصادر إضافية من <a href="https://dalilk.com/library">مكتبة دليلك المجانية</a>، مرتبة في مسارات. اختر مسارًا وامشِ على مصادره بالترتيب. كل مصدر يفتح في موقع دليلك، وحقوق النشر محفوظة لهم.</p>
   <div class="tabs" role="tablist" id="libTabs"></div>
   <div class="grid" id="libList"></div>
@@ -345,6 +369,8 @@ dialog h2{margin:0 0 8px;font-size:30px}
 <script src="a2.js?v=2"></script>
 <script src="tr.js?v=2"></script>
 <script src="more.js?v=2"></script>
+<script src="a1x.js?v=3"></script>
+<script src="practice.js?v=3"></script>
 <script>
 {
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
@@ -487,8 +513,10 @@ function head(){
  $('lvTitle').textContent=`المستوى ${l.code} — ${l.name}`;
  $('lvDesc').textContent=l.desc;
  $('stats').innerHTML=(l.lessons?`<div><strong>${p.d}/${l.lessons.length}</strong>حصة أنجزتها</div>`:`<div><strong>${p.w}/${l.words.length}</strong>كلمة حفظتها</div>`)+`<div><strong>${streak()}</strong>أيام متتالية</div>`+`<div><strong>${S.scores[l.id]!=null?S.scores[l.id]+'%':'—'}</strong>أفضل نتيجة اختبار</div>`;
- if(S.tab==='lessons'&&!l.lessons)S.tab='vocab';
- document.querySelectorAll('#tabs button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.t===S.tab);b.hidden=b.dataset.t==='lessons'&&!l.lessons});
+ if((S.tab==='lessons'||S.tab==='prac')&&!l.lessons)S.tab='vocab';if(S.tab==='gram'&&l.lessons)S.tab='lessons';
+ $('lvNow').textContent=l.code;
+ document.querySelectorAll('#tabs button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.t===S.tab);b.hidden=((b.dataset.t==='lessons'||b.dataset.t==='prac')&&!l.lessons)||(b.dataset.t==='gram'&&!!l.lessons)});
+ document.querySelectorAll('.nav [data-t=lessons],.nav [data-t=prac]').forEach(b=>b.parentNode.hidden=!l.lessons);
  const nd=dueList().length, rb=document.querySelector('#tabs [data-t=review]'); rb.textContent=nd?`المراجعة (${nd})`:'المراجعة';
  document.querySelector('#tabs [data-t=quiz]').textContent=l.lessons?'اختبار المستوى':'الاختبار';
  const g=dg(), lo=g.les>=1, ro=!nd, gl=$('goal'); gl.hidden=!l.lessons;
@@ -496,22 +524,23 @@ function head(){
 }
 
 function dg(){if(!S.dg||S.dg.d!==today())S.dg={d:today(),les:0};return S.dg}
-let VQ='',VN=48;
+let VQ='',VN=48,VT='';
 function allW(l){const m=new Map();
  l.lessons.forEach((x,k)=>{x.words.forEach(w=>{if(!m.has(w[0]))m.set(w[0],[w[0],w[1],w[2],k,0,''])});moreW(x).forEach(w=>{if(!m.has(w[0]))m.set(w[0],[w[0],w[1],w[2],k,1,w[3]])})});
+ if(l.id==='a1')(window.A1X||[]).forEach(g=>g.w.forEach(w=>{if(!m.has(w[0]))m.set(w[0],[w[0],w[1],w[2],-2,0,w[3],g.t])}));
  l.words.forEach(w=>{if(!m.has(w[0]))m.set(w[0],[w[0],w[1],w[2],-1,0,''])});
  return [...m.values()]}
 function vgrid(){
- const l=lv(),q=VQ.trim().toLowerCase(),all=allW(l),ws=all.filter(w=>!q||w[0].toLowerCase().includes(q)||w[1].includes(q)),sh=ws.slice(0,VN);
+ const l=lv(),q=VQ.trim().toLowerCase(),all=allW(l),ws=all.filter(w=>(!VT||(VT==='les'?w[3]>=0:w[6]===VT))&&(!q||w[0].toLowerCase().includes(q)||w[1].includes(q))),sh=ws.slice(0,VN);
  return `<p style="grid-column:1/-1;margin:0;color:var(--mut)">${q?`لقيت ${ws.length} كلمة`:`${all.length} كلمة في هذا المستوى، من الحصص ومعها كلمات زيادة`}. اللي تضغط عليها «احفظها» تنضاف لمراجعتك اليومية.</p>`+
  sh.map(w=>{const k=l.id+':'+w[0],d=!!S.srs[w[0]];
-  return `<div class="card${d?' done':''}"><span class="tag">${w[3]<0?'كلمة عامة':'الحصة '+(w[3]+1)+(w[4]?' · زيادة':'')}</span><div class="w" lang="en">${esc(w[0])}</div><div class="ar">${esc(w[1])}</div><div class="ex" lang="en">${esc(w[2])}</div>${trH(w[2],w[5])}
+  return `<div class="card${d?' done':''}"><span class="tag">${w[3]===-2?esc(w[6]):w[3]<0?'كلمة عامة':'الحصة '+(w[3]+1)+(w[4]?' · زيادة':'')}</span><div class="w" lang="en">${esc(w[0])}</div><div class="ar">${esc(w[1])}</div><div class="ex" lang="en">${esc(w[2])}</div>${trH(w[2],w[5])}
   <div class="row"><button class="btn" data-say="${esc(w[0])}">${SPK} الكلمة</button><button class="btn" data-say="${esc(w[2])}">${SPK} الجملة</button>${micB(w[0])}<button class="btn${d?' okb':''}" data-learn="${esc(k)}" ${d?'disabled':''}>${CHK} ${d?'في مراجعتك':'احفظها'}</button></div></div>`}).join('')+
  (ws.length>VN?`<button class="btn" id="vMore" style="grid-column:1/-1;justify-self:center">اعرض ${ws.length-VN} كلمة زيادة</button>`:'')+(ws.length?'':'<p style="grid-column:1/-1">ما لقيت كلمة بهذا البحث.</p>');
 }
 document.addEventListener('input',e=>{if(e.target.id==='vq'){VQ=e.target.value;VN=48;$('vgrid').innerHTML=vgrid()}});
 function vocab(){
- if(lv().lessons) return `<div class="tool">${rateSel()}<label for="vq" class="sr">ابحث</label><input id="vq" type="search" placeholder="ابحث عن كلمة بالإنجليزي أو بالعربي" autocomplete="off" value="${esc(VQ)}"></div><div class="grid" id="vgrid">${vgrid()}</div>`;
+ if(lv().lessons) return `<div class="tool">${rateSel()}<label for="vq" class="sr">ابحث</label><input id="vq" type="search" placeholder="ابحث عن كلمة بالإنجليزي أو بالعربي" autocomplete="off" value="${esc(VQ)}"></div>${lv().id==='a1'&&window.A1X?`<div class="chips">${[['','الكل'],['les','كلمات الحصص'],...A1X.map(g=>[g.t,g.t])].map(c=>`<button data-vt="${esc(c[0])}" aria-pressed="${VT===c[0]}">${esc(c[1])}</button>`).join('')}</div>`:''}<div class="grid" id="vgrid">${vgrid()}</div>`;
  const l=lv();
  return `<div class="tool">${rateSel()}<button class="btn" id="playAll">${SPK} استمع لكل الكلمات</button></div>
  <div class="grid">${l.words.map(w=>{const k=l.id+':'+w[0],d=!!S.learned[k];
@@ -607,7 +636,7 @@ function lessonView(l,x){
  if(st===0){const wc=w=>`<div class="card"><div class="w" lang="en">${esc(w[0])}</div><div class="ar">${esc(w[1])}</div><div class="ex" lang="en">${esc(w[2])}</div>${trH(w[2],w[3])}<div class="row"><button class="btn" data-say="${esc(w[0])}">${SPK} الكلمة</button><button class="btn" data-say="${esc(w[2])}">${SPK} الجملة</button>${micB(w[0])}</div></div>`,mw=moreW(x);
   body=`<p class="lgoal">${rich(x.goal)}</p><div class="grid">${x.words.map(wc).join('')}</div>${mw.length?`<h3 class="more-h">كلمات زيادة لنفس الموضوع</h3><p class="more-p">ما تدخل في التمارين، بس تنضاف لمراجعتك لما تنجح الحصة.</p><div class="grid">${mw.map(wc).join('')}</div>`:''}`+nav('التالي: القاعدة')}
  else if(st===1) body=`<div class="gram"><div class="card"><h3>${esc(x.g.t)}</h3><p style="margin:0">${rich(x.g.d)}</p><ul>${x.g.ex.map(e=>`<li><span lang="en">${esc(e)}</span><button class="btn" data-say="${esc(e)}" aria-label="استمع">${SPK}</button>${micB(e,'')}${trH(e)}</li>`).join('')}</ul></div><div class="tipc"><b>انتبه، خطأ شائع عند العرب</b><p>${rich(x.tip)}</p></div></div>`+nav('التالي: اقرأ واسمع');
- else if(st===2) body=`<div class="card rd"><div class="row" style="padding:0 0 6px;margin:0"><button class="btn pri" data-say="${esc(x.read.r.replace(/^[A-Za-z]+: /gm,''))}">${SPK} اسمع النص</button><button class="btn" data-a="slowr">${SPK} ببطء</button></div><p lang="en" class="rtxt">${esc(x.read.r)}</p><details><summary>اعرض الترجمة</summary><p class="rar">${esc(x.read.ar)}</p></details></div><p class="note" style="margin-top:12px">اقرأ النص بصوت عالٍ مع التسجيل مرتين، ثم انتقل للتمارين. أسئلة النص موجودة في التمارين.</p>`+nav('ابدأ التمارين');
+ else if(st===2) body=`<div class="card rd"><div class="row" style="padding:0 0 6px;margin:0"><button class="btn pri" data-say="${esc(x.read.r.replace(/^[A-Za-z]+: /gm,''))}">${SPK} اسمع النص</button><button class="btn" data-a="slowr">${SPK} ببطء</button></div><p style="margin:4px 0 0;color:var(--sec)">اسمع النص مرتين وحاول تفهمه قبل لا تشوفه، هذا يدرّب أذنك.</p><details><summary>اعرض النص</summary><p lang="en" class="rtxt">${esc(x.read.r)}</p><details><summary>اعرض الترجمة</summary><p class="rar">${esc(x.read.ar)}</p></details></details></div><p class="note" style="margin-top:12px">اقرأ النص بصوت عالٍ مع التسجيل مرتين، ثم انتقل للتمارين. أسئلة النص موجودة في التمارين.</p>`+nav('ابدأ التمارين');
  else body=exView(l,x);
  return `<div class="lhead"><button class="btn" data-a="back">كل الحصص</button><h3>الحصة ${k+1}: ${rich(x.t)}</h3></div>
  <div class="tabs" role="tablist">${STEPS.map((s,j)=>`<button role="tab" data-a="step" data-s="${j}" aria-selected="${j===st}">${s}</button>`).join('')}</div>${body}`;
@@ -665,7 +694,7 @@ function lessonAct(t){
   if(it.k==='order'){if(!it.pick.length)return;X.res=norm(it.pick.map(i=>it.tk[i]).join(' '))===norm(it.t)}
   else{const v=($('exIn')||{}).value||'';if(!v.trim())return;X.val=v;X.res=it.acc.some(c=>norm(c)===norm(v))}
  } else return;
- if(X.res){if(X.i<X.n0)X.right++;else X.rr++}else if(X.i<X.n0)X.wrong.push(X.i);
+ if(X.res){if(X.i<X.n0)X.right++;else X.rr++}else{if(X.i<X.n0)X.wrong.push(X.i);noteMist(it)}
  render();
 }
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t)lessonAct(t)});
@@ -713,7 +742,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-r]');if(!t
 
 function render(){
  ladder();head();
- $('pane').innerHTML={lessons,review,vocab,gram,talk,quiz}[S.tab]();
+ $('pane').innerHTML={lessons,prac,review,vocab,gram,talk,quiz}[S.tab]();
  const xi=$('exIn'); if(xi&&!xi.disabled) xi.focus({preventScroll:true});
  lib();nov();
 }
@@ -729,7 +758,7 @@ document.addEventListener('click',e=>{
  if(t.id==='vMore'){VN+=96;$('vgrid').innerHTML=vgrid();return}
  if(t.id==='examGo'){Q.go=1;render();return}
  if(t.id==='printCert'){try{window.print()}catch(e){}return}
- if(t.dataset.opt!=null&&Q&&Q.picked==null){Q.picked=+t.dataset.opt;if(Q.picked===Q.items[Q.i].a)Q.right++;render();return}
+ if(t.dataset.opt!=null&&Q&&Q.picked==null){Q.picked=+t.dataset.opt;const qi=Q.items[Q.i];if(Q.picked===qi.a)Q.right++;else{const an=qi.o[qi.a];addMist(qi.q,an,isAr(an)?(qi.say||''):an)}render();return}
  if(t.id==='nextQ'){Q.i++;Q.picked=null;if(Q.i>=Q.items.length){const pc=Math.round(Q.right/Q.items.length*100);S.scores[S.lvl]=Math.max(S.scores[S.lvl]||0,pc);if(Q.exam&&pc>=70&&(!S.cert[S.lvl]||S.cert[S.lvl].pc<pc))S.cert[S.lvl]={pc,d:new Date().toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{year:'numeric',month:'long',day:'numeric'})};mark();save()}render();return}
  if(t.id==='again'){Q=null;render();return}
  if(t.id==='next'){const i=L.findIndex(x=>x.id===S.lvl);S.tab=L[i+1].lessons?'lessons':'vocab';go(L[i+1].id);return}
@@ -741,7 +770,7 @@ document.addEventListener('click',e=>{
  if(t.id==='helpBtn'){guide();$('dlg').showModal();return}
  if(t.dataset.p!=null){const it=PB[P.lv][P.i];if(+t.dataset.p===it[2])P.ok++;P.i++;P.n++;if(P.i>=PB[P.lv].length){if(P.ok>=3){P.best=P.lv;if(P.lv<PB.length-1){P.lv++;P.i=0;P.ok=0}else P.end=true}else P.end=true}place();return}
  if(t.id==='pClose'){$('dlg').close();return}
- if(t.id==='pGo'){$('dlg').close();S.tab=L[P.res].lessons?'lessons':'vocab';go(L[P.res].id);document.querySelector('main').scrollIntoView({behavior:'smooth'});return}
+ if(t.id==='pGo'){$('dlg').close();S.picked=1;S.tab=L[P.res].lessons?'lessons':'vocab';go(L[P.res].id);document.querySelector('main').scrollIntoView({behavior:'smooth'});return}
 });
 document.addEventListener('change',e=>{if(e.target.id==='rate'){S.rate=+e.target.value;save();say('Hello, how are you?')}});
 document.addEventListener('input',e=>{if(e.target.id==='certName'){S.name=e.target.value.slice(0,60);save()}});
@@ -777,6 +806,108 @@ function guide(){
  <p style="font-size:14px;color:var(--mut)">تبيه مثل التطبيق في جوالك؟ في الآيفون افتح الموقع في Safari واضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية». وفي الأندرويد من قائمة Chrome اختر «تثبيت التطبيق». بعدها يشتغل حتى بدون إنترنت.</p>
  <div class="row"><button class="btn pri" id="gPlace">اختبر مستواي</button><button class="btn yb" id="gStart">ابدأ من الصفر</button><button class="btn" id="pClose">بعدين</button></div>`;
 }
+
+// ---------- level picker ----------
+function picker(){
+ $('dlgIn').innerHTML=`<h2>اختر مستواك</h2><p style="margin:0;color:var(--sec)">بنعرض لك الحصص والتدريبات والملفات المناسبة لمستواك. تقدر تغيّره بأي وقت من زر «مستواك» فوق.</p>
+ <div class="pick">${L.map(l=>`<button data-pick="${l.id}" class="${S.picked&&l.id===S.lvl?'on':''}"><b lang="en">${l.code}</b><span>${esc(l.name)}</span><small>${l.lessons?l.lessons.length+' حصة وتدريبات':'مفردات وقواعد ومحادثة'}</small></button>`).join('')}</div>
+ <div class="row"><button class="btn pri" id="gPlace">ما أعرف مستواي، اختبرني</button><button class="btn" id="helpBtn">طريقة الاستخدام</button><button class="btn" id="pClose">بعدين</button></div>`;
+}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.id==='lvBtn'){picker();if(!$('dlg').open)$('dlg').showModal();return}
+ if(t.dataset.pick){const l=L.find(x=>x.id===t.dataset.pick);S.picked=1;S.tab=l.lessons?'lessons':'vocab';libSel=null;libAll=false;novSel=null;VT='';VQ='';PS={sec:PS.sec};$('dlg').close();go(l.id);$('main').scrollIntoView({block:'start'});return}
+ if(t.dataset.vt!=null){VT=t.dataset.vt;VN=48;render();return}
+});
+
+// ---------- mistakes notebook ----------
+function addMist(q,a,say){if(!a)return;S.mist=S.mist||{};const id=(q+'|'+a).slice(0,200),m=S.mist[id]||{q,a,say:say||'',n:0,ok:0};m.n++;m.ok=0;m.d=today();S.mist[id]=m;
+ const k=Object.keys(S.mist);if(k.length>200){k.sort((x,y)=>S.mist[x].d<S.mist[y].d?-1:1).slice(0,k.length-200).forEach(x=>delete S.mist[x])}save()}
+function noteMist(it){
+ if(it.k==='mc'){const a=it.o[it.a];addMist(it.hear?'اسمع وميّز الكلمة':it.q,a,isAr(a)?(it.say||''):a)}
+ else if(it.k==='type')addMist(it.q,it.acc[0],it.acc[0]);
+ else if(it.k==='listen')addMist('اسمع واكتب',it.t,it.t);
+ else if(it.k==='order')addMist('رتّب الجملة: «'+it.ar+'»',it.t,it.t);
+}
+
+// ---------- practice tab ----------
+let PS={sec:'snd'};
+const PSEC=[['snd','الأصوات الصعبة'],['lis','استمع وافهم'],['phr','عبارات جاهزة'],['nb','دفتر أخطائي']];
+function prac(){
+ const nb=Object.keys(S.mist||{}).length;
+ return `<div class="chips">${PSEC.map(x=>`<button data-ps="${x[0]}" aria-pressed="${PS.sec===x[0]}">${x[1]}${x[0]==='nb'&&nb?' ('+nb+')':''}</button>`).join('')}</div>`+({snd:pSnd,lis:pLis,phr:pPhr,nb:pNb}[PS.sec])();
+}
+function sayLines(lines,r){try{const s=speechSynthesis;s.cancel();const vs=s.getVoices().filter(v=>/^en(-|_)(US|GB)/i.test(v.lang));lines.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x);u.lang='en-US';u.rate=r||curRate();if(vs.length>1)u.voice=vs[i%2?1:0];else if(vs[0])u.voice=vs[0];s.speak(u)})}catch(e){}}
+// sounds
+function pSnd(){
+ if(PS.d) return sndDrill();
+ S.snd=S.snd||{};
+ return `<p class="lgoal">هذي أصوات يغلط فيها أغلب العرب لأنها مو موجودة في العربي. اسمع الكلمتين، قلها بصوتك، وبعدين سوّ التدريب: تسمع كلمة وتختار وش سمعت.</p><div class="grid">${SND.map(g=>`<div class="card"><h3 style="margin:0;font-size:22px">${rich(g.t)}</h3><p style="margin:0;color:var(--sec);font-size:15px">${rich(g.d)}</p>
+ <div class="pairs">${g.p.map(p=>`<div class="pr"><button class="btn" data-say="${esc(p[0])}">${SPK} <span lang="en">${esc(p[0])}</span></button>${g.only?micB(p[0]):`<span>${g.same?'نفس النطق':'أو'}</span><button class="btn" data-say="${esc(p[2])}">${SPK} <span lang="en">${esc(p[2])}</span></button>`}</div>`).join('')}</div>
+ <div class="row">${g.same?'':`<button class="btn pri" data-snd="${g.id}">ابدأ التدريب</button>`}${S.snd[g.id]!=null?`<span class="chip ok" style="align-self:center;margin:0">أفضل نتيجة ${S.snd[g.id]}%</span>`:''}</div></div>`).join('')}</div>`;
+}
+function sndBuild(id){const g=SND.find(x=>x.id===id),it=[];
+ for(let i=0;i<8;i++){const p=g.p[Math.floor(Math.random()*g.p.length)],first=g.only||Math.random()<.5,w=first?p[0]:p[2];const o=shuf([[p[0],p[1]],[p[2],p[3]]]);it.push({w,o,a:o.findIndex(x=>x[0]===w)})}
+ return {g,it,i:0,right:0,pick:null}}
+function sndDrill(){const D=PS.d,n=D.it.length;
+ if(D.i>=n){const pc=Math.round(D.right/n*100);return `<div class="q res"><div class="big">${pc}%</div><p>ميّزت ${D.right} من ${n} في «${rich(D.g.t)}». ${pc>=80?'أذنك صارت تفرّق بينهم، ممتاز.':'عادي في البداية. اسمع الكلمات مرة ثانية وكرر التدريب بكرة.'}</p><div class="row" style="justify-content:center"><button class="btn pri" data-snd="${D.g.id}">تدريب جديد</button><button class="btn" data-sndx="1">كل الأصوات</button></div></div>`}
+ const it=D.it[D.i],done=D.pick!=null;
+ return `<div class="q"><div class="lhead"><button class="btn" data-sndx="1">كل الأصوات</button><h3 style="margin:0">${rich(D.g.t)}</h3></div><div class="prog"><i style="width:${D.i/n*100}%"></i></div><p style="color:var(--sec);margin:0 0 6px">سؤال ${D.i+1} من ${n}</p>
+ <h3>اسمع واختر الكلمة اللي سمعتها</h3><div class="tool"><button class="btn pri big-say" data-say="${esc(it.w)}">${SPK} اسمع</button><button class="btn" data-sslow="1">${SPK} ببطء</button></div>
+ <div class="duo">${it.o.map((o,j)=>{let c='';if(done){if(j===it.a)c='right';else if(j===D.pick)c='wrong'}return `<button class="${c}" data-sp="${j}" ${done?'disabled':''} lang="en">${esc(o[0])}${done?`<small>${esc(o[1])}</small>`:''}</button>`}).join('')}</div>
+ ${done?`<div class="fb ${D.pick===it.a?'good':'bad'}">${D.pick===it.a?'صح!':'سمعت <span lang="en">'+esc(it.w)+'</span>'}<small>قارن بينهم: ${it.o.map(o=>`<button class="btn" data-say="${esc(o[0])}" style="min-height:34px;padding:2px 10px;margin:4px 0 0 6px">${SPK} <span lang="en">${esc(o[0])}</span></button>`).join('')}</small></div><button class="btn pri" data-snext="1">${D.i+1<n?'التالي':'النتيجة'}</button>`:''}</div>`;
+}
+// listening
+function pLis(){
+ S.lis=S.lis||{};
+ if(PS.l){const x=LIS.find(y=>y.id===PS.l),A=PS.ans,all=x.q.every((q,i)=>A[i]!=null),right=x.q.filter((q,i)=>A[i]===q[2]).length;
+  return `<div class="lhead"><button class="btn" data-pl="">كل تمارين الاستماع</button><h3>${esc(x.t)}</h3></div>
+  <div class="rd"><div class="row" style="padding:0;margin:0"><button class="btn pri big-say" data-lplay="1">${SPK} اسمع</button><button class="btn" data-lplay="slow">${SPK} ببطء</button></div><p style="margin:10px 0 0;color:var(--sec)">النص مخفي عشان تتدرب أذنك. اسمع مرتين وبعدين جاوب.</p>
+  ${all?`<details open><summary>النص والترجمة</summary><p lang="en" class="rtxt">${esc(x.s.join('\n'))}</p><p class="rar">${esc(x.ar)}</p></details>`:''}</div>
+  ${x.q.map((q,i)=>`<div class="lq"><h3>${i+1}. ${rich(q[0])}</h3><div class="opts">${q[1].map((o,j)=>{let c='';if(A[i]!=null){if(j===q[2])c='right';else if(j===A[i])c='wrong'}return `<button data-lq="${i}:${j}" class="${c}" ${A[i]!=null?'disabled':''}>${rich(o)}</button>`}).join('')}</div></div>`).join('')}
+  ${all?`<div class="fb ${right===x.q.length?'good':'bad'}">جاوبت ${right} من ${x.q.length} صح.${right<x.q.length?'<small>اسمع مرة ثانية وأنت تقرأ النص، وانتبه للكلمات اللي فاتتك.</small>':''}</div><div class="row"><button class="btn" data-lredo="1">أعد التمرين</button>${LIS.findIndex(y=>y.id===x.id)<LIS.length-1?`<button class="btn pri" data-pl="${LIS[LIS.findIndex(y=>y.id===x.id)+1].id}">التمرين التالي</button>`:''}</div>`:''}`}
+ return `<p class="lgoal">الاستماع أصعب شي على المبتدئ. هنا تسمع مواقف قصيرة بدون ما تشوف النص، وتجاوب على أسئلة، وبعدها يطلع لك النص وترجمته.</p><div class="lgrid">${LIS.map((x,k)=>{const sc=S.lis[x.id];return `<button class="lcard${sc===100?' done':''}" data-pl="${x.id}"><span class="num">${k+1}</span><span class="lt"><b>${esc(x.t)}</b><small>${x.s.length} جمل · ${x.q.length} أسئلة</small>${sc!=null?`<span class="chip${sc===100?' ok':''}">${sc}%</span>`:''}</span></button>`}).join('')}</div>`;
+}
+// phrases
+function pPhr(){const c=PS.c||0,g=PHR[c];
+ return `<p class="lgoal">عبارات كاملة تحفظها مثل ما هي وتستخدمها على طول، بدون ما تركّبها كلمة كلمة.</p><div class="chips">${PHR.map((x,i)=>`<button data-pc="${i}" aria-pressed="${i===c}">${esc(x.t)}</button>`).join('')}</div>
+ <div class="tool"><button class="btn pri" data-pall="1">${SPK} اسمعها كلها</button></div>
+ <div class="phl">${g.p.map(p=>{const d=!!S.srs[p[0]];return `<div class="ph-r"><div class="tx"><b lang="en">${esc(p[0])}</b><small>${esc(p[1])}</small></div><button class="btn" data-say="${esc(p[0].replace(/\.\.\./g,''))}" aria-label="استمع">${SPK}</button>${micB(p[0].replace(/\.\.\./g,''))}<button class="btn${d?' okb':''}" data-phs="${esc(p[0])}" ${d?'disabled':''}>${CHK} ${d?'في مراجعتك':'احفظها'}</button></div>`}).join('')}</div>`;
+}
+// notebook
+function pNb(){
+ const M=S.mist||{},keys=Object.keys(M);
+ if(PS.nb){const N=PS.nb;if(N.i>=N.q.length)return `<div class="cont"><div><span class="lbl">خلصت</span><h3>عرفت ${N.right} من ${N.q.length}</h3><p>الغلطة اللي تعرفها مرتين ورا بعض تنشال من الدفتر.</p></div>${keys.length?'<button class="btn yb" data-nbgo="1">راجع مرة ثانية</button>':''}</div><button class="btn" data-nbx="1">ارجع للدفتر</button>`;
+  const k=N.q[N.i],m=M[k];return `<div class="q rv"><div class="prog"><i style="width:${N.i/N.q.length*100}%"></i></div><p style="color:var(--sec);margin:0 0 10px">${N.i+1} من ${N.q.length} · غلطت فيها ${m.n} ${m.n>1?'مرات':'مرة'}</p>
+  <div class="fc"><h3 style="margin:0">${rich(m.q)}</h3>${m.say&&!N.show&&/اسمع/.test(m.q)?`<button class="btn" data-say="${esc(m.say)}">${SPK} اسمع</button>`:''}${N.show?`<div class="fcb"><div class="w" ${isAr(m.a)?'':'lang="en"'}>${isAr(m.a)?rich(m.a):esc(m.a)}</div>${m.say?`<button class="btn" data-say="${esc(m.say)}">${SPK} اسمع</button>`:''}</div>`:'<p class="ph" style="margin:14px 0 0">تذكّر الجواب الصح، بعدين اكشفه.</p>'}</div>
+  <div class="row" style="justify-content:center;margin-top:14px">${N.show?'<button class="btn" data-nb="no">لسا أغلط فيها</button><button class="btn okb" data-nb="yes">عرفتها</button>':'<button class="btn pri" data-nb="show">اكشف الجواب</button>'}</div></div>`}
+ if(!keys.length)return `<div class="cont"><div><span class="lbl">دفتر أخطائي</span><h3>الدفتر فاضي</h3><p>أي سؤال تغلط فيه في الحصص أو اختبار المستوى ينكتب هنا تلقائيًا، عشان ترجع له وتثبّته.</p></div><button class="btn yb" data-t="lessons">روح للحصص</button></div>`;
+ const ks=keys.sort((x,y)=>M[y].n-M[x].n||(M[y].d>M[x].d?1:-1));
+ return `<div class="cont"><div><span class="lbl">دفتر أخطائي</span><h3>${keys.length} غلطة تستاهل ترجع لها</h3><p>أكثر شي غلطت فيه فوق. راجعها كل يوم شوي.</p></div><button class="btn yb" data-nbgo="1">راجع أخطائي</button></div>
+ <div class="phl">${ks.slice(0,60).map(k=>{const m=M[k];return `<div class="ph-r"><div class="tx"><small>${rich(m.q)}</small><b ${isAr(m.a)?'style="font-family:var(--sans)"':'lang="en"'}>${isAr(m.a)?rich(m.a):esc(m.a)}</b></div>${m.n>1?`<span class="chip" style="margin:0">${m.n} مرات</span>`:''}${m.say?`<button class="btn" data-say="${esc(m.say)}" aria-label="استمع">${SPK}</button>`:''}<button class="btn" data-nbdel="${esc(k)}">شيلها</button></div>`}).join('')}</div>`;
+}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!$('pane').contains(t))return;const d=t.dataset;
+ if(d.ps){PS={sec:d.ps};render();return}
+ if(d.snd){PS.d=sndBuild(d.snd);render();const w=PS.d.it[0].w;setTimeout(()=>say(w),250);return}
+ if(d.sndx){PS.d=null;render();return}
+ if(d.sslow){say(PS.d.it[PS.d.i].w,.6);return}
+ if(d.sp!=null&&PS.d&&PS.d.pick==null){PS.d.pick=+d.sp;if(PS.d.pick===PS.d.it[PS.d.i].a)PS.d.right++;render();return}
+ if(d.snext){const D=PS.d;D.i++;D.pick=null;if(D.i>=D.it.length){S.snd=S.snd||{};const pc=Math.round(D.right/D.it.length*100);S.snd[D.g.id]=Math.max(S.snd[D.g.id]||0,pc);mark();save()}render();if(D.i<D.it.length){const w=D.it[D.i].w;setTimeout(()=>say(w),250)}return}
+ if(d.pl!=null){PS.l=d.pl||null;PS.ans={};render();$('tabs').scrollIntoView({block:'start'});return}
+ if(d.lplay){const x=LIS.find(y=>y.id===PS.l);sayLines(x.s,d.lplay==='slow'?.6:null);return}
+ if(d.lredo){PS.ans={};render();return}
+ if(d.lq){const [i,j]=d.lq.split(':').map(Number),x=LIS.find(y=>y.id===PS.l);if(PS.ans[i]!=null)return;PS.ans[i]=j;
+  if(x.q.every((q,k)=>PS.ans[k]!=null)){const pc=Math.round(x.q.filter((q,k)=>PS.ans[k]===q[2]).length/x.q.length*100);S.lis=S.lis||{};S.lis[x.id]=Math.max(S.lis[x.id]||0,pc);mark();save()}
+  render();return}
+ if(d.pc!=null){PS.c=+d.pc;render();return}
+ if(d.pall){sayLines(PHR[PS.c||0].p.map(p=>p[0].replace(/\.\.\./g,'')));return}
+ if(d.phs){const p=PHR.flatMap(g=>g.p).find(x=>x[0]===d.phs);if(p){addCards([[p[0],p[1],p[0]]]);mark();save();render()}return}
+ if(d.nbdel){delete S.mist[d.nbdel];save();render();return}
+ if(d.nbgo){const k=shuf(Object.keys(S.mist||{})).slice(0,15);PS.nb={q:k,i:0,show:false,right:0};render();return}
+ if(d.nbx){PS.nb=null;render();return}
+ if(d.nb){const N=PS.nb,k=N.q[N.i],m=S.mist[k];if(d.nb==='show'){N.show=true;render();return}
+  if(d.nb==='yes'){N.right++;m.ok=(m.ok||0)+1;if(m.ok>=2)delete S.mist[k]}else m.ok=0;
+  N.i++;N.show=false;if(N.i>=N.q.length)mark();save();render();return}
+});
 
 // ---------- Umm al-Qura date and Makkah time ----------
 function dates(){try{const d=new Date();
@@ -862,7 +993,7 @@ const LIB=[
 ['بودكاست Daily English Listening','بودكاست','استماع يومي متجدد، اختر التطبيق الذي تستخدمه.',[['Spotify','https://open.spotify.com/show/1PFrNV9rldXOQzveGNm7Ll'],['Apple Podcasts','https://podcasts.apple.com/us/podcast/id1755537616'],['SoundCloud','https://on.soundcloud.com/zuMcaBBGN2mZJFkJA']]],
 ['150 عبارة للاجتماعات والإيميلات','كتيّب','عبارات جاهزة لبيئة العمل.',D+'/resources/fluency/workplace'],
 ['تدرّب على أهم المواقف اليومية','تمارين','مقابلة، اجتماع، مشوار، سفر.',D+'/resources/fluency/situations']]},
-{id:'ielts',name:'الآيلتس',lv:[],note:'خطة وكتاب وتكنيكات وتدريب لاختبار IELTS.',items:[
+{id:'ielts',name:'الآيلتس',lv:['b1','b2','c1','c2'],note:'خطة وكتاب وتكنيكات وتدريب لاختبار IELTS.',items:[
 ['جدول الـ 30 يوم للآيلتس','PDF','خطة يومية حتى يوم الاختبار.',F+'resources/ielts/plan.pdf'],
 ['كتاب دليلك للآيلتس','PDF','خطوات للوصول إلى الدرجة المطلوبة.',F+'books/ielts.pdf'],
 ['سلسلة أهم التكنيكات','يوتيوب','تكنيكات وتدريبات لكل قسم.','https://www.youtube.com/playlist?list=PLtNAQ6Bi8JoXSflogBq1fE4_gYkBPAoSY'],
@@ -884,14 +1015,16 @@ function nov(){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nov]');if(b){novSel=+b.dataset.nov;nov()}});
 document.addEventListener('input',e=>{if(e.target.id==='novQ')nov()});
-let libSel=null;
+let libSel=null,libAll=false;
 function lib(){
- const cur=libSel||(LIB.find(t=>t.lv.includes(S.lvl))||LIB[0]).id;
+ const mine=LIB.filter(t=>t.lv.includes(S.lvl)),show=libAll||!mine.length?LIB:mine;
+ const cur=(show.find(x=>x.id===libSel)||show[0]).id;
  const t=LIB.find(x=>x.id===cur);
- $('libTabs').innerHTML=LIB.map(x=>`<button role="tab" data-lib="${x.id}" aria-selected="${x.id===cur}">${x.name}</button>`).join('');
+ $('libH').innerHTML=libAll?'المكتبة المجانية':'ملفات مستوى <bdi lang="en">'+esc(lv().code)+'</bdi>';
+ $('libTabs').innerHTML=(show.length>1?show.map(x=>`<button role="tab" data-lib="${x.id}" aria-selected="${x.id===cur}">${x.name}</button>`).join(''):'')+`<button data-liball="1">${libAll?'اعرض ملفات مستواي بس':'اعرض كل المسارات'}</button>`;
  $('libList').innerHTML=`<p style="grid-column:1/-1;margin:0">${esc(t.note)}</p>`+t.items.map((it,i)=>`<div class="card"><span class="kind">${i+1} · ${esc(it[1])}</span><h3>${esc(it[0])}</h3><p>${esc(it[2])}</p><div class="row">${(Array.isArray(it[3])?it[3]:[[it[1]==='PDF'?'افتح الملف':'افتح المصدر',it[3]]]).map((x,j)=>`<a class="btn${j?'':' pri'}" href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join('')}</div></div>`).join('');
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-lib]');if(b){libSel=b.dataset.lib;lib()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lib]');if(b){libSel=b.dataset.lib;lib()}const a=e.target.closest('[data-liball]');if(a){libAll=!libAll;libSel=null;lib()}});
 
 function fromHash(){
  const h=location.hash.slice(1), m=h.match(/^([a-c][12])-(\d+)$/);
@@ -902,7 +1035,7 @@ L.forEach(l=>{if(l.lessons)l.lessons.forEach((x,k)=>{if(passed(l,k)){addCards(x.
 window.addEventListener('hashchange',fromHash);
 try{speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 fromHash();
-if(!S.seen){S.seen=1;save();guide();try{$('dlg').showModal()}catch(e){}}
+if(!S.seen){S.seen=1;save();picker();try{$('dlg').showModal()}catch(e){}}
 }
 </script>
 </body>
