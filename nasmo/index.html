@@ -62,12 +62,13 @@ button,input,select,textarea{font:inherit}
 .ringbox .big{font:700 34px/1 "IBM Plex Sans Arabic";margin-top:-98px;margin-bottom:62px}
 .ringbox p{margin:4px 0;color:var(--mute)}
 .tasks{display:grid;gap:12px}
-.task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.task{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
 .task.done{background:var(--soft);border-color:var(--ld17)}
 .task h3{margin:0;font-size:18px}
 .task .rng{font-size:17px;margin:2px 0}
 .task .meta{color:var(--mute);font-size:14px}
-.task .act{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.task .act{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start}.task .act .btn{width:100%}
+@media(min-width:721px){.task .act .btn{width:auto}}
 .tag{display:inline-block;font-size:13px;padding:1px 10px;border-radius:999px;background:var(--line);margin-inline-start:6px;vertical-align:2px;font-weight:500}
 .tag.ok{background:var(--ok);color:#fff}
 .map{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;direction:rtl}
@@ -111,6 +112,8 @@ dialog h3{margin:0;font-size:20px}
 .grades{display:flex;gap:6px;flex-wrap:wrap}
 .grades label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;min-height:40px;font-weight:500;cursor:pointer}
 .grades input{width:auto;min-height:0}
+.pick{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px}.pick-sum{margin:0;padding:10px 12px;border-radius:10px;background:var(--soft);font-weight:600}.pick-sum.bad{color:var(--bad)}
+.ent{display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}.ent .x{flex:none;min-width:40px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mute);cursor:pointer}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 #toast{position:fixed;inset-inline:16px;bottom:16px;max-width:520px;margin-inline:auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 16px;display:none;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 8px 30px #0005;z-index:5}
 #toast.on{display:flex}
@@ -135,7 +138,7 @@ dialog h3{margin:0;font-size:20px}
   <nav role="tablist" id="nav" hidden>
    <button id="t-today" role="tab" aria-selected="true" data-v="today">ورد اليوم</button>
    <button id="t-week" role="tab" aria-selected="false" data-v="week">التقرير الأسبوعي</button>
-   <button id="t-plan" role="tab" aria-selected="false" data-v="plan">الخطة والإعدادات</button>
+   <button id="t-plan" role="tab" aria-selected="false" data-v="plan">الإعدادات</button>
   </nav>
  </div>
 </header>
@@ -149,13 +152,12 @@ dialog h3{margin:0;font-size:20px}
     <form id="f-local">
      <label>اسمك<input id="lo-name" autocomplete="off"></label>
      <label>رقم واتساب المشرف <small>يوصله كل تسميع، مثال 0551234567</small><input id="lo-phone" dir="ltr" inputmode="tel"></label>
-     <label>المراجعة الصغرى: من سورة<select id="lo-sfrom"></select></label><label>إلى سورة<select id="lo-sto"></select></label>
-     <button class="btn gold">ابدئي</button>
+          <button class="btn gold">ابدئي</button>
     </form>
    </div>
    <div class="lcard">
     <h2 style="margin:0">كيف يشتغل؟</h2>
-    <p style="margin:0">يطلع لك كل يوم ورد المراجعة الصغرى والكبرى. إذا سمّعتي اضغطي "سمّعت"، ويفتح لك واتساب برسالة جاهزة للمشرف.</p>
+    <p style="margin:0">كل ما سمّعتي، سجّلي وش سمّعتي في المراجعة الصغرى أو الكبرى: من سورة كذا آية كذا، إلى سورة كذا آية كذا. وبعدها يفتح لك واتساب برسالة جاهزة للمشرف.</p>
     <p style="margin:0" class="note">ومن تبويب التقرير الأسبوعي ترسلين له ملخص الأسبوع.</p>
    </div>
   </div>
@@ -185,7 +187,7 @@ dialog h3{margin:0;font-size:20px}
   <div class="sec">
    <h2>خريطة المصحف</h2>
    <div class="map" id="map"></div>
-   <div class="keys"><span style="--k:#8b6fe0">رُوجع خلال دورة المراجعة</span><span style="--k:#d98e04">طال عهده بالمراجعة</span><span style="--k:var(--line)">لم يُحفظ بعد</span><span style="--k:var(--gold)">ورد اليوم (الإطار)</span></div>
+   <div class="keys"><span style="--k:#8b6fe0">الجزء الملوّن: كم رُوجع منه خلال آخر ٣٠ يوم</span><span style="--k:var(--gold)">رُوجع منه شي اليوم (الإطار)</span></div>
   </div>
  </section>
 
@@ -205,25 +207,18 @@ dialog h3{margin:0;font-size:20px}
 
  <section id="v-plan" hidden>
   <div class="codes" id="codes"></div>
-  <p class="note" id="plan-ro" hidden>الخطة يضبطها المشرف. هذي القيم الحالية.</p>
+  <p class="note" id="plan-ro" hidden>الإعدادات يضبطها المشرف.</p>
   <form class="plan" id="plan-form">
    <label>اسم الطالبة<input id="p-name" autocomplete="off"></label>
    <label>رقم واتساب المشرف <small>يوصله تنبيه "سمّعت". مثال 0551234567</small><input id="p-phone" inputmode="tel" dir="ltr"></label>
-   <label>إذا المحفوظ أقل من القرآن كامل، يبدأ<select id="p-dir"><option value="back">من الناس باتجاه الفاتحة</option><option value="fwd">من الفاتحة باتجاه الناس</option></select></label>
-   <label>المحفوظ (بالصفحات) <small>القرآن كامل = ٦٠٤ صفحة، مصحف المدينة</small><input id="p-base" type="number" min="0" max="604" inputmode="numeric"></label>
-   <label>المراجعة الصغرى: من سورة <small>المقطع اللي تضبطه الحين</small><select id="p-sfrom"></select></label>
-   <label>إلى سورة<select id="p-sto"></select></label>
-   <label>المراجعة الصغرى كل يوم (آيات)<input id="p-small" type="number" min="1" max="400" inputmode="numeric"></label>
-   <label>المراجعة الكبرى كل يوم (صفحات) <small>٢٠ صفحة = جزء، وتظهر لها بالسور والآيات</small><input id="p-big" type="number" min="0" max="120" inputmode="numeric"></label>
    <label>وقت التذكير <small>بعده يظهر تنبيه لو فيه ورد ما انسمع</small><input id="p-time" type="time"></label>
-   <p class="note full" id="p-sum"></p>
-   <div class="row full"><button class="btn pri" id="p-save" type="submit">حفظ الخطة</button></div>
+      <div class="row full"><button class="btn pri" id="p-save" type="submit">حفظ</button></div>
   </form>
   <div class="missed">
    <b>عن التنبيهات</b>
    <ul>
     <li>لما تضغط الطالبة "سمّعت" يطلع لها زر يفتح واتساب برسالة جاهزة لرقمك، تضغط إرسال وتوصلك.</li>
-    <li>داخل التطبيق: بعد وقت التذكير يظهر تنبيه بالورد اللي ما انسمع، للطالبة وللمشرف.</li>
+    <li>داخل التطبيق: بعد وقت التذكير يظهر تنبيه إذا ما انسجّل تسميع للمراجعة الصغرى أو الكبرى اليوم.</li>
     <li>الإرسال التلقائي بدون ضغط يحتاج ربط بواتساب للأعمال، ونقدر نضيفه لاحقًا.</li>
    </ul>
   </div>
@@ -233,7 +228,11 @@ dialog h3{margin:0;font-size:20px}
 <dialog id="dlg">
  <form method="dialog" id="dlg-form">
   <h3 id="dlg-title">تسجيل التسميع</h3>
-  <p id="dlg-rng" style="margin:0"></p>
+  <div class="pick">
+   <label>من سورة<select id="d-s1"></select></label><label>من آية<input id="d-a1" type="number" min="1" inputmode="numeric"></label>
+   <label>إلى سورة<select id="d-s2"></select></label><label>إلى آية<input id="d-a2" type="number" min="1" inputmode="numeric"></label>
+  </div>
+  <p id="dlg-rng" class="pick-sum"></p>
   <label>عدد الأخطاء<input id="d-err" type="number" min="0" max="99" value="0" inputmode="numeric"></label>
   <div><b style="font-size:15px">التقدير</b>
    <div class="grades" style="margin-top:6px">
@@ -363,21 +362,11 @@ async function newCode(c){for(let i=0;i<10;i++){const k=String(Math.floor(100000
 function lerr(t){$("l-err").textContent=t}
 
 function P(){return Object.assign({},DEF,plan||{})}
-function doneBefore(k,t){const p=P();let c=0;for(const [dk,d] of Object.entries(days))if(dk>=(p.since||"")&&dk<k&&d[t]&&d[t].done)c++;return c}
-function memR(){const p=P(),M=Math.min(604,Math.max(0,Math.floor(Number(p.base)||0)));return M?(p.dir==="fwd"?[1,M]:[605-M,604]):null}
-function chunk(r,n,i){if(!r||n<=0)return null;const len=r[1]-r[0]+1,ch=Math.ceil(len/n),st=r[0]+(i%ch)*n;return{r:[st,Math.min(r[1],st+n-1)],ch}}
-function bigChunk(m,n,i){if(n>0&&n%20===0){const kk=n/20,js=[];for(let j=1;j<=30;j++){const r=juzRange(j),a=Math.max(r[0],m[0]),b=Math.min(r[1],m[1]);if(a<=b)js.push([a,b])}if(!js.length)return null;const ch=Math.ceil(js.length/kk),x=(i%ch)*kk;return{r:[js[x][0],js[Math.min(js.length-1,x+kk-1)][1]],ch}}return chunk(m,n,i)}
-function assign(k){
- const p=P(),m=memR(),out={};if(!m)return out;
- const ma=toAy(m),ps=planSur(p),sr=[Math.max(SS[ps[0]-1],ma[0]),Math.min(SS[ps[1]-1]+QC[ps[1]-1]-1,ma[1])];
- const s=sr[0]<=sr[1]?chunk(sr,Math.ceil(Number(p.smallA)||20),doneBefore(k,"small")):null;
- if(s){out.small=s.r;out.scycle=s.ch}
- const b=bigChunk(m,Math.ceil(Number(p.bigN)||0),doneBefore(k,"big"));
- if(b){out.big=toAy(b.r);out.cycle=b.ch}
- return out;
-}
-function rangeFor(k,t){const d=days[k];if(d&&d[t]&&d[t].done)return recAy(d[t]);return assign(k)[t]}
-function expected(k,t){const p=P();if(!planReady||!plan)return false;if(k<(p.since||""))return false;return!!assign(k)[t]||!!(days[k]&&days[k][t])}
+function L(d,t){const v=d&&d[t];return Array.isArray(v)?v:(v&&v.done?[v]:[])}
+function expected(k,t){const p=P();if(!planReady||!plan)return false;return k>=(p.since||"")&&k<=today()}
+function entAy(x){return recAy(x)}
+function cnt(x){const r=recAy(x);return r[1]-r[0]+1}
+function lastEnd(t){let best=null,bt=0;for(const d of Object.values(days))for(const x of L(d,t))if((x.at||0)>bt){bt=x.at||0;best=recAy(x)[1]}return best}
 
 function waNum(s){let d=String(s||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.startsWith("05")&&d.length===10)d="966"+d.slice(1);return d}
 function waLink(num,text){return"https://wa.me/"+(num||"")+"?text="+encodeURIComponent(text)}
@@ -400,47 +389,39 @@ function renderToday(){
  if(stu&&(!planReady||!daysReady)){$("alert").innerHTML="";$("tasks").innerHTML='<div class="empty">جاري تحميل البيانات…</div>';return}
  if(!plan){
   $("alert").innerHTML="";$("map").innerHTML="";
-  $("tasks").innerHTML=role==="sup"?'<div class="empty"><h2>أضف أول طالبة</h2><p>من تبويب الخطة تضيفها ويطلع لها رمز دخول خاص مربوط برمزك.</p><button class="btn pri" id="go-plan">إضافة طالبة</button></div>':'<div class="empty"><h2>الرمز غير صالح</h2><p>تأكدي من الرمز مع المشرف، واضغطي خروج وادخلي من جديد.</p></div>';
+  $("tasks").innerHTML=role==="sup"?'<div class="empty"><h2>أضف أول طالبة</h2><p>من تبويب الإعدادات تضيفها ويطلع لها رمز دخول خاص مربوط برمزك.</p><button class="btn pri" id="go-plan">إضافة طالبة</button></div>':'<div class="empty"><h2>الرمز غير صالح</h2><p>تأكدي من الرمز مع المشرف، واضغطي خروج وادخلي من جديد.</p></div>';
   const g=$("go-plan");if(g)g.onclick=()=>{view="plan";render()};
   setRing(0);$("dayname").textContent="";$("streak").textContent="";return;
  }
- const p=P(),k=today(),a=assign(k),d=days[k]||{};
- const list=TYPES.filter(([t])=>a[t]||d[t]);
- let done=0;
- $("tasks").innerHTML=list.map(([t,lab])=>{
-  const r=rangeFor(k,t),x=d[t];if(x&&x.done)done++;
-  const pages=r?r[1]-r[0]+1:0;
-  return `<div class="task${x&&x.done?" done":""}"><div><h3>${lab}${x&&x.done?'<span class="tag ok">سُمّع</span>':""}</h3><p class="rng">${esc(rngTxt(r))}</p><p class="meta">${x&&x.done?"الأخطاء: "+N(x.err||0)+" · "+esc(x.grade||"")+(x.note?" · "+esc(x.note):"")+" · "+new Date(x.at).toLocaleTimeString("ar-SA-u-nu-arab",{hour:"numeric",minute:"2-digit"}):N(pages)+" آية"+(t==="big"&&a.cycle?" · تختم الكبرى كل "+N(a.cycle)+" "+dw(a.cycle):"")+(t==="small"&&a.scycle?" · تختم مقطع الضبط كل "+N(a.scycle)+" "+dw(a.scycle):"")}</p></div><div class="act">${x&&x.done?`<button class="btn sm" data-undo="${t}">تراجع</button>`:`<button class="btn gold" data-do="${t}">سمّعت</button>`}</div></div>`}).join("")||'<div class="empty">ما فيه ورد اليوم حسب الخطة.</div>';
- const pct=list.length?done/list.length:0;setRing(pct);
- $("dayname").textContent=N(done)+" من "+N(list.length)+" أوراد";
- $("streak").textContent=streak()>0?"متتالية: "+N(streak())+" يوم بدون انقطاع":"";
- // alert
- const left=list.filter(([t])=>!(d[t]&&d[t].done)).map(([,l])=>l);
- const now=new Date(),[hh,mm]=(p.time||"21:00").split(":").map(Number),late=now.getHours()*60+now.getMinutes()>=hh*60+mm;
- const yk=keyOf(addDays(new Date(),-1)),ymiss=TYPES.filter(([t])=>expected(yk,t)&&!(days[yk]&&days[yk][t]&&days[yk][t].done)).map(([,l])=>l);
+ const p=P(),k=today(),d=days[k]||{};let done=0;
+ const tm=x=>new Date(x.at).toLocaleTimeString("ar-SA-u-nu-arab",{hour:"numeric",minute:"2-digit"});
+ $("tasks").innerHTML=TYPES.map(([t,lab])=>{
+  const es=L(d,t);if(es.length)done++;
+  const tot=es.reduce((s,x)=>s+cnt(x),0);
+  return `<div class="task${es.length?" done":""}"><div><h3>${lab}${es.length?'<span class="tag ok">'+N(tot)+' آية</span>':""}</h3>${es.length?es.map((x,i)=>`<div class="ent"><div><p class="rng" style="margin:0">${esc(rngTxt(recAy(x)))}</p><p class="meta" style="margin:0">${N(cnt(x))} آية · الأخطاء: ${N(x.err||0)} · ${esc(x.grade||"")}${x.note?" · "+esc(x.note):""} · ${tm(x)}</p></div><button class="x" data-del="${t}:${i}" aria-label="حذف">✕</button></div>`).join(""):'<p class="meta">ما انسجّل تسميع اليوم.</p>'}</div><div class="act"><button class="btn gold" data-do="${t}">${es.length?"سجّلي تسميع آخر":"سجّلي تسميع"}</button></div></div>`}).join("");
+ setRing(done/TYPES.length);
+ $("dayname").textContent=N(done)+" من "+N(TYPES.length)+" اليوم";
+ const sk=streak();$("streak").textContent=sk>0?"متتالية: "+N(sk)+" يوم بدون انقطاع":"";
+ const left=TYPES.filter(([t])=>!L(d,t).length).map(([,l])=>l);
+ const now=new Date(),hm=(p.time||"21:00").split(":").map(Number),late=now.getHours()*60+now.getMinutes()>=hm[0]*60+hm[1];
+ const yk=keyOf(addDays(new Date(),-1)),ymiss=TYPES.filter(([t])=>expected(yk,t)&&!L(days[yk],t).length).map(([,l])=>l);
  let h="";
- if(left.length&&late)h+=`<div class="alert"><b>${role==="sup"?"تنبيه: ما انسمع لليوم":"تذكير: باقي عليك اليوم"}</b>${esc(left.join("، "))}</div>`;
- else if(!left.length&&list.length)h+=`<div class="alert okk"><b>تم ورد اليوم كاملًا</b>بارك الله فيها وفي حفظها.</div>`;
+ if(left.length&&late)h+=`<div class="alert"><b>${role==="sup"?"تنبيه: ما انسجّل اليوم":"تذكير: ما سجّلتي اليوم"}</b>${esc(left.join("، "))}</div>`;
+ else if(!left.length)h+=`<div class="alert okk"><b>تمت المراجعة الصغرى والكبرى اليوم</b>بارك الله فيها وفي حفظها.</div>`;
  if(ymiss.length)h+=`<div class="alert"><b>فات أمس</b>${esc(ymiss.join("، "))}</div>`;
  $("alert").innerHTML=h;
- renderMap(k,a);
+ renderMap(k);
 }
 function setRing(p){$("arc").style.strokeDashoffset=314.16*(1-p);$("pct").textContent=N(Math.round(p*100))+"٪"}
-function streak(){let c=0,d=new Date();const k0=today(),full=k=>TYPES.every(([t])=>!expected(k,t)||(days[k]&&days[k][t]&&days[k][t].done));if(!full(k0))d=addDays(d,-1);for(let i=0;i<400;i++){const k=keyOf(d);if(k<(P().since||"")||!TYPES.some(([t])=>expected(k,t)))break;if(!full(k))break;c++;d=addDays(d,-1)}return c}
-function renderMap(k,a){
- const M=Math.min(604,Number(P().base)||0),mem=memR()||[1,0];
- const last={};for(const [dk,d] of Object.entries(days))for(const [t] of TYPES){const x=d[t];if(x&&x.done){const rr=recAy(x);for(let q=pageOf(rr[0]);q<=pageOf(rr[1]);q++)if(!last[q]||last[q]<dk)last[q]=dk}}
- const cyc=(a.cycle||7)+3,lim=keyOf(addDays(new Date(),-cyc));const fresh=(P().since||"")>lim;
- const todayR=TYPES.map(([t])=>rangeFor(k,t)).filter(Boolean).map(r=>[pageOf(r[0]),pageOf(r[1])]);
+function streak(){let c=0,d=new Date();const full=k=>TYPES.every(([t])=>L(days[k],t).length>0);if(!full(today()))d=addDays(d,-1);for(let i=0;i<400;i++){const k=keyOf(d);if(!full(k))break;c++;d=addDays(d,-1)}return c}
+function renderMap(k){
+ const lim=keyOf(addDays(new Date(),-30)),rec={},tod={};
+ for(const [dk,d] of Object.entries(days))for(const [t] of TYPES)for(const x of L(d,t)){const r=recAy(x);for(let q=pageOf(r[0]);q<=pageOf(r[1]);q++){if(dk>=lim)rec[q]=1;if(dk===k)tod[q]=1}}
  let h="";
  for(let j=1;j<=30;j++){
-  const [s,e]=juzRange(j);let m=0,stale=0,seen=null;
-  for(let q=s;q<=e;q++)if(q>=mem[0]&&q<=mem[1]&&M>0){m++;const l=last[q];if(!l||l<lim)stale++;if(l&&(!seen||l<seen))seen=l}
-  const frac=m/(e-s+1),now=todayR.some(r=>r[0]<=e&&r[1]>=s);
-  const st=!fresh&&stale>m/2,col=st?"#d98e04":"#8b6fe0";
-  const tc=frac>.55?"#fff":"";
-  const info=m?(st?"تحتاج مراجعة":fresh&&!seen?"محفوظ":"مُراجَع"):"";
-  h+=`<div class="jz${now?" now":""}" style="--c:${col};${tc?"--tc:"+tc:""}" title="الجزء ${N(j)}"><i style="height:${Math.round(frac*100)}%"></i><span>${N(j)}</span><small>${info}</small></div>`;
+  const [s,e]=juzRange(j);let m=0,nw=false;for(let q=s;q<=e;q++){if(rec[q])m++;if(tod[q])nw=true}
+  const frac=m/(e-s+1),tc=frac>.55?"#fff":"";
+  h+=`<div class="jz${nw?" now":""}" style="--c:#8b6fe0;${tc?"--tc:"+tc:""}" title="الجزء ${N(j)}"><i style="height:${Math.round(frac*100)}%"></i><span>${N(j)}</span><small>${m?N(Math.round(frac*100))+"٪":""}</small></div>`;
  }
  $("map").innerHTML=h;
 }
@@ -449,11 +430,11 @@ function weekStart(off){const d=new Date();d.setHours(0,0,0,0);const o=(d.getDay
 function weekData(off){
  const s=weekStart(off),k0=today(),rows=[];let exp=0,dn=0,pages=0,err=0;const miss=[];
  for(let i=0;i<7;i++){const k=keyOf(addDays(s,i)),d=days[k]||{},row={k,c:{}};
-  for(const [t,l] of TYPES){const e=k<=k0&&expected(k,t),x=d[t];let st="na";
-   if(x&&x.done){st="ok";dn++;{const rr=recAy(x);pages+=rr[1]-rr[0]+1}err+=Number(x.err)||0}
+  for(const [t,l] of TYPES){const e=expected(k,t),es=L(d,t);let st="na",ay=0;
+   if(es.length){st="ok";dn++;for(const x of es){ay+=cnt(x);err+=Number(x.err)||0}pages+=ay}
    else if(e&&k<k0){st="no";miss.push(dayLong(k)+": "+l)}
    else if(e)st="wait";
-   if(e||(x&&x.done))exp++;row.c[t]={st,x}}
+   if(e||es.length)exp++;row.c[t]={st,ay,es}}
   rows.push(row)}
  return{s,rows,exp,dn,pages,err,miss};
 }
@@ -462,13 +443,14 @@ function renderWeek(){
  $("wk-title").textContent="أسبوع "+w.s.toLocaleDateString("ar-SA-u-ca-gregory-nu-arab",{day:"numeric",month:"long"})+" – "+e.toLocaleDateString("ar-SA-u-ca-gregory-nu-arab",{day:"numeric",month:"long"});
  $("wk-next").disabled=wkOff>=0;
  const pct=w.exp?Math.round(w.dn/w.exp*100):0;
- $("figs").innerHTML=[["hl",N(pct)+"٪","نسبة الإنجاز"],["",N(w.dn)+" / "+N(w.exp),"أوراد سُمّعت"],["",N(w.pages),"آية سُمّعت"],["",N(w.err),"مجموع الأخطاء"]].map(([c,b,s])=>`<div class="fig ${c}"><b>${b}</b><span>${s}</span></div>`).join("");
- const cell=c=>c.st==="ok"?`<span class="ok">✓</span>${c.x.err?` <span class="na">${N(c.x.err)} خطأ</span>`:""}`:c.st==="no"?'<span class="no">✗ فات</span>':c.st==="wait"?'<span class="na">لم يُسمّع بعد</span>':'<span class="na">—</span>';
+ $("figs").innerHTML=[["hl",N(pct)+"٪","نسبة الإنجاز"],["",N(w.dn)+" / "+N(w.exp),"مراجعات سُجّلت"],["",N(w.pages),"آية سُمّعت"],["",N(w.err),"مجموع الأخطاء"]].map(([c,b,s])=>`<div class="fig ${c}"><b>${b}</b><span>${s}</span></div>`).join("");
+ const cell=c=>c.st==="ok"?`<span class="ok">✓</span> <span class="na">${N(c.ay)} آية</span>`:c.st==="no"?'<span class="no">✗ فات</span>':c.st==="wait"?'<span class="na">لم يُسجّل بعد</span>':'<span class="na">—</span>';
  $("wk-table").innerHTML=`<thead><tr><th>اليوم</th>${TYPES.map(([,l])=>`<th class="c">${l}</th>`).join("")}</tr></thead><tbody>${w.rows.map(r=>`<tr><td>${esc(dayLong(r.k))}</td>${TYPES.map(([t])=>`<td class="c">${cell(r.c[t])}</td>`).join("")}</tr>`).join("")}</tbody>`;
  $("missed").innerHTML=w.miss.length?`<b>ما تم هذا الأسبوع (${N(w.miss.length)})</b><ul>${w.miss.map(m=>`<li>${esc(m)}</li>`).join("")}</ul>`:"<b>ما فات شي هذا الأسبوع</b> الحمد لله.";
  $("wk-wa").href=waLink("",reportText(w));
 }
-function reportText(w){const p=P();return`تقرير المتابعة الأسبوعي${p.name?" – "+p.name:""}\nنسبة الإنجاز: ${w.exp?Math.round(w.dn/w.exp*100):0}%\nأوراد سُمّعت: ${w.dn} من ${w.exp}\nآيات سُمّعت: ${w.pages}\nمجموع الأخطاء: ${w.err}\n`+(w.miss.length?"ما تم:\n- "+w.miss.join("\n- "):"ما فات شيء هذا الأسبوع ✓")}
+function reportText(w){const p=P();const det=[];for(const r of w.rows)for(const [t,l] of TYPES)for(const x of r.c[t].es)det.push(dayLong(r.k)+" – "+l+": "+rngTxt(recAy(x)));
+ return`تقرير المتابعة الأسبوعي${p.name?" – "+p.name:""}\nنسبة الإنجاز: ${w.exp?Math.round(w.dn/w.exp*100):0}%\nآيات سُمّعت: ${w.pages}\nمجموع الأخطاء: ${w.err}\n`+(det.length?"\nما سُمّع:\n- "+det.join("\n- ")+"\n":"")+(w.miss.length?"\nما تم:\n- "+w.miss.join("\n- "):"\nما فات شيء هذا الأسبوع ✓")}
 
 function renderPlan(){
  const p=P(),ro=role!=="sup"&&!demo;
@@ -482,53 +464,56 @@ function renderPlan(){
   const ci=$("cp-inv");if(ci)ci.onclick=async()=>{try{await navigator.clipboard.writeText(inv);toast("نُسخت الرسالة")}catch(e){toast("ما قدرت أنسخ، استخدم زر الواتساب")}};
   $("f-add").onsubmit=addStudent;
  }else $("codes").innerHTML=demo?"":`<div><b>رمز دخولك</b><span class="code">${esc(stu)}</span><span class="note">تدخلين فيه من أي جهاز.</span></div>`;
- const f={"p-name":p.name,"p-phone":p.phone,"p-dir":p.dir,"p-base":p.base,"p-sfrom":planSur(p)[0],"p-sto":planSur(p)[1],"p-small":p.smallA||20,"p-big":p.bigN,"p-time":p.time};
+ const f={"p-name":p.name,"p-phone":p.phone,"p-time":p.time};
  for(const [id,v] of Object.entries(f)){const el=$(id);if(document.activeElement!==el)el.value=v==null?"":v;el.disabled=ro}
  $("p-save").hidden=ro;
- sumPlan();
 }
-function sumPlan(){
- const M=Math.min(604,Number($("p-base").value)||0),s=Number($("p-small").value)||0,b=Number($("p-big").value)||0;
- const mm=$("p-dir").value==="fwd"?[1,M]:[605-M,604],bc=b>0&&M>0?bigChunk(mm,b,0):null,cyc=bc?bc.ch:0,f1=Math.min(Number($("p-sfrom").value)||78,Number($("p-sto").value)||114),f2=Math.max(Number($("p-sfrom").value)||78,Number($("p-sto").value)||114),na=SS[f2-1]+QC[f2-1]-SS[f1-1],sc=s>0?Math.ceil(na/s):0;
- $("p-sum").textContent=(M>=604?"المحفوظ: القرآن كامل.":"محفوظ "+N(M)+" صفحة (حوالي "+N(Math.round(M/20*10)/10)+" جزء).")+(cyc?" المراجعة الكبرى تختم المحفوظ كل "+N(cyc)+" "+dw(cyc)+".":"")+(sc?" والصغرى من سورة "+NAMES[f1-1]+" إلى سورة "+NAMES[f2-1]+" ("+N(na)+" آية) تختمها كل "+N(sc)+" "+dw(sc)+".":"");
-}
-
-async function save(k,t,val){
- const cur=Object.assign({},days[k]||{});
- if(val)cur[t]=val;else delete cur[t];
- cur.k=k;cur.stu=stu;days[k]=cur;render();
- writing=writing.then(()=>putDay(sess.sup,stu,k,cur)).catch(e=>{toast("ما انحفظ، تأكد من الاتصال");console.error(e)});
- return writing;
-}
+function saveDay(k,cur){cur.k=k;cur.stu=stu;days[k]=cur;render();
+ writing=writing.then(()=>putDay(sess.sup,stu,k,cur)).catch(e=>{toast("ما انحفظ، تأكد من الاتصال");console.error(e)});return writing}
+function addEnt(k,t,x){const cur=Object.assign({},days[k]||{});cur[t]=L(cur,t).concat([x]);return saveDay(k,cur)}
+function delEnt(k,t,i){const cur=Object.assign({},days[k]||{});const a=L(cur,t).slice();a.splice(i,1);cur[t]=a;return saveDay(k,cur)}
+const surOpts=Array.from({length:114},(_,i)=>`<option value="${i+1}">${N(i+1)}. ${NAMES[i]}</option>`).join("");
+$("d-s1").innerHTML=$("d-s2").innerHTML=surOpts;
+function pickRange(){const s1=Number($("d-s1").value),s2=Number($("d-s2").value);let a1=Math.round(Number($("d-a1").value)),a2=Math.round(Number($("d-a2").value));
+ if(!(a1>=1&&a1<=QC[s1-1]))return{err:"سورة "+NAMES[s1-1]+" آياتها "+N(QC[s1-1])+"، اكتبي رقم آية من ١ إلى "+N(QC[s1-1])};
+ if(!(a2>=1&&a2<=QC[s2-1]))return{err:"سورة "+NAMES[s2-1]+" آياتها "+N(QC[s2-1])+"، اكتبي رقم آية من ١ إلى "+N(QC[s2-1])};
+ const a=SS[s1-1]+a1-1,b=SS[s2-1]+a2-1;if(b<a)return{err:"النهاية قبل البداية، راجعي الاختيار"};return{r:[a,b]}}
+function upPick(){const x=pickRange(),el=$("dlg-rng");el.classList.toggle("bad",!!x.err);el.textContent=x.err||rngTxt(x.r)+" · "+N(x.r[1]-x.r[0]+1)+" آية"}
+$("d-s1").onchange=()=>{const s1=Number($("d-s1").value);$("d-a1").value=1;$("d-a1").max=QC[s1-1];if(Number($("d-s2").value)<s1){$("d-s2").value=s1;$("d-a2").value=QC[s1-1];$("d-a2").max=QC[s1-1]}upPick()};
+$("d-s2").onchange=()=>{const s2=Number($("d-s2").value);$("d-a2").value=QC[s2-1];$("d-a2").max=QC[s2-1];upPick()};
+$("d-a1").oninput=upPick;$("d-a2").oninput=upPick;
 let pend=null;
 document.addEventListener("click",e=>{
- const d=e.target.closest("[data-do]"),u=e.target.closest("[data-undo]");
- if(d){const t=d.dataset.do,r=rangeFor(today(),t);pend={t,r};$("dlg-title").textContent="تسجيل "+TYPES.find(x=>x[0]===t)[1];$("dlg-rng").textContent=rngTxt(r);$("d-err").value=0;$("d-note").value="";document.querySelector('input[name=g][value="ممتاز"]').checked=true;openDlg()}
- if(u){const t=u.dataset.undo;save(today(),t,null);toast("تم التراجع")}
+ const d=e.target.closest("[data-do]"),dl=e.target.closest("[data-del]");
+ if(d){const t=d.dataset.do;pend={t};$("dlg-title").textContent="تسجيل "+TYPES.find(x=>x[0]===t)[1];
+  const le=lastEnd(t);let s1=1,a1=1;if(le&&le<6236){const sa=idSA(le+1);s1=sa[0]+1;a1=sa[1]}
+  $("d-s1").value=s1;$("d-a1").value=a1;$("d-a1").max=QC[s1-1];$("d-s2").value=s1;$("d-a2").value=QC[s1-1];$("d-a2").max=QC[s1-1];
+  $("d-err").value=0;$("d-note").value="";document.querySelector('input[name=g][value="ممتاز"]').checked=true;upPick();openDlg()}
+ if(dl){const [t,i]=dl.dataset.del.split(":");delEnt(today(),t,Number(i));toast("انحذف التسميع")}
 });
 let dlgBtn="";
 function openDlg(){const d=$("dlg");if(d.showModal)d.showModal();else{d.setAttribute("open","");d.classList.add("fb")}}
 function closeDlg(){const d=$("dlg");if(d.close&&d.open&&!d.classList.contains("fb"))d.close();else{d.removeAttribute("open");d.classList.remove("fb")}}
 $("d-ok").addEventListener("click",()=>{dlgBtn="ok"});$("d-cancel").addEventListener("click",()=>{dlgBtn="cancel"});
 $("dlg-form").addEventListener("submit",e=>{
- e.preventDefault();const btn=(e.submitter&&e.submitter.value)||dlgBtn;dlgBtn="";closeDlg();if(btn!=="ok"||!pend)return;
- const {t,r}=pend,k=today(),err=Math.max(0,Number($("d-err").value)||0),grade=(document.querySelector("input[name=g]:checked")||{}).value||"",note=$("d-note").value.trim().slice(0,300);
- const pages=r[1]-r[0]+1;
- save(k,t,{done:true,u:"ay",a:r[0],b:r[1],pages,err,grade,note,at:Date.now()});
- const p=P(),lab=TYPES.find(x=>x[0]===t)[1];
- const msg=`✅ ${p.name||"الطالبة"} سمّعت ${lab}\n${rngTxt(r)}\nالأخطاء: ${err} · التقدير: ${grade}`+(note?"\nملاحظة: "+note:"");
- const num=waNum(p.phone);
- toast("انحفظ التسميع",role==="stu"?waLink(num,msg):null);
+ e.preventDefault();const btn=(e.submitter&&e.submitter.value)||dlgBtn;dlgBtn="";
+ if(btn!=="ok"||!pend){closeDlg();return}
+ const x=pickRange();if(x.err){upPick();return}
+ closeDlg();
+ const {t}=pend,r=x.r,k=today(),err=Math.max(0,Number($("d-err").value)||0),grade=(document.querySelector("input[name=g]:checked")||{}).value||"",note=$("d-note").value.trim().slice(0,300);
+ addEnt(k,t,{done:true,u:"ay",a:r[0],b:r[1],pages:r[1]-r[0]+1,err,grade,note,at:Date.now()});
+ const p=P(),lab=TYPES.find(y=>y[0]===t)[1];
+ const msg=`✅ ${p.name||"الطالبة"} سمّعت ${lab}\n${rngTxt(r)} (${r[1]-r[0]+1} آية)\nالأخطاء: ${err} · التقدير: ${grade}`+(note?"\nملاحظة: "+note:"");
+ toast("انحفظ التسميع",role==="stu"?waLink(waNum(p.phone),msg):null);
  pend=null;
 });
 let tt;function toast(t,href){$("toast-t").textContent=t;const a=$("toast-wa");a.hidden=!href;if(href)a.href=href;$("toast").classList.add("on");clearTimeout(tt);tt=setTimeout(()=>$("toast").classList.remove("on"),href?15000:3000)}
 
 showAy();$("ay-n").onclick=()=>{ayI=(ayI+1)%AY.length;showAy()};
 for(const b of document.querySelectorAll("nav button"))b.onclick=()=>{view=b.dataset.v;render()};
-$("lo-sfrom").innerHTML=$("lo-sto").innerHTML=Array.from({length:114},(_,i)=>`<option value="${i+1}">${N(i+1)}. ${NAMES[i]}</option>`).join("");$("lo-sfrom").value="78";$("lo-sto").value="114";
 $("f-local").onsubmit=async e=>{e.preventDefault();const name=$("lo-name").value.trim().slice(0,60);if(!name)return toast("اكتبي اسمك");const phone=$("lo-phone").value.trim().slice(0,20);
  const sc=await newCode("sups"),c=await newCode("codes");await putSup(sc,{code:sc,name:"المشرف",phone,at:Date.now()});
- await putStudent(sc,c,Object.assign({},DEF,{code:c,name,sup:sc,phone,sFrom:Number($("lo-sfrom").value)||78,sTo:Number($("lo-sto").value)||114,since:today()}),true);
+ await putStudent(sc,c,Object.assign({},DEF,{code:c,name,sup:sc,phone,since:today()}),true);
  sess={role:"stu",stu:c,sup:sc};keepSess();view="today";start()};
 $("stu-sel").onchange=e=>openStudent(e.target.value);
 $("logout").onclick=()=>{sess=null;keepSess();start()};
@@ -538,16 +523,11 @@ $("f-new").onsubmit=async e=>{e.preventDefault();lerr("");const name=$("n-name")
 async function addStudent(e){e.preventDefault();const name=$("a-name").value.trim().slice(0,60);if(!name)return toast("اكتب اسم الطالبة");try{const c=await newCode("codes");const v=Object.assign({},DEF,{code:c,name,sup:sess.sup,phone:(sup&&sup.phone)||"",since:today()});justAdded=c;await putStudent(sess.sup,c,v,true);openStudent(c);toast("انضافت "+name+"، رمزها "+c)}catch(x){toast("تعذرت الإضافة، حاول مرة ثانية")}}
 $("wk-prev").onclick=()=>{wkOff--;renderWeek()};$("wk-next").onclick=()=>{if(wkOff<0){wkOff++;renderWeek()}};
 $("wk-copy").onclick=async()=>{try{await navigator.clipboard.writeText(reportText(weekData(wkOff)));toast("نُسخ التقرير")}catch(e){toast("ما قدرت أنسخ، استخدم زر الواتساب")}};
-$("p-sfrom").innerHTML=$("p-sto").innerHTML=Array.from({length:114},(_,i)=>`<option value="${i+1}">${N(i+1)}. ${NAMES[i]}</option>`).join("");
-for(const id of["p-base","p-sfrom","p-sto","p-small","p-big"])$(id).addEventListener("input",sumPlan);
 $("plan-form").addEventListener("submit",e=>{
  e.preventDefault();if((role!=="sup"&&!demo)||!stu||!plan)return;
- const old=P(),np={name:$("p-name").value.trim().slice(0,60),phone:$("p-phone").value.trim().slice(0,20),dir:$("p-dir").value,base:Math.min(604,Math.max(0,Number($("p-base").value)||0)),sFrom:Number($("p-sfrom").value)||78,sTo:Number($("p-sto").value)||114,smallA:Math.max(1,Number($("p-small").value)||20),bigN:Math.max(0,Number($("p-big").value)||0),time:$("p-time").value||"21:00"};
- const reset=!plan||np.base!==old.base||np.dir!==old.dir;
- np.since=reset?today():old.since||today();
- if(reset&&plan){/* new baseline: count today's new memorization only from now */}
- const full=Object.assign({},plan,np,{code:stu,sup:sess.sup});plan=full;render();toast("انحفظت الخطة");
- writing=writing.then(()=>putStudent(sess.sup,stu,full,false)).catch(()=>toast("ما انحفظت الخطة، تأكد من الاتصال"));
+ const np={name:$("p-name").value.trim().slice(0,60),phone:$("p-phone").value.trim().slice(0,20),time:$("p-time").value||"21:00"};
+ const full=Object.assign({},plan,np,{code:stu,sup:sess.sup});plan=full;render();toast("انحفظت الإعدادات");
+ writing=writing.then(()=>putStudent(sess.sup,stu,full,false)).catch(()=>toast("ما انحفظت الإعدادات، تأكد من الاتصال"));
 });
 setInterval(()=>{if(view==="today")renderToday()},60000);
 
