@@ -73,6 +73,7 @@ const watch=m=>{
 };
 const num=c=>+c.peer.split('-').pop();
 const others=()=>{const o=new Map();for(const c of conns.values())if(c.open&&c.m&&c.m.id!==uid){const x=o.get(c.m.id);if(!x||c.m.c&&!x.m.c)o.set(c.m.id,c)}return[...o.values()]};
+const wa=()=>'https://wa.me/?text='+encodeURIComponent('أنا في المكالمة، ادخل نتعلم سوا: '+link());
 const nm=c=>live.get(c.m.id)?.name||'زميلك';
 function sync(){
   for(const [id,k] of [...calls]){const c=conns.get(id);if(!inCall||!c?.m?.c||(!k.ok&&Date.now()-k.at>20000))hang(id)}
@@ -103,10 +104,12 @@ function bar(){
   let h='';
   if(busy)h='<p>اسمح باستخدام المايكروفون…</p>';
   else if(inCall){const ok=on.filter(c=>calls.get(c.peer)?.ok),t=ok[0]||o.find(c=>c.m.id===follow);
-    h=`<p><b>${ok.length?'مكالمة مع '+ok.map(c=>esc(nm(c))+(c.m.c===2?' (كاتم)':'')).join('، '):on.length?'جاري الاتصال…':o.length?'ننتظر '+esc(nm(o[0]))+' يرد…':'ما فيه أحد متصل الآن'}</b> <span id="ctime" dir="ltr">${clock()}</span></p><div class="row"><button class="chip" data-c="mute" aria-pressed="${muted}">${muted?'صوتك مكتوم':'كتم صوتي'}</button>${t?`<button class="chip" data-c="follow" data-i="${esc(t.m.id)}" aria-pressed="${!!follow}">${follow?'أنت تتبع '+esc(nm(t)):'امشِ مع '+esc(nm(t))}</button>`:''}<button class="btn end" data-c="end">إنهاء</button></div>${o.some(c=>c.m.f)?`<p>${esc(nm(o.find(c=>c.m.f)))} يتبع صفحتك الآن.</p>`:''}`}
+    h=`<p><b>${ok.length?'مكالمة مع '+ok.map(c=>esc(nm(c))+(c.m.c===2?' (كاتم)':'')).join('، '):on.length?'جاري الاتصال…':o.length?'ننتظر '+esc(nm(o[0]))+' يرد…':'المكالمة مفتوحة، ننتظر أصحابك'}</b> <span id="ctime" dir="ltr">${clock()}</span></p><div class="row"><button class="chip" data-c="mute" aria-pressed="${muted}">${muted?'صوتك مكتوم':'كتم صوتي'}</button>${t?`<button class="chip" data-c="follow" data-i="${esc(t.m.id)}" aria-pressed="${!!follow}">${follow?'أنت تتبع '+esc(nm(t)):'امشِ مع '+esc(nm(t))}</button>`:''}${o.length?'':`<a class="btn" target="_blank" rel="noopener" href="${wa()}">نادهم واتساب</a>`}<button class="btn end" data-c="end">إنهاء</button></div>${o.some(c=>c.m.f)?`<p>${esc(nm(o.find(c=>c.m.f)))} يتبع صفحتك الآن.</p>`:''}`}
   else if(inc)h=`<p><b>${esc(nm(inc))} يتصل بك</b></p><div class="row"><button class="btn gogo" data-c="join">رد</button><button class="chip" data-c="later" data-i="${esc(inc.m.id)}">لاحقًا</button></div>`;
   else if(on.length)h=`<div class="row"><p>${esc(nm(on[0]))} في المكالمة</p><button class="btn gogo" data-c="join">انضم</button></div>`;
   else if(o.length)h=`<button class="btn gogo" data-c="join">اتصل بـ ${o.length>1?'المجموعة':esc(nm(o[0]))}</button>`;
+  else h='<button class="btn gogo" data-c="join">ابدأ مكالمة</button>';
+  const cb=$('callb');if(cb)cb.textContent=inCall?'متصل':inc?'رد':'مكالمة';
   el.className=inCall||inc||busy||on.length?'card2':'';el.hidden=!h;
   const key=h.replace(/(<span id="ctime"[^>]*>)[^<]*/,'$1');if(el._h===key)return;el._h=key;const f=el.contains(document.activeElement)&&document.activeElement.dataset.c;el.innerHTML=h;if(f)el.querySelector(`[data-c="${f}"]`)?.focus({preventScroll:true});
 }
@@ -118,11 +121,12 @@ const press=e=>{const b=e.target.closest('[data-c]');if(!b)return;const k=b.data
   else if(k==='follow'){if(follow)follow=null;else{const c=others().find(c=>c.m.id===b.dataset.i);if(c?.m.f)return say(`${nm(c)} يتبع صفحتك الآن. خله يوقف المتابعة أولًا.`);follow=b.dataset.i;lastV=lastS=''}cast();sync()}};
 
 /* الواجهة */
+let want=false;
 const ask=()=>{
   let d=$('gdlg');if(!d){d=document.createElement('dialog');d.id='gdlg';document.body.append(d)}
   d.innerHTML=`<form><h2>${joined?'غيّر اسمك':code?'انضم للمجموعة':'تعلّم مع أصحابك'}</h2><p>${joined?'الاسم يظهر لمن معك في المجموعة.':'من معه رابط المجموعة يشوف أسئلتك وإجاباتك ونتائجك، وأنت تشوف تفاعله. تقدر تخفي نشاطك في أي وقت.'}</p><label for="gname">اسمك</label><input class="find" id="gname" maxlength="24" required autocomplete="nickname" value="${esc(name)}"><div class="row"><button class="btn">${joined?'حفظ':code?'ادخل':'أنشئ المجموعة'}</button><button type="button" class="chip" id="gno">${joined?'إلغاء':'أتعلم لوحدي الآن'}</button></div></form>`;
-  d.querySelector('form').onsubmit=e=>{e.preventDefault();const v=$('gname').value.trim();if(!v)return;name=v.slice(0,24);LS.set('warsha-name',name);const mk=!code;if(mk)code=rnd(16);d.close();join();if(mk)setTimeout(()=>$('pill')?.click(),300)};
-  $('gno').onclick=()=>d.close();d.showModal();
+  d.querySelector('form').onsubmit=e=>{e.preventDefault();const v=$('gname').value.trim();if(!v)return;name=v.slice(0,24);LS.set('warsha-name',name);const mk=!code;if(mk)code=rnd(16);d.close();join();if(want){want=false;enter()}else if(mk)setTimeout(()=>$('pill')?.click(),300)};
+  $('gno').onclick=()=>d.close();d.onclose=()=>{want=false};d.showModal();
 };
 window.GROUP={
   panel:()=>`<div class="row"><button class="btn" data-g="copy">انسخ رابط المجموعة</button><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('تعال نتعلم القواعد سوا: '+link())}">أرسله واتساب</a><button class="chip" data-g="name">غيّر اسمي</button></div>`,
@@ -130,6 +134,7 @@ window.GROUP={
 };
 addEventListener('DOMContentLoaded',()=>{
   const cb=document.createElement('div');cb.id='cbar';cb.hidden=true;cb.onclick=press;$('pill').before(cb);
+  $('callb').onclick=()=>{if(!joined){want=true;ask()}else if(!inCall)enter();else say('أنت في المكالمة الآن. أزرار الكتم والإنهاء تحت.')};
   if(code&&name)return join();
   const b=document.createElement('button');b.id='gstart';b.className='btn';b.textContent=code?'انضم للمجموعة':'تعلّم مع أصحابك';b.onclick=ask;document.body.append(b);
   if(code)ask();
