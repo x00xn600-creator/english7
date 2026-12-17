@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ورشة القواعد</title>
-<meta name="description" content="تعلّم قواعد الإنجليزية بالعربي: آلة جمل، نطق صوتي، 6 وحدات وتمارين تتجدد، مع متابعة مباشرة بين أصحابك."><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#ffcf33">
+<meta name="description" content="تعلّم قواعد الإنجليزية بالعربي: آلة جمل، نطق صوتي، 7 وحدات وتمارين تتجدد، مع متابعة مباشرة بين أصحابك."><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#ffcf33">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@300;400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17131d);--ink:light-dark(#1d1826,#f4effa);--soft:light-dark(#f5f1f9,#241e2d);--line:light-dark(#d9d1e2,#43394f);--mute:light-dark(#5d5468,#b9aec6);--ok:light-dark(#0a7040,#5fe0a0);--no:light-dark(#bb1a33,#ff909f);--sun:#ffcf33;--c:#1d1826;--t:var(--ink)}
@@ -20,7 +20,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;bo
 :focus-visible{outline:3px solid #1d6fe8;outline-offset:2px}
 .band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}.in{max-width:1180px;margin-inline:auto}
 .nouns{--c:light-dark(#2b2436,#4b4159);--t:var(--ink)}.pronouns{--c:#6c34b4;--t:light-dark(#6c34b4,#c9a3ff)}.adjectives{--c:#1b4fd0;--t:light-dark(#1b4fd0,#95b5ff)}
-.verbs{--c:#c81e3a;--t:light-dark(#c81e3a,#ff93a3)}.present-simple{--c:#b04400;--t:light-dark(#a84100,#ffae75)}.present-continuous{--c:#0a726d;--t:light-dark(#0a726d,#6fdcd5)}.exam,.mistakes{--c:light-dark(#2b2436,#4b4159);--t:var(--ink)}
+.verbs{--c:#c81e3a;--t:light-dark(#c81e3a,#ff93a3)}.present-simple{--c:#b04400;--t:light-dark(#a84100,#ffae75)}.present-continuous{--c:#0a726d;--t:light-dark(#0a726d,#6fdcd5)}.future-simple{--c:#a3195f;--t:light-dark(#a3195f,#ff9bcb)}.exam,.mistakes{--c:light-dark(#2b2436,#4b4159);--t:var(--ink)}
 .btn{border-radius:10px;min-height:44px;background:var(--ink);color:var(--bg);padding:8px 20px;font-weight:600}.btn.l{background:#fff;color:#1d1826}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -72,7 +72,7 @@ nav a{flex:none;padding:9px 11px;border-radius:9px;font-size:15px}nav a[aria-cur
 </div></div>
 
 <style>
-.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.units{display:grid;grid-template-columns:minmax(0,1fr)}@media(min-width:640px){.units{grid-template-columns:repeat(2,minmax(0,1fr))}.units a:last-child{grid-column:span 2}}@media(min-width:1180px){.units{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .units a{background:var(--c);color:#fff;text-decoration:none;padding:26px max(22px,2vw) 22px;display:grid;gap:6px;align-content:space-between;min-height:230px}
 .units a:hover{filter:brightness(1.12)}.units svg{width:54px;height:48px}
 .units h2 bdi{display:block;text-align:right;font:600 16px "Readex Pro",sans-serif;opacity:.9}.units p{font-size:15px}
@@ -485,6 +485,39 @@ q:P(`*Am* I *doing* this task correctly?|هل أؤدي هذه المهمة بش�
 What *are* you *doing*?|ماذا تفعل؟
 Where *is* he *going*?|إلى أين هو ذاهب؟`)};
 
+const FUT={aff:P(`I *will see* you.|سأراك.
+They *will come* here.|سيأتون إلى هنا.
+He *will sleep* here.|سينام هنا.
+She *will try* to run.|ستحاول الركض.
+You *will call* me.|ستتصل بي.
+We *will find* money.|سنجد مالًا.
+It *will be* a good day.|سيكون يومًا جيدًا.
+I *will travel* to Egypt next month.|سأسافر إلى مصر الشهر القادم.
+My brother *will help* us tomorrow.|أخي سيساعدنا غدًا.
+The shop *will open* at nine.|سيفتح المتجر الساعة التاسعة.
+We *will visit* our grandparents next week.|سنزور أجدادنا الأسبوع القادم.
+I think it *will rain* tonight.|أعتقد أنها ستمطر الليلة.`),
+q:P(`*Will* I *see* you?|هل سأراك؟
+*Will* they *come* here?|هل سيأتون إلى هنا؟
+*Will* he *sleep* here?|هل سينام هنا؟
+*Will* she *try* to run?|هل ستحاول الركض؟
+*Will* you *call* me?|هل ستتصل بي؟
+*Will* we *find* money?|هل سنجد مالًا؟
+*Will* it *be* a good day?|هل سيكون يومًا جيدًا؟
+When *will* you *arrive*?|متى ستصل؟
+Where *will* they *live*?|أين سيسكنون؟
+What *will* she *do* tomorrow?|ماذا ستفعل غدًا؟`),
+neg:P(`I *will not see* you.|لن أراك.
+They *will not come* here.|لن يأتوا إلى هنا.
+He *will not sleep* here.|لن ينام هنا.
+She *will not try* to run.|لن تحاول الركض.
+You *will not call* me.|لن تتصل بي.
+We *will not find* money.|لن نجد مالًا.
+It *will not be* a good day.|لن يكون يومًا جيدًا.
+I *won't forget* you.|لن أنساك.
+She *won't go* to work tomorrow.|لن تذهب إلى العمل غدًا.
+They *won't buy* a new car.|لن يشتروا سيارة جديدة.`)};
+
 /* ---------- آلة الجمل ---------- */
 const MS=[['I','أنا','أ',''],['You','أنت','ت',''],['He','هو','ي',''],['She','هي','ت',''],['It','هو (لغير العاقل)','ي',''],['We','نحن','ن',''],['They','هم','ي','ون']];
 const MV=[['write','stories','كتب','قصصًا'],['drink','coffee','شرب','القهوة'],['play','football','لعب','كرة القدم'],['study','English','درس','الإنجليزية'],['watch','TV','شاهد','التلفاز'],['cook','dinner','طبخ','العشاء'],['drive','a car','قود','سيارة'],['wash','the dishes','غسل','الصحون'],['carry','a bag','حمل','حقيبة'],['clean','the room','نظف','الغرفة'],['drink','milk','شرب','الحليب',1],['sleep','in the garden','نام','في الحديقة',1],['play','with the ball','لعب','بالكرة',1]];
@@ -496,15 +529,20 @@ const build=(si,vi,T,F)=>{
     if(F==='a'){const f=h3?sF(v):v;k.push([s,'s'],[f,'v',h3?(cy(v)?f.slice(0,-3)+'<u>ies</u>':v+`<u>${f.slice(v.length)}</u>`):v]);why=h3?`مع ${s}: ${sWhy(v)}`:`مع ${s} يبقى الفعل كما هو بدون إضافة.`}
     if(F==='n'){k.push([s,'s'],[h3?"doesn't":"don't",'h'],[v,'v']);why=h3?`مع ${s} نستخدم doesn't ويرجع الفعل لأصله بدون s.`:`مع ${s} نستخدم don't قبل الفعل.`}
     if(F==='q'){k.push([h3?'Does':'Do','h'],[low(s),'s'],[v,'v']);why=h3?`مع ${s} نبدأ بـ Does ويرجع الفعل لأصله بدون s.`:`مع ${s} نبدأ السؤال بـ Do.`}
+  }else if(T==='f'){
+    why=`will لا تتغيّر مع ${s}، والفعل بعدها في أصله بدون s أو ing.`;
+    if(F==='a')k.push([s,'s'],['will','h'],[v,'v']);
+    if(F==='n'){k.push([s,'s'],['will not','h'],[v,'v']);why="للنفي نضع not بعد will، والاختصار won't. ويبقى الفعل في أصله."}
+    if(F==='q'){k.push(['Will','h'],[low(s),'s'],[v,'v']);why=`للسؤال نقدّم Will على الفاعل، ويبقى الفعل في أصله.`}
   }else{
     const b=be(s),g=ing(v),gh=g.slice(0,-3)+'<u>ing</u>';why=`مع ${s} نستخدم ${b}. `+ingWhy(v);
     if(F==='a')k.push([s,'s'],[b,'h'],[g,'v',gh]);
     if(F==='n'){k.push([s,'s'],[b+' not','h'],[g,'v',gh]);why=`للنفي نضع not بعد ${b}.`}
     if(F==='q'){k.push([cap(b),'h'],[low(s),'s'],[g,'v',gh]);why=`للسؤال نقدّم ${cap(b)} على الفاعل.`}
   }
-  k.push([o,'o'],[T==='s'?'every day':'now','t']);
+  k.push([o,'o'],[{s:'every day',c:'now',f:'tomorrow'}[T],'t']);
   const arv=pre+st+suf,A=ars.replace(/ \(.*/,'');
-  return{k,why,txt:k.map(x=>x[0]).join(' ')+(F==='q'?'?':'.'),ar:(F==='q'?'هل ':'')+A+' '+(F==='n'?'لا ':'')+arv+' '+aro+' '+(T==='s'?'كل يوم':'الآن')+(F==='q'?'؟':'.')};
+  return{k,why,txt:k.map(x=>x[0]).join(' ')+(F==='q'?'?':'.'),ar:(F==='q'?'هل ':'')+A+' '+(T==='f'?(F==='n'?'لن '+arv.replace(/ون$/,'وا'):'س'+arv):(F==='n'?'لا ':'')+arv)+' '+aro+' '+{s:'كل يوم',c:'الآن',f:'غدًا'}[T]+(F==='q'?'؟':'.')};
 };
 const ROLE={s:'الفاعل',h:'فعل مساعد',v:'الفعل',o:'تكملة الجملة',t:'الوقت'};
 const sym=(r,c='var(--k)')=>`<svg viewBox="0 0 34 30" aria-hidden="true">${({s:`<path d="M17 1 33 29H1z" fill="${c}"/>`,o:`<path d="M17 1 33 29H1z" fill="${c}"/>`,v:`<circle cx="17" cy="15" r="14" fill="${c}"/>`,h:`<circle cx="17" cy="19" r="9" fill="${c}"/>`,t:`<circle cx="17" cy="15" r="11" fill="none" stroke="${c}" stroke-width="5"/>`})[r]}</svg>`;
@@ -516,11 +554,11 @@ const machine=(el,lock)=>{
     const b=build(st.s,st.v,st.T,st.F);
     el.innerHTML=`<div class="tiles">${b.k.map(([t,r,h])=>`<div class="tile r-${r}">${sym(r)}<span lang="en">${h||esc(t)}</span><small>${ROLE[r]}</small></div>`).join('')}</div>
     <div class="say">${spk(b.txt)}<p>${b.ar}</p><button class="chip" data-r>جملة عشوائية</button><p class="why">${b.why}</p></div>
-    <div class="ctl">${chips('الفاعل','s',MS.map((x,i)=>[i,x[0]]))}${chips('الفعل','v',MV.map((x,i)=>[i,x[0]+' '+x[1],x[4]]).filter(x=>!it||x[2]))}${lock?'':chips('الزمن','T',[['s','مضارع بسيط'],['c','مضارع مستمر']])}${chips('النوع','F',[['a','إثبات'],['n','نفي'],['q','سؤال']])}</div>`;
+    <div class="ctl">${chips('الفاعل','s',MS.map((x,i)=>[i,x[0]]))}${chips('الفعل','v',MV.map((x,i)=>[i,x[0]+' '+x[1],x[4]]).filter(x=>!it||x[2]))}${lock?'':chips('الزمن','T',[['s','مضارع بسيط'],['c','مضارع مستمر'],['f','مستقبل بسيط']])}${chips('النوع','F',[['a','إثبات'],['n','نفي'],['q','سؤال']])}</div>`;
   };
   el.addEventListener('click',e=>{const c=e.target.closest('[data-k],[data-r]');if(!c)return;let f;
     if(c.dataset.k){const {k,v}=c.dataset;st[k]=k==='s'||k==='v'?+v:v;f=`[data-k="${k}"][data-v="${v}"]`}
-    else{st.s=Math.random()*7|0;st.v=st.s===4?10+(Math.random()*3|0):Math.random()*13|0;st.F=R(['a','n','q']);if(!lock)st.T=R(['s','c']);f='[data-r]'}
+    else{st.s=Math.random()*7|0;st.v=st.s===4?10+(Math.random()*3|0):Math.random()*13|0;st.F=R(['a','n','q']);if(!lock)st.T=R(['s','c','f']);f='[data-r]'}
     draw();pub({x:'يركّب: '+build(st.s,st.v,st.T,st.F).txt});$(f,el)?.focus({preventScroll:true})});
   draw();
 };
@@ -616,7 +654,19 @@ She ___ a new car now.|wants|is wanting
 We ___ help now.|need|are needing
 He ___ this song.|likes|is liking
 I ___ you.|believe|am believing`));return pick('اختر الصيغة الصحيحة',x[0],x[1],[x[2]],'أفعال الشعور والمعرفة مثل know وwant وneed وlike لا تأتي عادةً في المستمر.',fill(x[0],x[1]))},
-  ()=>{const t=R(['aff','neg','q']);return HP(R(CON[t]),CON[t])},()=>hear(R([...CON.aff,...CON.neg,...CON.q])),()=>order(R([...CON.aff,...CON.neg,...CON.q]))]
+  ()=>{const t=R(['aff','neg','q']);return HP(R(CON[t]),CON[t])},()=>hear(R([...CON.aff,...CON.neg,...CON.q])),()=>order(R([...CON.aff,...CON.neg,...CON.q]))],
+ 'future-simple':[
+  ()=>{const [s]=R(SUB),[v,o]=R(VP),a='will '+v;return pick('اختر الصيغة الصحيحة',`${s} ___ ${o} tomorrow.`,a,['will '+sF(v),'will '+ing(v),'will to '+v],'بعد will يأتي الفعل في أصله مع كل الضمائر.',`${s} ${a} ${o} tomorrow.`)},
+  ()=>{const [s]=R(SUB),[v,o]=R(VP);return type('حوّل الجملة إلى نفي',`${s} will ${v} ${o}.`,`${s} will not ${v} ${o}.`,"نضع not بعد will. ونقبل منك won't أيضًا.")},
+  ()=>{const [s]=R(SUB.filter(x=>!/^(I|We|You)$/.test(x[0]))),[v,o]=R(VP);return type('حوّل الجملة إلى سؤال',`${s} will ${v} ${o}.`,`Will ${mid(s)} ${v} ${o}?`,'نقدّم Will على الفاعل ويبقى الفعل كما هو.')},
+  ()=>{const [s,p]=R(SUB),[v,o]=R(VP),si=third(p)?sF(v):v;return type('حوّل الجملة إلى المستقبل باستخدام will',`${s} ${si} ${o}.`,`${s} will ${v} ${o}.`,third(p)?'نضيف will ونحذف s من الفعل.':'نضيف will قبل الفعل.')},
+  ...Array(2).fill(()=>{const [s,p]=R(SUB),[v,o]=R(VP),f=Math.random()<.5,t=f?R(['tomorrow','next week','next Friday']):R(['every day','every week','on Fridays']),si=third(p)?sF(v):v,w='will '+v,a=f?w:si;return pick('مستقبل أم مضارع بسيط؟ انتبه لكلمة الوقت',`${s} ___ ${o} ${t}.`,a,[w,si],f?`${t} تدل على المستقبل، فنستخدم will.`:`${t} تدل على عادة، فنستخدم المضارع البسيط.`,`${s} ${a} ${o} ${t}.`)}),
+  ()=>{const x=R(P(`She will go home.|She will goes home.|She wills go home.|بعد will يأتي الفعل بدون s، وwill نفسها لا تأخذ s.
+He will not come.|He will not comes.|He doesn't will come.|النفي: will not ثم الفعل في أصله.
+Will they play?|Do they will play?|Will they playing?|السؤال يبدأ بـ Will ثم الفاعل ثم الفعل في أصله.
+It will be cold.|It will is cold.|It will cold.|مع الصفة نستخدم will be.
+We won't be late.|We willn't be late.|We don't will be late.|اختصار will not هو won't.`));return pick('أي جملة صحيحة؟','',x[0],[x[1],x[2]],x[3],x[0])},
+  ()=>{const t=R(['aff','neg','q']);return HP(R(FUT[t]),FUT[t])},()=>hear(HR([...FUT.aff,...FUT.neg,...FUT.q])),()=>order(R([...FUT.aff,...FUT.neg,...FUT.q].filter(x=>x[0].split(' ').length>3)))]
 };
 
 /* ---------- الوحدات ---------- */
@@ -706,11 +756,23 @@ She *is cooking* now.|الآن: هي تطبخ الآن.
 He *works* in a bank.|دائم: هو يعمل في بنك.
 He *is working* from home this week.|مؤقت: يعمل من البيت هذا الأسبوع.
 I *know* the answer.|know لا تأتي في المستمر: أعرف الجواب.
-She *wants* some water.|want لا تأتي في المستمر: تريد بعض الماء.`))}<p class="note">أفعال الشعور والمعرفة مثل know, want, need, like, believe تبقى عادةً في البسيط حتى لو كان المعنى الآن.</p>`),m:()=>machine($('#lab'),'c')}
+She *wants* some water.|want لا تأتي في المستمر: تريد بعض الماء.`))}<p class="note">أفعال الشعور والمعرفة مثل know, want, need, like, believe تبقى عادةً في البسيط حتى لو كان المعنى الآن.</p>`),m:()=>machine($('#lab'),'c')},
+ {id:'future-simple',en:'Simple future',ar:'المستقبل البسيط',r:'h',d:'نستخدمه لحدث سيقع في المستقبل، مثل غدًا.',cnt:FUT.aff.length+FUT.neg.length+FUT.q.length+' جملة',
+  h:()=>sec('جرّب: آلة الجمل','',`<div class="mach" style="background:var(--soft)" id="lab"></div>`,0)+
+   sec('متى نستخدمه؟','',`<ul><li>حدث سيقع في المستقبل: They will come here tomorrow.</li><li>توقّع: I think it will rain tonight.</li><li>وعد: I won't forget you.</li><li>قرار في نفس اللحظة: I will open the door.</li></ul><p>كلمات تدل عليه: tomorrow, tonight, soon, next week, next month, in 2030.</p>`,0)+
+   sec('will أم shall؟','',`<p>will تأتي مع كل الضمائر ولا تتغيّر أبدًا. أما shall فتُستخدم رسميًا مع I وwe فقط، وأشهر استخدام لها اليوم هو الاقتراح في السؤال.</p>${list(P(`We *shall* begin the meeting now.|سنبدأ الاجتماع الآن. (رسمي)
+*Shall* we *start*?|هل نبدأ؟ (اقتراح)
+*Shall* I *help* you?|هل أساعدك؟ (عرض)`))}`)+
+   sec('الإثبات','Affirmative',`<div class="form">Subject + will / shall + base verb + object</div><p>الفعل بعد will في أصله دائمًا، بدون s أو ing أو to. والاختصار: I'll, you'll, he'll, she'll, we'll, they'll.</p>${list(FUT.aff)}`)+
+   sec('السؤال','Interrogative',`<div class="form">Will / Shall + subject + base verb + object?</div><p>أدوات السؤال مثل When وWhere تأتي قبل will.</p>${list(FUT.q)}`)+
+   sec('النفي','Negative',`<div class="form">Subject + will / shall + not + base verb + object</div><p>اختصار will not هو won't.</p>${list(FUT.neg)}`)+
+   sec('قارن بين الأزمنة الثلاثة','',`<p>نفس الفعل، والوقت هو الذي يحدد.</p>${list(P(`She *cooks* every day.|مضارع بسيط: هي تطبخ كل يوم.
+She *is cooking* now.|مضارع مستمر: هي تطبخ الآن.
+She *will cook* tomorrow.|مستقبل بسيط: هي ستطبخ غدًا.`))}`),m:()=>machine($('#lab'),'f')}
 ];
 
 /* ---------- الاختبار ---------- */
-const norm=s=>s.toLowerCase().replace(/\bsarah\b/g,'sara').replace(/\bahmad\b/g,'ahmed').replace(/[’‘`]/g,"'").replace(/[.,?!]/g,'').replace(/\bdon't\b/g,'do not').replace(/\bdoesn't\b/g,'does not').replace(/\bisn't\b/g,'is not').replace(/\baren't\b/g,'are not').replace(/\bcan't\b/g,'cannot').replace(/\bi'm\b/g,'i am').replace(/\b(he|she|it|that|what|who)'s\b/g,'$1 is').replace(/\b(you|we|they)'re\b/g,'$1 are').replace(/\s+/g,' ').trim();
+const norm=s=>s.toLowerCase().replace(/\bsarah\b/g,'sara').replace(/\bahmad\b/g,'ahmed').replace(/[’‘`]/g,"'").replace(/[.,?!]/g,'').replace(/\bdon't\b/g,'do not').replace(/\bdoesn't\b/g,'does not').replace(/\bisn't\b/g,'is not').replace(/\baren't\b/g,'are not').replace(/\bcan't\b/g,'cannot').replace(/\bwon't\b/g,'will not').replace(/\b(i|you|he|she|it|we|they)'ll\b/g,'$1 will').replace(/\bi'm\b/g,'i am').replace(/\b(he|she|it|that|what|who)'s\b/g,'$1 is').replace(/\b(you|we|they)'re\b/g,'$1 are').replace(/\s+/g,' ').trim();
 const key=q=>[q.p,q.q,q.a].join('|');
 const make=(ids,n)=>{const out=[],seen=new Set();let i=0,g=0,bags={};while(out.length<n&&g++<400){const u=ids[i%ids.length];const bag=bags[u]?.length?bags[u]:bags[u]=shuf(G[u]);const q=bag.pop()();if(seen.has(key(q)))continue;seen.add(key(q));q.u=u;out.push(q);i++}return out};
 const quiz=(el,id,get)=>{
@@ -759,11 +821,11 @@ const quiz=(el,id,get)=>{
 };
 
 /* ---------- التنقل ---------- */
-const icon=u=>u.id==='adjectives'?'<svg viewBox="0 0 34 30" aria-hidden="true"><path d="M17 1 33 29H1z" fill="none" stroke="#ffcf33" stroke-width="4" stroke-linejoin="round" transform="translate(2 2) scale(.88)"/></svg>':sym(u.r,'#ffcf33');
+const icon=u=>u.id==='adjectives'?'<svg viewBox="0 0 34 30" aria-hidden="true"><path d="M17 1 33 29H1z" fill="none" stroke="#ffcf33" stroke-width="4" stroke-linejoin="round" transform="translate(2 2) scale(.88)"/></svg>':u.id==='future-simple'?'<svg viewBox="0 0 34 30" aria-hidden="true"><path d="M3 15h26M18 4l11 11-11 11" fill="none" stroke="#ffcf33" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>':sym(u.r,'#ffcf33');
 const draw=()=>{
   $('#units').innerHTML=U.map(u=>`<a class="${u.id}" href="#${u.id}">${icon(u)}<h2><bdi dir="ltr">${u.en}</bdi>${u.ar}</h2><p>${u.d}</p><p>${u.cnt}. ${S.best[u.id]!=null?`أفضل نتيجة ${S.best[u.id]}%`:'لم تختبرها بعد'}</p><div class="bar"><i style="width:${S.best[u.id]||0}%"></i></div></a>`).join('');
   const n=U.filter(u=>(S.best[u.id]||0)>=70).length;
-  $('#sum').textContent=`أنجزت ${n} من 6 وحدات بنتيجة 70% أو أعلى. ${S.miss.length?`وعندك ${S.miss.length} من الأسئلة تحتاج مراجعة.`:'أسئلة الاختبار تتغيّر كل مرة.'}`;
+  $('#sum').textContent=`أنجزت ${n} من ${U.length} وحدات بنتيجة 70% أو أعلى. ${S.miss.length?`وعندك ${S.miss.length} من الأسئلة تحتاج مراجعة.`:'أسئلة الاختبار تتغيّر كل مرة.'}`;
 };
 const go=()=>{
   hush();const id=location.hash.slice(1),u=U.find(x=>x.id===id),ok=u||id==='exam'||id==='mistakes',v=$('#view');
