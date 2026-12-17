@@ -39,6 +39,7 @@ const attach=c=>{
     fire()});
   c.on('close',()=>drop(c));c.on('error',()=>drop(c));
 };
+let netErr='',joinedAt=0,stuck=0;
 const pid=s=>PRE+code+'-'+s;
 const mesh=()=>{
   if(!peer||peer.destroyed)return;if(peer.disconnected){try{peer.reconnect()}catch{}return}if(!peer.open)return;
@@ -50,15 +51,15 @@ const claim=s=>{
   if(s>SLOTS)return setTimeout(()=>claim(1),15000);
   slot=s;const p=peer=new Peer(pid(s),window.PEER_OPTS||{});let again=false;
   const retry=(n,ms)=>{if(again)return;again=true;try{p.destroy()}catch{}setTimeout(()=>claim(n),ms)};
-  p.on('open',mesh);p.on('connection',c=>{if([...Array(SLOTS)].some((_,i)=>c.peer===pid(i+1)))attach(c);else c.close()});
+  p.on('open',()=>{netErr='';mesh()});p.on('connection',c=>{if([...Array(SLOTS)].some((_,i)=>c.peer===pid(i+1)))attach(c);else c.close()});
   p.on('call',m=>{const c=conns.get(m.peer);if(inCall&&c?.m&&c.m.id!==uid){c.m.c||=1;hang(m.peer);watch(m);m.answer(stream)}else m.close()});
-  p.on('error',e=>{if(e.type==='unavailable-id')retry(s+1,50);else if(e.type==='peer-unavailable'){for(const c of [...conns.values()])if(!c.open&&e.message.includes(c.peer))drop(c)}else if(e.type==='browser-incompatible')again=true;else if(!p.open)retry(s,6000)});
+  p.on('error',e=>{if(!/unavailable-id|peer-unavailable/.test(e.type)){netErr=e.type;fire()}if(e.type==='unavailable-id')retry(s+1,50);else if(e.type==='peer-unavailable'){for(const c of [...conns.values()])if(!c.open&&e.message.includes(c.peer))drop(c)}else if(e.type==='browser-incompatible')again=true;else if(!p.open)retry(s,6000)});
 };
 addEventListener('pagehide',()=>{if(inCall)leave();try{peer?.destroy()}catch{}});
 addEventListener('pageshow',e=>{if(e.persisted&&joined){conns.clear();claim(1)}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)mesh()});
 let joined=false,go;const ready=new Promise(r=>go=r);
-const join=()=>{if(joined){cast();return}joined=true;LS.set('warsha-room',code);LS.set('warsha-name',name);history.replaceState(null,'','?g='+code+location.hash);$('gstart')?.remove();go();claim(1);setInterval(mesh,5000)};
+const join=()=>{if(joined){cast();return}joined=true;joinedAt=Date.now();LS.set('warsha-room',code);LS.set('warsha-name',name);history.replaceState(null,'','?g='+code+location.hash);$('gstart')?.remove();go();claim(1);setInterval(mesh,5000)};
 window.claude={use:n=>n==='room'?ready.then(()=>room):n==='user'?ready.then(()=>user):n==='db'?ready.then(()=>db):Promise.resolve(null)};
 
 /* المكالمة: كل جهازين في المكالمة بينهما اتصال واحد، يبدؤه صاحب الرقم الأعلى */
@@ -76,7 +77,7 @@ const others=()=>{const o=new Map();for(const c of conns.values())if(c.open&&c.m
 const wa=()=>'https://wa.me/?text='+encodeURIComponent('أنا في المكالمة، ادخل نتعلم سوا: '+link());
 const nm=c=>live.get(c.m.id)?.name||'زميلك';
 function sync(){
-  for(const [id,k] of [...calls]){const c=conns.get(id);if(!inCall||!c?.m?.c||(!k.ok&&Date.now()-k.at>20000))hang(id)}
+  for(const [id,k] of [...calls]){const c=conns.get(id);if(!inCall||!c?.m?.c)hang(id);else if(!k.ok&&Date.now()-k.at>20000){stuck++;hang(id)}else if(k.ok)stuck=0}
   if(inCall&&peer?.open)for(const c of conns.values())if(c.open&&c.m?.c&&c.m.id!==uid&&!calls.has(c.peer)&&slot>num(c)){const m=peer.call(c.peer,stream);if(m)watch(m)}
   if(follow){const c=others().find(c=>c.m.id===follow);if(c)goto(c.m.p.L)}
   bar();
@@ -109,8 +110,10 @@ function bar(){
   else if(on.length)h=`<div class="row"><p>${esc(nm(on[0]))} في المكالمة</p><button class="btn gogo" data-c="join">انضم</button></div>`;
   else if(o.length)h=`<button class="btn gogo" data-c="join">اتصل بـ ${o.length>1?'المجموعة':esc(nm(o[0]))}</button>`;
   else h='<button class="btn gogo" data-c="join">ابدأ مكالمة</button>';
+  const why=joined&&!peer?.open&&Date.now()-joinedAt>9000?(netErr==='browser-incompatible'?'هذا المتصفح لا يدعم الاتصال المباشر. افتح الرابط من كروم أو سفاري.':`ما قدرنا نوصل لخدمة الربط${netErr?' ('+esc(netErr)+')':''}. بدّل الشبكة أو أوقف VPN ومانع الإعلانات، ثم حدّث الصفحة.`):stuck&&inCall&&!on.some(c=>calls.get(c.peer)?.ok)?'صاحبك موجود، لكن شبكة أحدكم تمنع الصوت المباشر. خلّوا واحدًا منكم يبدّل بين الواي فاي وبيانات الجوال.':'';
+  if(why)h+=`<p class="why2">${why}</p>`;
   const cb=$('callb');if(cb)cb.textContent=inCall?'متصل':inc?'رد':'مكالمة';
-  el.className=inCall||inc||busy||on.length?'card2':'';el.hidden=!h;
+  el.className=inCall||inc||busy||on.length||why?'card2':'';el.hidden=!h;
   const key=h.replace(/(<span id="ctime"[^>]*>)[^<]*/,'$1');if(el._h===key)return;el._h=key;const f=el.contains(document.activeElement)&&document.activeElement.dataset.c;el.innerHTML=h;if(f)el.querySelector(`[data-c="${f}"]`)?.focus({preventScroll:true});
 }
 setInterval(()=>{const t=$('ctime');if(t)t.textContent=clock()},1000);
