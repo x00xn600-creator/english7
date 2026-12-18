@@ -177,13 +177,20 @@ const pub=o=>{Object.assign(ME,o);ME.b=S.best;send()};
 const logit=(x,y)=>{ME.log=[{t:Date.now(),x:x.slice(0,110),y},...ME.log].slice(0,30);pub({});keep()};
 
 /* ---------- الصوت ---------- */
-let tts=null,run=0;
+let tts=null,run=0,warned=false;
+const SY=window.speechSynthesis,okSY=!!(SY&&window.SpeechSynthesisUtterance);
+/* آيفون وأندرويد لا يسمحان بالنطق إلا إذا بدأ بلمسة: ننطق شيئًا صامتًا مع أول لمسة */
+let unl=false;const unlock=()=>{if(unl||!okSY)return;unl=true;try{SY.resume?.();const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='en-US';SY.speak(u)}catch{}};
+for(const ev of['touchend','click','keydown'])addEventListener(ev,unlock,{capture:true});
+try{SY?.getVoices();SY?.addEventListener?.('voiceschanged',()=>SY.getVoices())}catch{}
+const quiet=()=>{try{if(SY.speaking||SY.pending)SY.cancel()}catch{}};
+const noSound=()=>{if(warned)return;warned=true;toast(okSY?'ما طلع صوت؟ ارفع صوت الجوال وتأكد إنه مو على الصامت، وافتح الرابط من سفاري أو كروم مو من داخل واتساب.':'هذا المتصفح ما يدعم النطق. افتح الرابط من سفاري أو كروم مباشرة.')};
 try{window.claude?.use?.('tts').then(t=>{tts=t},()=>{})}catch{}
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3500)};
 const local=(list,id)=>new Promise((ok,no)=>{
   const sy=window.speechSynthesis;if(!sy||!window.SpeechSynthesisUtterance)return no();
-  sy.cancel();const v=sy.getVoices().find(v=>/^en[-_](US|GB)/i.test(v.lang))||sy.getVoices().find(v=>/^en/i.test(v.lang));
-  let begun=false;const guard=setTimeout(()=>{if(!begun){sy.cancel();no()}},4000);
+  quiet();try{sy.resume()}catch{}const v=sy.getVoices().find(v=>/^en[-_](US|GB)/i.test(v.lang))||sy.getVoices().find(v=>/^en/i.test(v.lang));
+  let begun=false;const guard=setTimeout(()=>{if(!begun){quiet();no()}},4500);
   list.forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x);u.lang=v?v.lang:'en-US';if(v)u.voice=v;u.rate=S.slow?.6:.92;
     u.onstart=()=>{begun=true;clearTimeout(guard)};u.onend=()=>{if(i===list.length-1)ok()};u.onerror=e=>{clearTimeout(guard);/cancel|interrupt/.test(e.error)?ok():no()};sy.speak(u)});
 });
@@ -192,10 +199,10 @@ const say=async(x,btn)=>{
   try{
     if(tts){try{await tts.speak(list.map(text=>({text,language:'en'})),{rate:S.slow?.7:.95})}catch(e){if(id!==run)return;if(/stop|replac|abort|cancel/i.test(e?.code||''))return;await local(list,id)}}
     else await local(list,id);
-  }catch{if(id===run)toast('الصوت غير متاح في هذا المتصفح. جرّب كروم أو سفاري.')}
+  }catch{if(id===run){warned=false;noSound()}}
   finally{btn?.classList.remove('on')}
 };
-const hush=()=>{run++;try{tts?.stop()}catch{}try{speechSynthesis.cancel()}catch{}};
+const hush=()=>{run++;try{tts?.stop()}catch{}quiet()};
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-say]');if(b){pub({x:'يسمع: '+b.dataset.say});return say(b.dataset.say,b)}
   const a=e.target.closest('[data-all]');if(a){if(a.classList.contains('on')){hush();a.classList.remove('on');return}say($$('[data-say]',a.closest('.sec')).map(x=>x.dataset.say),a)}
@@ -1116,15 +1123,17 @@ const capH=t=>esc(t).replace(/\[(.+?)\]/g,'<bdi lang="en" dir="ltr">$1</bdi>');
 const lines=t=>t.split(/(\[[^\]]+\])/).map(x=>x[0]==='['?{en:1,x:x.slice(1,-1)}:{x:x.trim()}).filter(l=>/[\p{L}\p{N}]/u.test(l.x));
 const nap=(ms,tk)=>new Promise(ok=>{const t0=Date.now(),f=()=>run!==tk||Date.now()-t0>=ms?ok():setTimeout(f,100);f()});
 const vox=en=>{try{const v=speechSynthesis.getVoices();return en?v.find(x=>/^en[-_](US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang)):v.find(x=>/^ar/i.test(x.lang))}catch{}};
+let ttsAr=true;
 const one=async(l,tk)=>{
   if(run!==tk)return;
-  if(tts){try{await tts.speak(l.x,{language:l.en?'en':'ar',rate:S.slow?.75:1});return}catch(e){if(run!==tk)return}}
-  const sy=window.speechSynthesis,v=vox(l.en);
-  if(!sy||!window.SpeechSynthesisUtterance||(!v&&!l.en))return nap(l.en?900:Math.min(9000,600+l.x.length*65),tk);
-  await new Promise(ok=>{const u=new SpeechSynthesisUtterance(l.x);u.lang=v?v.lang:'en-US';if(v)u.voice=v;u.rate=S.slow?.65:l.en?.9:1;
+  if(tts&&(l.en||ttsAr)){try{await tts.speak(l.x,{language:l.en?'en':'ar',rate:S.slow?.75:1});return}catch(e){if(run!==tk)return;if(!l.en)ttsAr=false}}
+  if(!okSY)return noSound(),nap(l.en?900:Math.min(9000,600+l.x.length*65),tk);
+  const vs=SY.getVoices(),v=vox(l.en);
+  if(!l.en&&!v&&vs.length)return nap(Math.min(9000,600+l.x.length*65),tk);
+  await new Promise(ok=>{const u=new SpeechSynthesisUtterance(l.x);u.lang=v?v.lang:l.en?'en-US':'ar-SA';if(v)u.voice=v;u.rate=S.slow?.65:l.en?.9:1;
     let st=false,dn=false;const fin=()=>{if(!dn){dn=true;clearInterval(iv);ok()}};
-    u.onstart=()=>st=true;u.onend=fin;u.onerror=fin;const iv=setInterval(()=>{if(run!==tk){try{sy.cancel()}catch{}fin()}},150);
-    setTimeout(()=>{if(!st)fin()},4500);sy.speak(u)})};
+    u.onstart=()=>{st=true;warned=true};u.onend=fin;u.onerror=fin;const iv=setInterval(()=>{if(run!==tk){quiet();fin()}},150);
+    setTimeout(()=>{if(!st){if(run===tk)noSound();fin()}},4500);window.__u=u;try{SY.resume()}catch{}SY.speak(u)})};
 const talk=async(ls,tk)=>{for(const l of ls){if(run!==tk)return false;await one(l,tk)}return run===tk};
 addEventListener('cls-step',e=>clsJump?.(e.detail));
 const lesson=(u,v)=>{
@@ -1150,7 +1159,7 @@ const lesson=(u,v)=>{
   const end=()=>{playing=false;ui();$('#cap').innerHTML='خلصت الحصة! الحين ثبّت المعلومة بالتمارين.';$('#cq').innerHTML=`<div class="row"><a class="btn" href="#${u.id}">روح للتمارين</a><button class="chip" data-re>أعد الحصة</button></div>`;logit(`أنهى حصة ${u.ar}`,null)};
   const play=async i=>{
     if(!alive())return;started=playing=true;show(i);hush();const my=++tk,r0=run;talking=true;ui();
-    if(!tts&&!vox(0))setTimeout(()=>{if(alive()&&!vox(0))$('#cvo').hidden=false},900);
+    setTimeout(()=>{try{if(alive()&&!(tts&&ttsAr)&&SY.getVoices().length&&!vox(0))$('#cvo').hidden=false}catch{}},1200);
     const ok=await talk(lines(st[i].say),r0);if(my!==tk||!alive())return;talking=false;ui();if(!ok){playing=false;return ui()}
     if(st[i].q&&!ans[i])return $('#cq .opt')?.focus({preventScroll:true});
     await nap(800,r0);if(my!==tk||run!==r0||!alive()||!playing)return;
@@ -1158,7 +1167,7 @@ const lesson=(u,v)=>{
   const move=i=>{if(i<0||i>=N)return;const w=playing;stop();w?play(i):show(i)};
   clsJump=i=>{if(Number.isInteger(i)&&i!==cur)move(i)};
   root.parentNode.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!alive())return;
-    if(b.id==='cpl')return playing?stop():play(cur);
+    if(b.id==='cpl'){unlock();return playing?stop():play(cur)}
     if(b.id==='cpr')return move(cur-1);if(b.id==='cnx')return move(cur+1);
     if(b.dataset.i)return move(+b.dataset.i);if('re' in b.dataset)return play(0);
     if(b.dataset.a!=null){const x=st[cur],a=b.dataset.a,y=a===x.q.a;ans[cur]=a;$('#cq').innerHTML=qh(x.q,a);logit(`حصة ${u.ar}: ${x.q.q} ← ${a}`,y);
