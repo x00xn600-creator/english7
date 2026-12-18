@@ -68,7 +68,7 @@ window.claude={use:n=>n==='room'?ready.then(()=>room):n==='user'?ready.then(()=>
 
 /* المكالمة: كل جهازين في المكالمة بينهما اتصال واحد، يبدؤه صاحب الرقم الأعلى */
 const $=i=>document.getElementById(i);
-const calls=new Map(),later=new Set();let inCall=false,muted=false,stream=null,since=0,follow=null,lastV='',lastS='',busy=false,rang='';
+const calls=new Map(),later=new Set();let inCall=false,muted=false,stream=null,since=0,follow=null,lastV='',lastS='',lastC=-1,busy=false,rang='';
 const say=t=>{const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>e.hidden=true,6000)};
 function hang(id){const k=calls.get(id);if(!k)return;calls.delete(id);k.au?.remove();try{k.m.close()}catch{}}
 const watch=m=>{
@@ -88,7 +88,8 @@ function sync(){
 }
 const goto=L=>{
   if(!L)return;const v=/^[a-z-]{3,24}$/.test(L.v)?L.v:'',s=typeof L.s==='string'?L.s:'';
-  if(v&&v!==lastV){lastV=v;lastS='';if((location.hash.slice(1)||'home')!==v)location.hash=v}
+  if(v&&v!==lastV){lastV=v;lastS='';lastC=-1;if((location.hash.slice(1)||'home')!==v)location.hash=v}
+  if(/-class$/.test(v)&&Number.isInteger(L.cs)&&L.cs!==lastC){lastC=L.cs;setTimeout(()=>dispatchEvent(new CustomEvent('cls-step',{detail:L.cs})),350)}
   if(s!==lastS){lastS=s;if(s)setTimeout(()=>{const h=[...document.querySelectorAll('#view h2')].find(x=>x.firstChild.textContent.trim()===s);h?.scrollIntoView({behavior:'smooth',block:'start'})},120)}
 };
 const enter=async()=>{
@@ -125,7 +126,7 @@ setInterval(()=>{if(rang)ring()},2500);
 const press=e=>{const b=e.target.closest('[data-c]');if(!b)return;const k=b.dataset.c;
   if(k==='join')enter();else if(k==='end')leave();else if(k==='later'){later.add(b.dataset.i);bar()}
   else if(k==='mute'){muted=!muted;stream?.getAudioTracks().forEach(t=>t.enabled=!muted);cast();bar()}
-  else if(k==='follow'){if(follow)follow=null;else{const c=others().find(c=>c.m.id===b.dataset.i);if(c?.m.f)return say(`${nm(c)} يتبع صفحتك الآن. خله يوقف المتابعة أولًا.`);follow=b.dataset.i;lastV=lastS=''}cast();sync()}};
+  else if(k==='follow'){if(follow)follow=null;else{const c=others().find(c=>c.m.id===b.dataset.i);if(c?.m.f)return say(`${nm(c)} يتبع صفحتك الآن. خله يوقف المتابعة أولًا.`);follow=b.dataset.i;lastV=lastS='';lastC=-1}cast();sync()}};
 
 /* الواجهة */
 let want=false;
