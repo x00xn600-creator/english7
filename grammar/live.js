@@ -32,10 +32,14 @@ const attach=c=>{
   conns.set(c.peer,c);c.at=Date.now();
   c.on('open',()=>{c.at=Date.now();c.send(msg())});
   c.on('data',d=>{
+    const now=Date.now();if(now-(c.w||0)>1000){c.w=now;c.k=0}if(++c.k>15)return;
     if(!d||typeof d!=='object'||typeof d.id!=='string'||!/^[a-z0-9]{8,30}$/.test(d.id)||JSON.stringify(d).length>9000)return;
+    if(c.m&&c.m.id!==d.id)return;
     const p=d.p&&typeof d.p==='object'&&!Array.isArray(d.p)?d.p:{},L=p.L&&typeof p.L==='object'?p.L:null;
     c.at=Date.now();c.m={id:d.id,p,c:d.c===1||d.c===2?d.c:0,f:d.f===uid};const n=String(d.n||'').slice(0,24);live.set(d.id,{name:n});
-    if(d.id!==uid){if(L)friends[d.id]={name:n,b:L.b||{},log:Array.isArray(L.log)&&L.log.length?L.log:friends[d.id]?.log||[],t:Date.now()};else if(!L&&friends[d.id])delete friends[d.id];keepFriends()}
+    if(d.id!==uid){if(L){const lg=Array.isArray(L.log)?L.log.filter(x=>x&&typeof x==='object').slice(0,30).map(x=>({t:+x.t||0,x:String(x.x||'').slice(0,110),y:typeof x.y==='boolean'?x.y:null})):[];
+      friends[d.id]={name:n,b:L.b&&typeof L.b==='object'?L.b:{},log:lg.length?lg:friends[d.id]?.log||[],t:Date.now()};
+      const ids=Object.keys(friends);if(ids.length>30)ids.sort((a,b)=>(friends[a].t||0)-(friends[b].t||0)).slice(0,ids.length-30).forEach(i=>delete friends[i])}else if(!L&&friends[d.id])delete friends[d.id];keepFriends()}
     fire()});
   c.on('close',()=>drop(c));c.on('error',()=>drop(c));
 };
@@ -132,8 +136,8 @@ const ask=()=>{
   $('gno').onclick=()=>d.close();d.onclose=()=>{want=false};d.showModal();
 };
 window.GROUP={
-  panel:()=>`<div class="row"><button class="btn" data-g="copy">انسخ رابط المجموعة</button><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('تعال نتعلم القواعد سوا: '+link())}">أرسله واتساب</a><button class="chip" data-g="name">غيّر اسمي</button></div>`,
-  click(k,toast){if(k==='name')ask();else navigator.clipboard.writeText(link()).then(()=>toast('تم نسخ الرابط. أرسله لصاحبك.'),()=>toast(link()))}
+  panel:()=>`<div class="row"><button class="btn" data-g="copy">انسخ رابط المجموعة</button><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('تعال نتعلم القواعد سوا: '+link())}">أرسله واتساب</a><button class="chip" data-g="name">غيّر اسمي</button><button class="chip" data-g="new">مجموعة جديدة</button></div><p>إذا وصل الرابط لأحد ما تعرفه، أنشئ مجموعة جديدة وأرسل رابطها لأصحابك فقط. الرابط القديم يوقف عن الوصول لك.</p>`,
+  click(k,toast){if(k==='name')ask();else if(k==='new'){if(!confirm('ننشئ مجموعة جديدة برابط جديد؟ أصحابك يحتاجون الرابط الجديد عشان يشوفونك.'))return;if(inCall)leave();try{peer?.destroy()}catch{}const c=rnd(16);LS.set('warsha-room',c);location.replace(location.pathname+'?g='+c+location.hash)}else navigator.clipboard.writeText(link()).then(()=>toast('تم نسخ الرابط. أرسله لصاحبك.'),()=>toast(link()))}
 };
 addEventListener('DOMContentLoaded',()=>{
   const cb=document.createElement('div');cb.id='cbar';cb.hidden=true;cb.onclick=press;$('pill').before(cb);
